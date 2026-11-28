@@ -53,6 +53,21 @@ class RemoteProfileRepository extends ProfileRepository {
   }
 
   @override
+  Future<TokenBalance?> fetchTokenBalance() async {
+    try {
+      final json = await session.api.get('/wallet') as Map<String, dynamic>;
+      return TokenBalance(
+        available: (json['available'] as num).toInt(),
+        held: (json['held'] as num).toInt(),
+      );
+    } catch (error) {
+      throw ProfileFailure(
+        apiErrorMessage(error, fallback: 'Token bakiyesi alınamadı.'),
+      );
+    }
+  }
+
+  @override
   Future<List<AcademicDepartment>> fetchDepartments() async =>
       List.unmodifiable(
         academicCatalog().departments.where(

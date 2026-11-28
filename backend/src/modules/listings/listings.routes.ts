@@ -133,7 +133,7 @@ export function registerListingRoutes(app: FastifyInstance, db: Queryable): void
       const filters = listingQuerySchema.parse(request.query);
       const cursor = filters.cursor ? cursorFrom(filters.cursor) : undefined;
       const rows = await db.query<ListingRow>(
-        `${selectListing} WHERE s.effective_status = 'PUBLISHED' AND ($1::uuid IS NULL OR c.department_id = $1) AND ($2::uuid IS NULL OR l.course_id = $2) AND ($3::uuid IS NULL OR l.location_id = $3) AND ($4::timestamptz IS NULL OR l.start_at >= $4) AND ($5::timestamptz IS NULL OR l.start_at <= $5) AND ($6::smallint IS NULL OR l.token_price <= $6) AND ($7::text IS NULL OR l.topic ILIKE '%' || replace(replace(replace($7, '\\', '\\\\'), '%', '\\%'), '_', '\\_') || '%' ESCAPE '\\') AND ($8::boolean OR l.teacher_id <> $9::uuid) AND ($10::timestamptz IS NULL OR (l.start_at, l.listing_id) > ($10::timestamptz, $11::uuid))${groupListing} ORDER BY l.start_at ASC, l.listing_id ASC LIMIT $12`,
+        `${selectListing} WHERE s.effective_status = 'PUBLISHED' AND ($1::uuid IS NULL OR c.department_id = $1) AND ($2::uuid IS NULL OR l.course_id = $2) AND ($3::uuid IS NULL OR l.location_id = $3) AND ($4::timestamptz IS NULL OR l.start_at >= $4) AND ($5::timestamptz IS NULL OR l.start_at <= $5) AND ($6::smallint IS NULL OR l.token_price <= $6) AND ($7::text IS NULL OR l.topic ILIKE '%' || replace(replace(replace($7, '\\', '\\\\'), '%', '\\%'), '_', '\\_') || '%' ESCAPE '\\') AND ($8::boolean OR l.teacher_id <> $9::uuid) AND ($10::timestamptz IS NULL OR (l.start_at, l.listing_id) > ($10::timestamptz, $11::uuid)) AND ($13::uuid IS NULL OR l.teacher_id = $13)${groupListing} ORDER BY l.start_at ASC, l.listing_id ASC LIMIT $12`,
         [
           filters.departmentId ?? null,
           filters.courseId ?? null,
@@ -146,7 +146,8 @@ export function registerListingRoutes(app: FastifyInstance, db: Queryable): void
           caller,
           cursor?.startAt ?? null,
           cursor?.id ?? null,
-          filters.limit + 1
+          filters.limit + 1,
+          filters.teacherId ?? null
         ]
       );
       const page = rows.rows.slice(0, filters.limit);
@@ -211,13 +212,46 @@ export function registerListingRoutes(app: FastifyInstance, db: Queryable): void
         throw new AppError(403, 'NOT_LISTING_OWNER', 'You do not own this listing');
       await db.query(
         'UPDATE listings SET topic = COALESCE($2, topic), description = CASE WHEN $3::boolean THEN $4 ELSE description END WHERE listing_id = $1 AND teacher_id = $5',
-        [id, body.topic ?? null, Object.hasOwn(body, 'description'), body.description ?? null, caller]
+        [
+          id,
+          body.topic ?? null,
+          Object.hasOwn(body, 'description'),
+          body.description ?? null,
+          caller
+        ]
       );
       const rows = await db.query<ListingRow>(
         `${selectListing} WHERE l.listing_id = $1${groupListing}`,
         [id]
       );
       return dto(rows.rows[0]!);
+    }
+  );
+  // Removes a slot from the teacher's schedule. Only an open slot that nobody
+  // has applied to can be removed, so no request, hold or ledger row refers to it.
+  app.delete(
+    '/api/v1/listings/:id',
+    { schema: { params: listingParamsSchema, response: listingResponses.deleted } },
+    async (request, reply) => {
+      const caller = await userId(request);
+      const { id } = listingParamsSchema.parse(request.params);
+      const removed = await db.query(
+        `DELETE FROM listings l WHERE l.listing_id = $1 AND l.teacher_id = $2 AND l.status = 'PUBLISHED' AND NOT EXISTS (SELECT 1 FROM lesson_requests lr WHERE lr.listing_id = l.listing_id) RETURNING l.listing_id`,
+        [id, caller]
+      );
+      if (removed.rows.length > 0) return reply.status(204).send();
+      const owner = await db.query<{ teacherId: string }>(
+        'SELECT teacher_id AS "teacherId" FROM listings WHERE listing_id = $1',
+        [id]
+      );
+      if (!owner.rows[0]) throw new AppError(404, 'LISTING_NOT_FOUND', 'Listing not found');
+      if (owner.rows[0].teacherId !== caller)
+        throw new AppError(403, 'NOT_LISTING_OWNER', 'You do not own this listing');
+      throw new AppError(
+        409,
+        'LISTING_HAS_REQUESTS',
+        'A slot that has received requests or is booked cannot be removed'
+      );
     }
   );
 }

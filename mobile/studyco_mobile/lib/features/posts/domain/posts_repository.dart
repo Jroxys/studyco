@@ -52,6 +52,21 @@ abstract class PostsRepository extends ChangeNotifier {
         'İlan rezervasyonu bu veri kaynağında desteklenmiyor.',
       );
 
+  /// Lesson slots of one teacher starting within [from, to). The local
+  /// default filters the retained snapshot; remote adapters ask the server.
+  Future<List<Post>> fetchTeacherSchedule(
+    String teacherId, {
+    required DateTime from,
+    required DateTime to,
+  }) async => List.unmodifiable(
+    posts.where(
+      (post) =>
+          post.authorId == teacherId &&
+          !post.startsAt.isBefore(from) &&
+          post.startsAt.isBefore(to),
+    ),
+  );
+
   // Remote adapters must opt in only after verifying their update contract.
   bool get supportsFullPostEditing => false;
   Future<void> updatePost(Post post, {required String ownerId}) =>

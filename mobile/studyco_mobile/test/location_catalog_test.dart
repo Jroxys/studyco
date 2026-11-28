@@ -8,6 +8,7 @@ import 'package:studyco_mobile/features/posts/data/in_memory_posts_repository.da
 import 'package:studyco_mobile/features/posts/domain/location_catalog.dart';
 import 'package:studyco_mobile/features/posts/widgets/location_catalog_scope.dart';
 import 'package:studyco_mobile/features/posts/widgets/post_location_field.dart';
+import 'package:studyco_mobile/features/posts/screens/create_post_screen.dart';
 import 'package:studyco_mobile/features/search/screens/search_screen.dart';
 import 'search_test.dart' as fixtures;
 
@@ -117,7 +118,16 @@ void main() {
       expect(find.text('3 ilan bulundu'), findsOneWidget);
       await fixtures.select<String?>(tester, 'Konum', 'Florida');
       expect(find.text('1 ilan bulundu'), findsOneWidget);
-      await tester.tap(find.byKey(const ValueKey('home-nav-1')));
+      // The Create form is no longer a tab; it still shares the catalogs.
+      Navigator.of(tester.element(find.byType(SearchScreen))).push(
+        MaterialPageRoute<void>(
+          builder:
+              (_) => CreatePostScreen(
+                repository: repository,
+                user: sampleHomeUser,
+              ),
+        ),
+      );
       await tester.pumpAndSettle();
       expect(
         tester

@@ -11,10 +11,10 @@ class HomeBottomNavigation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-    const labels = ['Ana Sayfa', 'İlan Oluştur', 'Ara', 'Profilim'];
+    const labels = ['Ana Sayfa', 'Programım', 'Ara', 'Profilim'];
     const icons = [
       Icons.home_filled,
-      Icons.add_circle_outline,
+      Icons.calendar_month_outlined,
       Icons.search,
       Icons.person_outline,
     ];

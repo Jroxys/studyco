@@ -6,6 +6,7 @@ import '../../profile/widgets/profile_repository_scope.dart';
 import '../../applications/domain/applications_repository.dart';
 import '../../applications/models/application.dart';
 import '../widgets/post_owner_card.dart';
+import '../../schedule/screens/teacher_schedule_screen.dart';
 
 /// Read-only detail view, reusable by Home and future Search routes.
 /// The caller passes the selected Post itself; no sample data or repository copy.
@@ -369,26 +370,43 @@ class _PostDetailsScreenState extends State<PostDetailsScreen> {
               post: post,
               viewerId: user?.postsOwnerId,
             ),
-            if (hasDescription)
-              _section(
-                context,
-                'Ders Açıklaması',
-                Icons.notes_outlined,
-                [
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: Text(
-                      post.description!,
-                      style: TextStyle(
-                        fontSize: 15,
-                        height: 1.5,
-                        color: colors.primary,
+            if (post.authorId != null &&
+                post.authorId!.trim().isNotEmpty &&
+                post.authorId != user?.postsOwnerId)
+              Padding(
+                padding: const EdgeInsets.only(top: 8, bottom: 4),
+                child: OutlinedButton.icon(
+                  key: const ValueKey('detail-teacher-schedule'),
+                  onPressed:
+                      () => Navigator.of(context).push<void>(
+                        MaterialPageRoute(
+                          builder:
+                              (_) => TeacherScheduleScreen(
+                                teacherId: post.authorId!,
+                                teacherName: post.authorName,
+                                repository: widget.repository,
+                                user: user,
+                              ),
+                        ),
                       ),
+                  icon: const Icon(Icons.calendar_month_outlined),
+                  label: Text('${post.authorName} • Haftalık program'),
+                ),
+              ),
+            if (hasDescription)
+              _section(context, 'Ders Açıklaması', Icons.notes_outlined, [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Text(
+                    post.description!,
+                    style: TextStyle(
+                      fontSize: 15,
+                      height: 1.5,
+                      color: colors.primary,
                     ),
                   ),
-                ],
-                key: 'detail-description',
-              ),
+                ),
+              ], key: 'detail-description'),
             _section(context, 'Tarih ve Saat', Icons.calendar_month_outlined, [
               LayoutBuilder(
                 builder: (context, constraints) {

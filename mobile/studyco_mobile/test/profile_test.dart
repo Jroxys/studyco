@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:studyco_mobile/features/schedule/screens/schedule_screen.dart';
 import 'package:studyco_mobile/core/constants/app_university.dart';
 import 'package:studyco_mobile/app/theme/app_theme.dart';
 import 'package:studyco_mobile/features/home/screens/home_screen.dart';
@@ -485,9 +486,7 @@ void main() {
       await nav(tester, 1);
       expect(
         identical(
-          tester
-              .widget<CreatePostScreen>(find.byType(CreatePostScreen))
-              .repository,
+          tester.widget<ScheduleScreen>(find.byType(ScheduleScreen)).repository,
           repository,
         ),
         isTrue,

@@ -8,6 +8,7 @@ import '../../search/screens/search_screen.dart';
 import '../models/user_profile.dart';
 import '../widgets/profile_widgets.dart';
 import '../widgets/profile_repository_scope.dart';
+import '../domain/profile_repository.dart';
 import 'edit_profile_screen.dart';
 import '../../auth/widgets/session_logout_scope.dart';
 import '../../settings/screens/settings_screen.dart';
@@ -49,10 +50,56 @@ class _ProfileScreenState extends State<ProfileScreen> {
   bool _ratingConfigured = false;
   int _ratingGeneration = 0;
 
+  ProfileRepository? _walletSource;
+  TokenBalance? _tokens;
+  bool _tokensLoading = false;
+  bool _tokensError = false;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _configureRating();
+    _configureTokens();
+  }
+
+  void _configureTokens() {
+    final source = ProfileRepositoryScope.forUser(context, widget.user);
+    if (identical(source, _walletSource)) return;
+    _walletSource = source;
+    _tokens = null;
+    if (source != null) _loadTokens(source);
+  }
+
+  Future<void> _loadTokens(ProfileRepository source) async {
+    // Defer the first setState until the current build has finished.
+    await Future<void>.value();
+    if (!mounted || !identical(source, _walletSource)) return;
+    setState(() {
+      _tokensLoading = true;
+      _tokensError = false;
+    });
+    try {
+      final balance = await source.fetchTokenBalance();
+      if (!mounted || !identical(source, _walletSource)) return;
+      _tokens = balance;
+    } catch (_) {
+      if (!mounted || !identical(source, _walletSource)) return;
+      _tokensError = true;
+    } finally {
+      if (mounted && identical(source, _walletSource)) {
+        setState(() => _tokensLoading = false);
+      }
+    }
+  }
+
+  String get _tokensCaption {
+    if (_tokensLoading) return 'Bakiye yükleniyor…';
+    if (_tokensError) return 'Bakiye bilgisi alınamadı.';
+    final tokens = _tokens;
+    if (tokens == null) return 'Bakiye bilgisi henüz mevcut değil.';
+    return tokens.held > 0
+        ? 'Kullanılabilir • ${tokens.held} token kabul edilen derslerde bloke'
+        : 'Kullanılabilir token';
   }
 
   @override
@@ -330,7 +377,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       extraVerticalPadding: verticalPadding,
                       title: 'Tokenlarım',
                       icon: Icons.local_cafe_outlined,
-                      caption: 'Bakiye bilgisi henüz mevcut değil.',
+                      value: _tokens == null ? '—' : '${_tokens!.available}',
+                      caption: _tokensCaption,
                       actionLabel: 'Token Yükle',
                       onTap: () => _open(context, ProfileDestination.tokens),
                     ),

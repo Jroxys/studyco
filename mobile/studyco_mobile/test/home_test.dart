@@ -512,7 +512,7 @@ void main() {
       expect(find.text('Henüz bildirimin yok.'), findsOneWidget);
       await tester.pageBack();
       await tester.pumpAndSettle();
-      for (final entry in {1: 'İlan Oluştur'}.entries) {
+      for (final entry in {1: 'Programım'}.entries) {
         await tester.tap(find.byKey(ValueKey('home-nav-${entry.key}')));
         await tester.pumpAndSettle();
         expect(

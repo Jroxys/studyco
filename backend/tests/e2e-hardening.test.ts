@@ -171,6 +171,7 @@ describe('full flow and authentication boundary', () => {
       ['GET', '/api/v1/me/listings'],
       ['GET', `/api/v1/listings/${id}`],
       ['PATCH', `/api/v1/listings/${id}`],
+      ['DELETE', `/api/v1/listings/${id}`],
       ['POST', `/api/v1/listings/${id}/requests`],
       ['GET', '/api/v1/me/requests'],
       ['GET', `/api/v1/requests/${id}`],
