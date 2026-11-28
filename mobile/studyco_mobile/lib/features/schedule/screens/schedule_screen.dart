@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../applications/screens/applications_screen.dart';
+import '../../applications/screens/lesson_requests_screen.dart';
 import '../../home/widgets/home_bottom_navigation.dart';
 import '../../posts/domain/posts_repository.dart';
 import '../../posts/models/post.dart';
@@ -180,12 +180,10 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
   void _openApplications(Post slot) => Navigator.of(context).push<void>(
     MaterialPageRoute(
       builder:
-          (_) => ApplicationsScreen(
-            postsRepository: widget.repository,
-            repository: widget.repository.applicationsRepository,
+          (_) => LessonRequestsScreen(
+            post: slot,
+            repository: widget.repository.applicationsRepository!,
             user: _user,
-            incoming: true,
-            postId: slot.id,
           ),
     ),
   );

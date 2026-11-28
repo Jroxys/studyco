@@ -4,7 +4,7 @@ import '../../posts/domain/posts_repository.dart';
 import '../../posts/models/post.dart';
 import '../../posts/screens/create_post_screen.dart';
 import '../../posts/screens/post_details_screen.dart';
-import '../../applications/screens/applications_screen.dart';
+import '../../applications/screens/lesson_requests_screen.dart';
 import '../models/user_profile.dart';
 
 class MyPostsScreen extends StatefulWidget {
@@ -118,12 +118,10 @@ class _MyPostsScreenState extends State<MyPostsScreen> {
   void _openApplications(Post post) => Navigator.of(context).push<void>(
     MaterialPageRoute(
       builder:
-          (_) => ApplicationsScreen(
-            postsRepository: widget.repository,
-            repository: widget.repository.applicationsRepository,
+          (_) => LessonRequestsScreen(
+            post: post,
+            repository: widget.repository.applicationsRepository!,
             user: widget.user,
-            incoming: true,
-            postId: post.id,
           ),
     ),
   );

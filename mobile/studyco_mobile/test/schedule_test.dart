@@ -5,6 +5,7 @@ import 'package:studyco_mobile/app/theme/app_theme.dart';
 import 'package:studyco_mobile/core/data/remote_catalog.dart';
 import 'package:studyco_mobile/features/profile/screens/my_posts_screen.dart';
 import 'package:studyco_mobile/features/applications/models/application.dart';
+import 'package:studyco_mobile/features/applications/screens/lesson_requests_screen.dart';
 import 'package:studyco_mobile/features/posts/data/in_memory_posts_repository.dart';
 import 'package:studyco_mobile/features/posts/data/remote_posts_repository.dart';
 import 'package:studyco_mobile/features/posts/models/post.dart';
@@ -441,12 +442,19 @@ void main() {
       find.byKey(const ValueKey('my-post-applications-booked-slot')),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Dersin Talepleri'), findsOneWidget);
+    expect(find.text('Talep Edenler'), findsOneWidget);
+    expect(find.text('3 öğrenci talep gönderdi'), findsOneWidget);
+    // Students, not repeated lesson cards; the lesson is named once.
+    expect(find.text('Python Programlama'), findsOneWidget);
     // All three requests of this listing, none of the other listing.
-    expect(find.text('Öğrenci a'), findsWidgets);
-    expect(find.text('Öğrenci b'), findsWidgets);
-    expect(find.text('Öğrenci c'), findsWidgets);
+    expect(find.text('Öğrenci a'), findsOneWidget);
+    expect(find.text('Öğrenci b'), findsOneWidget);
+    expect(find.text('Öğrenci c'), findsOneWidget);
     expect(find.text('Öğrenci d'), findsNothing);
+    expect(find.text('Kabul edildi'), findsOneWidget);
+    expect(find.text('Otomatik iptal'), findsNWidgets(2));
+    // Nothing is waiting, so no decision buttons.
+    expect(find.text('Kabul et'), findsNothing);
   });
 
   test('Remote listings map total and pending request counts', () async {
@@ -472,5 +480,54 @@ void main() {
     final mine = posts.posts.singleWhere((p) => p.id == 'mine');
     expect(mine.applicationCount, 4);
     expect(mine.pendingApplicationCount, 0);
+  });
+
+  testWidgets('Talep edenler lists students and accepts a waiting one', (
+    tester,
+  ) async {
+    final open = slot('open-slot', start: DateTime(2030, 1, 3, 14));
+    Application waiting(String id) => Application(
+      id: id,
+      postId: 'open-slot',
+      applicantId: 'student-$id',
+      teacherId: sampleHomeUser.postsOwnerId,
+      status: ApplicationStatus.pending,
+      applicant: ApplicationPerson(id: 'student-$id', firstName: 'Öğrenci $id'),
+      listing: ApplicationListing(
+        id: 'open-slot',
+        startAt: DateTime(2030, 1, 3, 14),
+        endAt: DateTime(2030, 1, 3, 15),
+      ),
+    );
+    final repo = InMemoryPostsRepository(
+      initialPosts: [open],
+      initialApplications: [waiting('x'), waiting('y')],
+    );
+    addTearDown(repo.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: LessonRequestsScreen(
+          post: open,
+          repository: repo.applicationsRepository,
+          user: sampleHomeUser,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('2 öğrenci talep gönderdi'), findsOneWidget);
+    expect(find.text('Beklemede'), findsNWidgets(2));
+
+    await tester.tap(find.byKey(const ValueKey('lesson-request-accept-x')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Öğrenci x ile ders yapmayı'), findsOneWidget);
+    await tester.tap(find.widgetWithText(FilledButton, 'Kabul et').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Talep kabul edildi.'), findsOneWidget);
+    expect(find.text('Kabul edildi'), findsOneWidget);
+    // Both students stay on the list after the decision.
+    expect(find.text('Öğrenci x'), findsOneWidget);
+    expect(find.text('Öğrenci y'), findsOneWidget);
   });
 }
