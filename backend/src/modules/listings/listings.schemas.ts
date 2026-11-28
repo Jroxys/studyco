@@ -72,6 +72,7 @@ export const listingQuerySchema = z.object({
   maxPrice: z.coerce.number().int().min(0).max(3).optional(),
   q: z.string().trim().min(1).max(160).optional(),
   mine: z.enum(['true', 'false']).optional(),
+  teacherId: z.string().uuid().optional(),
   limit: z.coerce.number().int().min(1).max(50).default(20),
   cursor: z.string().min(1).max(500).optional()
 });
@@ -84,5 +85,6 @@ export const listingResponses = {
     401: error,
     500: error
   },
-  myList: { 200: z.array(myListing), 401: error, 500: error }
+  myList: { 200: z.array(myListing), 401: error, 500: error },
+  deleted: { 204: z.null(), 400: error, 401: error, 403: error, 404: error, 409: error, 500: error }
 } as const;

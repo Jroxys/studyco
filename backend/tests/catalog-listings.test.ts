@@ -537,3 +537,73 @@ describe('GET /me/listings and public users', () => {
     expect(missing.json().error.code).toBe('USER_NOT_FOUND');
   });
 });
+
+describe('weekly schedule support', () => {
+  it('filters listings by teacher', async () => {
+    const value = await app();
+    const [first, second, viewer] = [
+      await account(value),
+      await account(value),
+      await account(value)
+    ];
+    const course = await createCourse(pool, await department());
+    const location = await createLocation(pool);
+    const mine = await create(value, first, course, location, { topic: 'First teacher slot' });
+    await create(value, second, course, location, { topic: 'Second teacher slot' });
+
+    const response = await value.inject({
+      method: 'GET',
+      url: `/api/v1/listings?teacherId=${first.user.id}`,
+      headers: auth(viewer.accessToken)
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json().items.map((x: Item) => x.id)).toEqual([mine.id]);
+
+    const invalid = await value.inject({
+      method: 'GET',
+      url: '/api/v1/listings?teacherId=not-a-uuid',
+      headers: auth(viewer.accessToken)
+    });
+    expect(invalid.statusCode).toBe(400);
+  });
+
+  it('removes only own open slots that have no requests', async () => {
+    const value = await app();
+    const [teacher, other, student] = [
+      await account(value),
+      await account(value),
+      await account(value)
+    ];
+    const course = await createCourse(pool, await department());
+    const location = await createLocation(pool);
+    const free = await create(value, teacher, course, location, {
+      startAt: future(30),
+      endAt: future(31)
+    });
+    const requested = await create(value, teacher, course, location, {
+      startAt: future(40),
+      endAt: future(41)
+    });
+
+    const remove = (id: string, who: Account) =>
+      value.inject({
+        method: 'DELETE',
+        url: `/api/v1/listings/${id}`,
+        headers: auth(who.accessToken)
+      });
+
+    expect((await remove(free.id, other)).statusCode).toBe(403);
+    expect((await remove(free.id, teacher)).statusCode).toBe(204);
+    expect((await remove(free.id, teacher)).statusCode).toBe(404);
+
+    const apply = await value.inject({
+      method: 'POST',
+      url: `/api/v1/listings/${requested.id}/requests`,
+      headers: auth(student.accessToken)
+    });
+    expect(apply.statusCode).toBe(201);
+    const blocked = await remove(requested.id, teacher);
+    expect(blocked.statusCode).toBe(409);
+    expect(blocked.json().error.code).toBe('LISTING_HAS_REQUESTS');
+  });
+});
