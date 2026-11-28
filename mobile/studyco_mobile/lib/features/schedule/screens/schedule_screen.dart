@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../applications/screens/lesson_requests_screen.dart';
 import '../../home/widgets/home_bottom_navigation.dart';
 import '../../posts/domain/posts_repository.dart';
 import '../../posts/models/post.dart';
@@ -164,11 +165,28 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
   }
 
   String _badge(Post slot) {
-    if (slot.status == PostStatus.booked) return 'Rezerve edildi';
+    if (slot.status == PostStatus.booked) {
+      final total = slot.applicationCount ?? 0;
+      return total > 1 ? 'Rezerve edildi • $total başvuru' : 'Rezerve edildi';
+    }
     if (!slot.startsAt.isAfter(widget.clock())) return 'Geçti';
-    final count = slot.applicationCount ?? 0;
-    return count > 0 ? '$count başvuru bekliyor' : 'Başvuruya açık';
+    final pending = slot.pendingApplicationCount ?? slot.applicationCount ?? 0;
+    final total = slot.applicationCount ?? pending;
+    if (pending > 0) return '$pending başvuru bekliyor';
+    return total > 0 ? '$total başvuru' : 'Başvuruya açık';
   }
+
+  /// Every request this slot received, so none disappear after an accept.
+  void _openApplications(Post slot) => Navigator.of(context).push<void>(
+    MaterialPageRoute(
+      builder:
+          (_) => LessonRequestsScreen(
+            post: slot,
+            repository: widget.repository.applicationsRepository!,
+            user: _user,
+          ),
+    ),
+  );
 
   bool _removable(Post slot) =>
       slot.status == PostStatus.published &&
@@ -302,6 +320,12 @@ class _ScheduleScreenState extends State<ScheduleScreen> {
                       (slot) => ScheduleSlotTile(
                         slot: slot,
                         badge: _badge(slot),
+                        onTap:
+                            (slot.applicationCount ?? 0) > 0 &&
+                                    widget.repository.applicationsRepository !=
+                                        null
+                                ? () => _openApplications(slot)
+                                : null,
                         trailing:
                             _busy.contains(slot.id)
                                 ? const Padding(

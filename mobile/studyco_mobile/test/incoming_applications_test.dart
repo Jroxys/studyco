@@ -504,7 +504,7 @@ void main() {
             .incoming,
         isTrue,
       );
-      expect(find.text('Gelen Başvurular'), findsOneWidget);
+      expect(find.text('Gelen Ders Talepleri'), findsOneWidget);
       expect(find.byKey(const ValueKey('application-p1')), findsOneWidget);
       expect(find.byKey(const ValueKey('application-other')), findsNothing);
       await tester.pageBack();

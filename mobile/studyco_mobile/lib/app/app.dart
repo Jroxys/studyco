@@ -24,6 +24,7 @@ import '../core/data/remote_catalog.dart';
 import '../core/session/auth_session.dart';
 import '../core/session/auth_session_scope.dart';
 import '../features/auth/screens/login_screen.dart';
+import '../features/messages/widgets/messages_repository_scope.dart';
 import 'session/signed_in_home.dart';
 import 'session/signed_in_services.dart';
 import '../features/auth/widgets/session_logout_scope.dart';
@@ -247,7 +248,10 @@ class _MyAppState extends State<MyApp> {
                                 ? null
                                 : widget.notificationsRepository ??
                                     _previewNotifications),
-                        child: child!,
+                        child: MessagesRepositoryScope(
+                          repository: services?.messages,
+                          child: child!,
+                        ),
                       ),
                     ),
                   ),

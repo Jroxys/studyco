@@ -121,7 +121,12 @@ void main() {
         tester
             .widgetList<ProfileActionTile>(activities)
             .map((tile) => tile.label),
-        ['İlanlarım', 'Başvurularım', 'Gelen Başvurular', 'Değerlendirmelerim'],
+        [
+          'Verdiğim Dersler',
+          'Ders Taleplerim',
+          'Gelen Ders Talepleri',
+          'Değerlendirmelerim',
+        ],
       );
       final rows =
           activities

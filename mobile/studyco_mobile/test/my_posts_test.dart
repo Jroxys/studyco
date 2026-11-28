@@ -122,7 +122,7 @@ void main() {
       expect(find.text('mine'), findsOneWidget);
       expect(find.text('other'), findsNothing);
       expect(find.text('legacy'), findsNothing);
-      await tester.tap(find.text('Geçmiş İlanlar'));
+      await tester.tap(find.text('Geçmiş Dersler'));
       await tester.pumpAndSettle();
       expect(find.text('past'), findsOneWidget);
     },
@@ -142,7 +142,7 @@ void main() {
     await tester.tap(find.widgetWithText(TextButton, 'İlanı Sil'));
     await tester.pumpAndSettle();
     expect(repo.posts, isEmpty);
-    expect(find.text('Henüz aktif ilanın yok.'), findsOneWidget);
+    expect(find.text('Henüz yaklaşan dersin yok.'), findsOneWidget);
   });
   testWidgets('failed delete preserves post and reports Turkish error', (
     tester,
@@ -283,7 +283,7 @@ void main() {
         tester,
         InMemoryPostsRepository(initialPosts: [post('old', past: true)]),
       );
-      await tester.tap(find.text('Geçmiş İlanlar'));
+      await tester.tap(find.text('Geçmiş Dersler'));
       await tester.pumpAndSettle();
       expect(find.text('Süresi Doldu'), findsOneWidget);
       expect(find.text('Tamamlandı'), findsNothing);

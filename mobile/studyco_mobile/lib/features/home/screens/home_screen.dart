@@ -9,6 +9,8 @@ import '../../profile/widgets/profile_repository_scope.dart';
 import '../../profile/navigation/profile_navigation.dart';
 import '../widgets/home_bottom_navigation.dart';
 import '../widgets/home_header.dart';
+import '../../messages/screens/conversations_screen.dart';
+import '../../messages/widgets/messages_repository_scope.dart';
 import '../../notifications/domain/notifications_repository.dart';
 import '../../notifications/screens/notifications_screen.dart';
 import '../../notifications/widgets/notifications_repository_scope.dart';
@@ -134,6 +136,15 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _destination(String name) {
+    final messages = MessagesRepositoryScope.maybeOf(context);
+    if (name == 'Mesajlar' && messages != null) {
+      Navigator.of(context).push<void>(
+        MaterialPageRoute(
+          builder: (_) => ConversationsScreen(repository: messages),
+        ),
+      );
+      return;
+    }
     if (name == 'Profilim' && widget.onDestination == null) {
       ProfileNavigation.open(
         context,
@@ -205,6 +216,10 @@ class _HomeScreenState extends State<HomeScreen> {
                         user: _user,
                         isPreview: widget.isPreview,
                         onMessages: () => _destination('Mesajlar'),
+                        unreadMessages:
+                            MessagesRepositoryScope.maybeOf(
+                              context,
+                            )?.unreadCount,
                         unreadNotifications: _notifications?.unreadCount ?? 0,
                         onNotifications: _openNotifications,
                         onProfile: () => _destination('Profilim'),

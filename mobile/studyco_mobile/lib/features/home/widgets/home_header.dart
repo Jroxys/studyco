@@ -11,7 +11,11 @@ class HomeHeader extends StatelessWidget {
     required this.onProfile,
     this.isPreview = false,
     this.unreadNotifications = 0,
+    this.unreadMessages,
   });
+
+  /// Overrides [UserProfile.unreadMessages] when a chat source is available.
+  final int? unreadMessages;
   final UserProfile user;
   final VoidCallback onMessages;
   final VoidCallback onNotifications;
@@ -125,7 +129,7 @@ class HomeHeader extends StatelessWidget {
                 context,
                 'Mesajlar',
                 Icons.chat_bubble_outline,
-                user.unreadMessages,
+                unreadMessages ?? user.unreadMessages,
                 onMessages,
               ),
               const SizedBox(width: 4),
