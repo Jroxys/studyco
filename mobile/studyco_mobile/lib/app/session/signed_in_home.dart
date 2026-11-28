@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../features/home/screens/home_screen.dart';
-import '../../features/posts/screens/create_post_screen.dart';
+import '../../features/schedule/screens/schedule_screen.dart';
 import '../../features/posts/screens/post_details_screen.dart';
 import 'signed_in_services.dart';
 
@@ -33,10 +33,8 @@ class SignedInHome extends StatelessWidget {
             () => Navigator.of(context).push<bool>(
               MaterialPageRoute<bool>(
                 builder:
-                    (_) => CreatePostScreen(
-                      repository: services.posts,
-                      user: user,
-                    ),
+                    (_) =>
+                        ScheduleScreen(repository: services.posts, user: user),
               ),
             ),
       );

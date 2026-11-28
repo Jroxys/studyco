@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../posts/domain/posts_repository.dart';
-import '../../posts/screens/create_post_screen.dart';
+import '../../schedule/screens/schedule_screen.dart';
 import '../../search/screens/search_screen.dart';
 import '../models/user_profile.dart';
 import '../screens/profile_screen.dart';
@@ -41,7 +41,7 @@ abstract final class ProfileNavigation {
                   navigator.push<bool>(
                     MaterialPageRoute(
                       builder:
-                          (_) => CreatePostScreen(
+                          (_) => ScheduleScreen(
                             repository: repository,
                             user: user,
                             onHome: returnHome,

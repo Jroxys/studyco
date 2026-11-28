@@ -9,6 +9,7 @@ import 'package:studyco_mobile/features/auth/screens/register_screen.dart';
 import 'package:studyco_mobile/features/posts/data/department_courses.dart';
 import 'package:studyco_mobile/features/posts/data/in_memory_posts_repository.dart';
 import 'package:studyco_mobile/features/posts/models/post.dart';
+import 'package:studyco_mobile/features/posts/screens/create_post_screen.dart';
 import 'package:studyco_mobile/features/search/domain/post_search.dart';
 import 'package:studyco_mobile/features/search/screens/search_screen.dart';
 import 'create_post_test.dart' as create;
@@ -198,7 +199,16 @@ void main() {
         'Usul Ders',
       ]);
 
-      await tester.tap(find.byKey(const ValueKey('home-nav-1')));
+      // The Create form is no longer a tab; it still shares the catalogs.
+      Navigator.of(tester.element(find.byType(SearchScreen))).push(
+        MaterialPageRoute<void>(
+          builder:
+              (_) => CreatePostScreen(
+                repository: repository,
+                user: sampleHomeUser,
+              ),
+        ),
+      );
       await tester.pumpAndSettle();
       expect(
         menuValues<String>(

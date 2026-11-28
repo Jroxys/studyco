@@ -239,7 +239,7 @@ class _ReviewsScreenState extends State<ReviewsScreen> {
                       children: [
                         Text(
                           widget.ownReviews
-                              ? 'Diğer öğrencilerin sana verdiği puanlar ve yorumlar.'
+                              ? 'Birlikte ders yaptığın kişilerin puanları ve yorumları.'
                               : 'Bu kullanıcıya verilen puanlar ve yorumlar.',
                           style: const TextStyle(height: 1.5),
                         ),

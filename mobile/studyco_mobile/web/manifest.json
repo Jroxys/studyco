@@ -1,6 +1,6 @@
 {
-    "name": "studyco_mobile",
-    "short_name": "studyco_mobile",
+    "name": "StudyCo",
+    "short_name": "StudyCo",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

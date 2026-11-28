@@ -223,6 +223,13 @@ void main() {
       expect(sent['tokenPrice'], 0);
       expect(sent['topic'], 'Özyineleme');
       expect(posts.posts.where((p) => p.authorId == userId), hasLength(1));
+      // Own slots never show up in Home suggestions or Search.
+      await posts.refresh();
+      expect(
+        posts.discoverablePosts.map((p) => p.authorId),
+        isNot(contains(userId)),
+      );
+      expect(posts.discoverablePosts.map((p) => p.id), contains(listingId));
     });
 
     test(

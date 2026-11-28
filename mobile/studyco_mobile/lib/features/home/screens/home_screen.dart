@@ -128,12 +128,9 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _openCreatePost() async {
-    final published = await widget.onCreatePost!();
-    if (mounted && published == true) {
-      _message(
-        'İlan bu oturumda eklendi. Sunucuya kalıcı olarak yayınlanmadı.',
-      );
-    }
+    await widget.onCreatePost!();
+    // Slots added in the schedule appear in the shared listing snapshot.
+    if (mounted) _load();
   }
 
   void _destination(String name) {
@@ -156,7 +153,7 @@ class _HomeScreenState extends State<HomeScreen> {
       );
       return;
     }
-    if (name == 'İlan Oluştur' && widget.onCreatePost != null) {
+    if (name == 'Programım' && widget.onCreatePost != null) {
       _openCreatePost();
       return;
     }
@@ -384,7 +381,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   return;
                 }
                 _destination(
-                  const ['Ana Sayfa', 'İlan Oluştur', 'Ara', 'Profilim'][index],
+                  const ['Ana Sayfa', 'Programım', 'Ara', 'Profilim'][index],
                 );
               },
             ),

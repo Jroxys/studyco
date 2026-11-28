@@ -136,7 +136,16 @@ class FakeBackend {
         return _json(user);
       case 'GET /listings':
         return _json({
-          'items': listings.where((l) => l['teacher']['id'] != userId).toList(),
+          'items':
+              listings
+                  .where((l) => l['teacher']['id'] != userId)
+                  .where(
+                    (l) =>
+                        request.url.queryParameters['teacherId'] == null ||
+                        l['teacher']['id'] ==
+                            request.url.queryParameters['teacherId'],
+                  )
+                  .toList(),
           'nextCursor': null,
         });
       case 'GET /me/listings':
@@ -158,6 +167,17 @@ class FakeBackend {
         );
         listings.add(created);
         return _json(created, 201);
+    }
+    final remove = RegExp(r'^DELETE /listings/([^/]+)$').firstMatch(key);
+    if (remove != null) {
+      final id = remove.group(1);
+      final index = listings.indexWhere((l) => l['id'] == id);
+      if (index < 0) return _error(404, 'LISTING_NOT_FOUND');
+      if (studentRequests.any((r) => r['listing']['id'] == id)) {
+        return _error(409, 'LISTING_HAS_REQUESTS');
+      }
+      listings.removeAt(index);
+      return http.Response('', 204);
     }
     final apply = RegExp(r'^POST /listings/([^/]+)/requests$').firstMatch(key);
     if (apply != null) {

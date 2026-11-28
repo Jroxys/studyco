@@ -4,7 +4,7 @@ import '../../../core/widgets/academic_catalog_scope.dart';
 import '../../home/widgets/home_bottom_navigation.dart';
 import '../../posts/domain/posts_repository.dart';
 import '../../posts/widgets/location_catalog_scope.dart';
-import '../../posts/screens/create_post_screen.dart';
+import '../../schedule/screens/schedule_screen.dart';
 import '../../posts/screens/post_details_screen.dart';
 import '../../profile/models/user_profile.dart';
 import '../../profile/navigation/profile_navigation.dart';
@@ -200,7 +200,7 @@ class _SearchScreenState extends State<SearchScreen> {
           Navigator.of(context).push<bool>(
             MaterialPageRoute(
               builder:
-                  (_) => CreatePostScreen(
+                  (_) => ScheduleScreen(
                     repository: widget.repository,
                     user: widget.user,
                     onHome: () {

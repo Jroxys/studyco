@@ -2,7 +2,7 @@
     <!-- The app talks to the StudyCo REST API. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="studyco_mobile"
+        android:label="StudyCo"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

@@ -36,6 +36,13 @@ class RemotePostsRepository extends PostsRepository {
   @override
   List<Post> get posts => List.unmodifiable(_posts.values);
 
+  /// Home suggestions and Search show other teachers' open slots only; the
+  /// user's own slots live in "Programım".
+  @override
+  List<Post> get discoverablePosts => List.unmodifiable(
+    super.discoverablePosts.where((post) => post.authorId != userId),
+  );
+
   @override
   Future<void> refresh() async {
     final results = await Future.wait([
@@ -85,6 +92,53 @@ class RemotePostsRepository extends PostsRepository {
     );
     final saved = postFromListing(created as Map<String, dynamic>);
     _posts[saved.id] = saved;
+    _notify();
+  }
+
+  @override
+  Future<List<Post>> fetchTeacherSchedule(
+    String teacherId, {
+    required DateTime from,
+    required DateTime to,
+  }) async {
+    if (teacherId == userId) {
+      await refresh();
+      return super.fetchTeacherSchedule(teacherId, from: from, to: to);
+    }
+    final rows = await fetchAllPages(
+      api,
+      '/listings',
+      query: {
+        'teacherId': teacherId,
+        'from': from.toUtc().toIso8601String(),
+        'to': to.toUtc().toIso8601String(),
+      },
+    );
+    final slots = rows.map(postFromListing).toList();
+    // Keep them in the shared snapshot so details and apply see the slot.
+    for (final slot in slots) {
+      _posts[slot.id] = slot;
+    }
+    if (slots.isNotEmpty) _notify();
+    return slots;
+  }
+
+  /// Removes an open slot nobody has applied to (backend enforces this).
+  @override
+  Future<void> deletePost(String id, {required String ownerId}) async {
+    if (ownerId != userId) {
+      throw StateError('Bu ders saati sana ait değil.');
+    }
+    try {
+      await api.delete('/listings/$id');
+    } on ApiException catch (error) {
+      throw StateError(
+        error.code == 'LISTING_HAS_REQUESTS'
+            ? 'Başvuru alan veya rezerve edilmiş bir ders saati silinemez.'
+            : apiErrorMessage(error, fallback: 'Ders saati silinemedi.'),
+      );
+    }
+    _posts.remove(id);
     _notify();
   }
 

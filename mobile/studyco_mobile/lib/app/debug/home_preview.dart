@@ -4,7 +4,7 @@ import '../../features/applications/screens/applications_screen.dart';
 import '../../features/home/screens/home_screen.dart';
 import '../../features/posts/data/in_memory_posts_repository.dart';
 import '../../features/posts/data/sample_posts.dart';
-import '../../features/posts/screens/create_post_screen.dart';
+import '../../features/schedule/screens/schedule_screen.dart';
 import '../../features/posts/screens/post_details_screen.dart';
 import 'home_preview_data.dart';
 
@@ -78,7 +78,7 @@ class _HomePreviewHostState extends State<_HomePreviewHost> {
         () => Navigator.of(context).push<bool>(
           MaterialPageRoute<bool>(
             builder:
-                (_) => CreatePostScreen(
+                (_) => ScheduleScreen(
                   repository: _repository,
                   user: sampleHomeUser,
                 ),

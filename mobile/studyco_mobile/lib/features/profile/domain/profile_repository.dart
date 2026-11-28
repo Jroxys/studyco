@@ -27,12 +27,23 @@ class ProfileChanges {
       departmentId == null;
 }
 
+/// Token wallet of the signed-in account. [held] is blocked for accepted
+/// lessons until they are settled.
+class TokenBalance {
+  const TokenBalance({required this.available, required this.held});
+  final int available;
+  final int held;
+}
+
 /// Source for one authenticated account. Adapters publish only confirmed
 /// snapshots and retain the last good snapshot on errors.
 abstract class ProfileRepository extends ChangeNotifier {
   String? get userId;
   UserProfile? get current;
   Future<UserProfile> fetchProfile();
+
+  /// Null when this source has no wallet (e.g. local previews).
+  Future<TokenBalance?> fetchTokenBalance() async => null;
   Future<List<AcademicDepartment>> fetchDepartments();
   Future<UserProfile> updateProfile(ProfileChanges changes);
 }
