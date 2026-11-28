@@ -1,6 +1,8 @@
 import 'dart:async';
 import '../../reviews/widgets/review_request_action.dart';
 import 'package:flutter/material.dart';
+import '../../messages/screens/chat_screen.dart';
+import '../../messages/widgets/messages_repository_scope.dart';
 import '../../posts/domain/posts_repository.dart';
 import '../../posts/models/post.dart';
 import '../../profile/models/user_profile.dart';
@@ -18,7 +20,11 @@ class ApplicationsScreen extends StatefulWidget {
     this.incoming = false,
     this.initialApplicationId,
     this.openAtCompletion = false,
+    this.postId,
   });
+
+  /// With [incoming], limits the list to the requests of one listing/slot.
+  final String? postId;
   final PostsRepository postsRepository;
   final ApplicationsRepository? repository;
   final UserProfile user;
@@ -32,6 +38,18 @@ class ApplicationsScreen extends StatefulWidget {
 }
 
 class _ApplicationsScreenState extends State<ApplicationsScreen> {
+  /// Incoming or own requests, optionally only those of [ApplicationsScreen.postId].
+  List<Application> _scope(ApplicationsRepository source) {
+    final all =
+        widget.incoming
+            ? source.forOwner(widget.user.postsOwnerId)
+            : source.forApplicant(widget.user.postsOwnerId);
+    final postId = widget.postId;
+    return postId == null
+        ? all
+        : all.where((item) => item.postId == postId).toList();
+  }
+
   ApplicationFilter _filter = ApplicationFilter.all;
   bool _loading = true;
   String? _error;
@@ -75,10 +93,7 @@ class _ApplicationsScreenState extends State<ApplicationsScreen> {
         return;
       }
       final source = widget.repository;
-      final entries =
-          widget.incoming
-              ? source?.forOwner(widget.user.postsOwnerId)
-              : source?.forApplicant(widget.user.postsOwnerId);
+      final entries = source == null ? null : _scope(source);
       if (entries?.any((item) => item.id == id) != true) {
         setState(() => _initialTargetMissing = true);
         return;
@@ -315,10 +330,7 @@ class _ApplicationsScreenState extends State<ApplicationsScreen> {
         child: _empty('Başvurular şu anda görüntülenemiyor.'),
       );
     }
-    final all =
-        widget.incoming
-            ? source.forOwner(widget.user.postsOwnerId)
-            : source.forApplicant(widget.user.postsOwnerId);
+    final all = _scope(source);
     final filtered = all.where(_filter.matches).toList();
     if (filtered.isEmpty) {
       return SliverToBoxAdapter(
@@ -420,7 +432,11 @@ class _ApplicationsScreenState extends State<ApplicationsScreen> {
         Theme.of(context).colorScheme.surface,
       ),
       title: Text(
-        widget.incoming ? 'Gelen Başvurular' : 'Başvurularım',
+        widget.postId != null
+            ? 'Dersin Talepleri'
+            : widget.incoming
+            ? 'Gelen Ders Talepleri'
+            : 'Ders Taleplerim',
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),
@@ -1066,6 +1082,45 @@ class _ApplicationDetailsSheetState extends State<_ApplicationDetailsSheet> {
                           if (application.status ==
                                   ApplicationStatus.accepted &&
                               !application.isLocallyCancelled) ...[
+                            if (application.conversationId != null &&
+                                MessagesRepositoryScope.maybeOf(context) !=
+                                    null) ...[
+                              FilledButton.icon(
+                                key: const ValueKey('application-chat'),
+                                onPressed:
+                                    () => Navigator.of(context).push<void>(
+                                      MaterialPageRoute(
+                                        builder:
+                                            (_) => ChatScreen(
+                                              repository:
+                                                  MessagesRepositoryScope.maybeOf(
+                                                    context,
+                                                  )!,
+                                              conversationId:
+                                                  application.conversationId!,
+                                              title:
+                                                  (widget.incoming
+                                                      ? application
+                                                          .applicant
+                                                          ?.displayName
+                                                      : application
+                                                          .teacher
+                                                          ?.displayName) ??
+                                                  'Sohbet',
+                                              subtitle:
+                                                  application.listing?.topic,
+                                            ),
+                                      ),
+                                    ),
+                                icon: const Icon(Icons.chat_bubble_outline),
+                                label: Text(
+                                  widget.incoming
+                                      ? 'Öğrenciye mesaj gönder'
+                                      : 'Hocaya mesaj gönder',
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                            ],
                             _LessonCompletionCard(
                               key: _completionAnchor,
                               application: application,

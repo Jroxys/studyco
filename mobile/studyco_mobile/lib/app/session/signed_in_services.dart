@@ -4,6 +4,7 @@ import '../../core/api/api_client.dart';
 import '../../core/data/academic_catalog.dart';
 import '../../core/data/remote_catalog.dart';
 import '../../core/session/auth_session.dart';
+import '../../features/messages/data/remote_messages_repository.dart';
 import '../../features/notifications/data/request_notifications_repository.dart';
 import '../../features/posts/data/campus_locations.dart';
 import '../../features/posts/data/remote_posts_repository.dart';
@@ -35,6 +36,7 @@ class SignedInServices extends ChangeNotifier {
       userId: userId,
       applications: posts.applicationsRepository,
     );
+    messages = RemoteMessagesRepository(api: session.api, userId: userId);
   }
 
   final AuthSession session;
@@ -43,6 +45,7 @@ class SignedInServices extends ChangeNotifier {
   late final RemoteProfileRepository profile;
   late final RemoteReviewsRepository reviews;
   late final RequestNotificationsRepository notifications;
+  late final RemoteMessagesRepository messages;
 
   AcademicCatalog _academic;
   LocationCatalog _locations = CampusLocations.catalog;
@@ -67,6 +70,7 @@ class SignedInServices extends ChangeNotifier {
       await profile.fetchProfile().catchError((_) => profile.current);
       if (_disposed) return;
       await posts.refreshQuietly();
+      await messages.refresh().catchError((_) {});
     } catch (error) {
       loadError = apiErrorMessage(
         error,
@@ -82,6 +86,7 @@ class SignedInServices extends ChangeNotifier {
     // Let routes that listen to these sources unmount first.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       notifications.dispose();
+      messages.dispose();
       reviews.dispose();
       profile.dispose();
       posts.dispose();

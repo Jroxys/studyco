@@ -4,6 +4,7 @@ import '../../posts/domain/posts_repository.dart';
 import '../../posts/models/post.dart';
 import '../../posts/screens/create_post_screen.dart';
 import '../../posts/screens/post_details_screen.dart';
+import '../../applications/screens/applications_screen.dart';
 import '../models/user_profile.dart';
 
 class MyPostsScreen extends StatefulWidget {
@@ -112,6 +113,21 @@ class _MyPostsScreenState extends State<MyPostsScreen> {
     if (mounted && saved == true) _message('İlan güncellendi.');
   }
 
+  /// Every request this listing received: pending, accepted, rejected and
+  /// auto-cancelled ones.
+  void _openApplications(Post post) => Navigator.of(context).push<void>(
+    MaterialPageRoute(
+      builder:
+          (_) => ApplicationsScreen(
+            postsRepository: widget.repository,
+            repository: widget.repository.applicationsRepository,
+            user: widget.user,
+            incoming: true,
+            postId: post.id,
+          ),
+    ),
+  );
+
   Widget _card(Post post, DateTime now) {
     final colors = Theme.of(context).colorScheme;
     final busy = _deleting.contains(post.id);
@@ -198,7 +214,23 @@ class _MyPostsScreenState extends State<MyPostsScreen> {
           Text(post.offerLabel),
           if (post.applicationCount != null) ...[
             const SizedBox(height: 8),
-            Text('Gelen başvuru: ${post.applicationCount}'),
+            Text(
+              (post.pendingApplicationCount ?? 0) > 0
+                  ? 'Gelen talep: ${post.applicationCount} '
+                      '(${post.pendingApplicationCount} bekliyor)'
+                  : 'Gelen talep: ${post.applicationCount}',
+              key: ValueKey('my-post-count-${post.id}'),
+            ),
+            if (post.applicationCount! > 0 &&
+                widget.repository.applicationsRepository != null) ...[
+              const SizedBox(height: 8),
+              FilledButton.tonalIcon(
+                key: ValueKey('my-post-applications-${post.id}'),
+                onPressed: busy ? null : () => _openApplications(post),
+                icon: const Icon(Icons.people_outline),
+                label: const Text('Talepleri gör'),
+              ),
+            ],
           ],
           if (!ended && post.status == PostStatus.published) ...[
             const SizedBox(height: 14),
@@ -239,7 +271,7 @@ class _MyPostsScreenState extends State<MyPostsScreen> {
   Widget build(BuildContext context) => DefaultTabController(
     length: 2,
     child: Scaffold(
-      appBar: AppBar(title: const Text('İlanlarım')),
+      appBar: AppBar(title: const Text('Verdiğim Dersler')),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -249,12 +281,14 @@ class _MyPostsScreenState extends State<MyPostsScreen> {
               children: [
                 const Padding(
                   padding: EdgeInsets.fromLTRB(16, 12, 16, 16),
-                  child: Text('Oluşturduğun ilanları görüntüle ve yönet.'),
+                  child: Text(
+                    'Programına eklediğin ders saatlerini ve gelen talepleri gör.',
+                  ),
                 ),
                 const TabBar(
                   tabs: [
-                    Tab(text: 'Aktif İlanlar'),
-                    Tab(text: 'Geçmiş İlanlar'),
+                    Tab(text: 'Yaklaşan Dersler'),
+                    Tab(text: 'Geçmiş Dersler'),
                   ],
                 ),
                 Expanded(
@@ -288,8 +322,8 @@ class _MyPostsScreenState extends State<MyPostsScreen> {
                                       padding: const EdgeInsets.all(24),
                                       child: Text(
                                         past
-                                            ? 'Henüz geçmiş ilanın yok.'
-                                            : 'Henüz aktif ilanın yok.',
+                                            ? 'Henüz geçmiş dersin yok.'
+                                            : 'Henüz yaklaşan dersin yok.',
                                         textAlign: TextAlign.center,
                                       ),
                                     ),

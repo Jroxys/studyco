@@ -173,7 +173,10 @@ class RemotePostsRepository extends PostsRepository {
       },
       rawServerStatus: status,
       authorId: teacher['id'] as String,
-      applicationCount: (json['pendingRequestCount'] as num?)?.toInt(),
+      applicationCount:
+          ((json['requestCount'] ?? json['pendingRequestCount']) as num?)
+              ?.toInt(),
+      pendingApplicationCount: (json['pendingRequestCount'] as num?)?.toInt(),
       title: courseName,
       topic: json['topic'] as String?,
       department: departmentName,

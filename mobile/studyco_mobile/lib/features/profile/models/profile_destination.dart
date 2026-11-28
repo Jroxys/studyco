@@ -1,9 +1,9 @@
 enum ProfileDestination {
   edit('Profili Düzenle'),
   tokens('Token Yükle'),
-  posts('İlanlarım'),
-  applications('Başvurularım'),
-  incomingApplications('Gelen Başvurular'),
+  posts('Verdiğim Dersler'),
+  applications('Ders Taleplerim'),
+  incomingApplications('Gelen Ders Talepleri'),
   reviews('Değerlendirmelerim'),
   settings('Ayarlar'),
   logout('Çıkış Yap');

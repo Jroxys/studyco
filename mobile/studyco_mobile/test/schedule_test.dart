@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:studyco_mobile/app/debug/home_preview_data.dart';
 import 'package:studyco_mobile/app/theme/app_theme.dart';
 import 'package:studyco_mobile/core/data/remote_catalog.dart';
+import 'package:studyco_mobile/features/profile/screens/my_posts_screen.dart';
+import 'package:studyco_mobile/features/applications/models/application.dart';
 import 'package:studyco_mobile/features/posts/data/in_memory_posts_repository.dart';
 import 'package:studyco_mobile/features/posts/data/remote_posts_repository.dart';
 import 'package:studyco_mobile/features/posts/models/post.dart';
@@ -382,5 +384,93 @@ void main() {
     await tester.pumpAndSettle();
     expect(picked, const TimeOfDay(hour: 16, minute: 15));
     expect(hhmm(picked!), '16:15');
+  });
+
+  testWidgets('Accepted listings keep their total and show every request', (
+    tester,
+  ) async {
+    final booked = slot(
+      'booked-slot',
+      start: DateTime(2030, 1, 3, 14),
+      status: PostStatus.booked,
+      applications: 3,
+    );
+    final other = slot('other-slot', start: DateTime(2030, 1, 4, 9));
+    Application request(String id, String postId, ApplicationStatus status) =>
+        Application(
+          id: id,
+          postId: postId,
+          applicantId: 'student-$id',
+          teacherId: sampleHomeUser.postsOwnerId,
+          status: status,
+          applicant: ApplicationPerson(
+            id: 'student-$id',
+            firstName: 'Öğrenci $id',
+          ),
+          listing: ApplicationListing(
+            id: postId,
+            topic: 'Konu $postId',
+            startAt: DateTime(2030, 1, 3, 14),
+            endAt: DateTime(2030, 1, 3, 15),
+          ),
+        );
+    final repo = InMemoryPostsRepository(
+      initialPosts: [booked, other],
+      initialApplications: [
+        request('a', 'booked-slot', ApplicationStatus.accepted),
+        request('b', 'booked-slot', ApplicationStatus.autoCancelled),
+        request('c', 'booked-slot', ApplicationStatus.autoCancelled),
+        request('d', 'other-slot', ApplicationStatus.pending),
+      ],
+    );
+    addTearDown(repo.dispose);
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: MyPostsScreen(repository: repo, user: sampleHomeUser),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Gelen talep: 3'), findsOneWidget);
+    await tester.tap(
+      find.byKey(const ValueKey('my-post-applications-booked-slot')),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Dersin Talepleri'), findsOneWidget);
+    // All three requests of this listing, none of the other listing.
+    expect(find.text('Öğrenci a'), findsWidgets);
+    expect(find.text('Öğrenci b'), findsWidgets);
+    expect(find.text('Öğrenci c'), findsWidgets);
+    expect(find.text('Öğrenci d'), findsNothing);
+  });
+
+  test('Remote listings map total and pending request counts', () async {
+    final backend = FakeBackend();
+    backend.listings.add({
+      ...backend.listing(id: 'mine', teacher: userId),
+      'status': 'BOOKED',
+      'requestCount': 4,
+      'pendingRequestCount': 0,
+    });
+    await backend.session.login('student@example.com', 'secret123');
+    final catalog = RemoteCatalog(backend.session.api);
+    final academic = await catalog.academic();
+    final locations = await catalog.locations();
+    final posts = RemotePostsRepository(
+      api: backend.session.api,
+      userId: userId,
+      academicCatalog: () => academic,
+      locationCatalog: () => locations,
+    );
+    addTearDown(posts.dispose);
+    await posts.refresh();
+    final mine = posts.posts.singleWhere((p) => p.id == 'mine');
+    expect(mine.applicationCount, 4);
+    expect(mine.pendingApplicationCount, 0);
   });
 }

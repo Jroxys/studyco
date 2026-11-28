@@ -14,6 +14,7 @@ class Post {
     this.rawServerStatus,
     this.authorId,
     this.applicationCount,
+    this.pendingApplicationCount,
     required this.title,
     this.topic,
     this.department,
@@ -32,7 +33,12 @@ class Post {
   final PostStatus status;
   final String? rawServerStatus;
   final String? authorId;
+
+  /// Every request this listing received, whatever its outcome.
   final int? applicationCount;
+
+  /// Requests still waiting for the owner's decision.
+  final int? pendingApplicationCount;
   final String title;
   // Nullable for older listings; Create Post requires a nonblank topic.
   final String? topic;
@@ -53,6 +59,7 @@ class Post {
     id: id,
     authorId: authorId,
     applicationCount: applicationCount,
+    pendingApplicationCount: pendingApplicationCount,
     title: title,
     topic: topic,
     department: department,

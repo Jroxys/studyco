@@ -151,7 +151,12 @@ class FakeBackend {
       case 'GET /me/listings':
         return _json([
           for (final l in listings)
-            if (l['teacher']['id'] == userId) {...l, 'pendingRequestCount': 0},
+            if (l['teacher']['id'] == userId)
+              {
+                ...l,
+                'pendingRequestCount': l['pendingRequestCount'] ?? 0,
+                'requestCount': l['requestCount'] ?? 0,
+              },
         ]);
       case 'GET /me/requests':
         final role = request.url.queryParameters['role'];
