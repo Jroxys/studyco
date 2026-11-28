@@ -521,6 +521,42 @@ describe('GET /me/listings and public users', () => {
     expect(items.find((x) => x.id === booked.id)?.status).toBe('BOOKED');
     expect(items.find((x) => x.id === completed.id)?.status).toBe('COMPLETED');
   });
+  it('keeps the total request count after one request is accepted', async () => {
+    const value = await app();
+    const teacher = await account(value);
+    const students = [await account(value), await account(value), await account(value)];
+    const course = await createCourse(pool, await department());
+    const location = await createLocation(pool);
+    const listing = await create(value, teacher, course, location);
+    const requestIds: string[] = [];
+    for (const student of students) {
+      const sent = await value.inject({
+        method: 'POST',
+        url: `/api/v1/listings/${listing.id}/requests`,
+        headers: auth(student.accessToken)
+      });
+      expect(sent.statusCode).toBe(201);
+      requestIds.push((sent.json() as { id: string }).id);
+    }
+    const accepted = await value.inject({
+      method: 'POST',
+      url: `/api/v1/requests/${requestIds[0]}/accept`,
+      headers: auth(teacher.accessToken)
+    });
+    expect(accepted.statusCode).toBe(200);
+
+    const mine = await value.inject({
+      method: 'GET',
+      url: '/api/v1/me/listings',
+      headers: auth(teacher.accessToken)
+    });
+    const item = (mine.json() as (Item & { requestCount: number })[]).find(
+      (x) => x.id === listing.id
+    )!;
+    expect(item.status).toBe('BOOKED');
+    expect(item.pendingRequestCount).toBe(0);
+    expect(item.requestCount).toBe(3);
+  });
   it('does not leak profile secrets and returns USER_NOT_FOUND', async () => {
     const value = await app();
     const target = await createUser(pool);

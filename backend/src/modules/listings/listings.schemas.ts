@@ -38,7 +38,12 @@ const listing = z.object({
     .nullable()
     .optional()
 });
-const myListing = listing.extend({ pendingRequestCount: z.number().int().nonnegative() });
+// requestCount counts every request ever sent (pending, accepted, rejected,
+// auto-cancelled); pendingRequestCount only those still waiting for a decision.
+const myListing = listing.extend({
+  pendingRequestCount: z.number().int().nonnegative(),
+  requestCount: z.number().int().nonnegative()
+});
 export const listingParamsSchema = z.object({ id: z.string().uuid() });
 export const createListingSchema = z
   .object({
