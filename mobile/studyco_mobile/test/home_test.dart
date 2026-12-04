@@ -522,9 +522,9 @@ void main() {
         await tester.pump(const Duration(seconds: 5));
         await tester.pumpAndSettle();
       }
-      await tester.tap(find.text('AI Asistan'));
+      await tester.tap(find.text('Yardım'));
       await tester.pumpAndSettle();
-      expect(find.text('StudyCo Asistanı'), findsOneWidget);
+      expect(find.widgetWithText(AppBar, 'Yardım'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
