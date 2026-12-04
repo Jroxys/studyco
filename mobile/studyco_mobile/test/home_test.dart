@@ -524,10 +524,7 @@ void main() {
       }
       await tester.tap(find.text('AI Asistan'));
       await tester.pumpAndSettle();
-      expect(
-        find.text('AI Asistan ekranı henüz kullanıma açık değil.'),
-        findsOneWidget,
-      );
+      expect(find.text('StudyCo Asistanı'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

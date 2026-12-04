@@ -1,0 +1,2366 @@
+{
+  "meta": {
+    "name": "StudyCo Asistanı bilgi dosyası",
+    "version": "1.0",
+    "updated": "2026-12-04",
+    "contact_email": "studyco.destek@gmail.com",
+    "note": "Kural tabanlı asistan. Cevaplar StudyCo reposundaki koddan doğrulanmıştır. Cevaplardaki {iletisim_eposta} yazısı yerine meta.contact_email değeri konur; adresi değiştirmek için sadece o satırı değiştir. Yeni soru eklemek için 'questions' listesine aynı yapıda bir kayıt ekle."
+  },
+  "settings": {
+    "session_timeout_minutes": 15,
+    "min_question_score": 4.5,
+    "min_category_score": 2,
+    "max_message_length": 500,
+    "related_count": 3,
+    "clarify_ratio": 0.85,
+    "min_smalltalk_score": 3
+  },
+  "screens": {
+    "home": "Ana Sayfa",
+    "schedule": "Programım",
+    "search": "Ara",
+    "profile": "Profilim",
+    "edit_profile": "Profili Düzenle",
+    "my_posts": "Verdiğim Dersler",
+    "my_applications": "Ders Taleplerim",
+    "incoming_applications": "Gelen Ders Talepleri",
+    "reviews": "Değerlendirmelerim",
+    "messages": "Mesajlar",
+    "settings": "Ayarlar"
+  },
+  "messages": {
+    "welcome": "Merhaba! Ben StudyCo Asistanı. ☕ Aşağıdaki konulardan birini seçebilir ya da sorunu kendi cümlelerinle yazabilirsin.",
+    "category_intro": "{kategori} hakkında şunları sorabilirsin:",
+    "category_guess": "Sanırım {kategori} hakkında soruyorsun. Şunlardan biri mi?",
+    "unknown": "Bunu tam anlayamadım. 🤔 Sorunu farklı kelimelerle yazabilir ya da şu konulardan birine bakabilirsin:",
+    "too_long": "Mesajın biraz uzun oldu. Sorunu kısaca, tek cümleyle yazar mısın?",
+    "empty": "Bir şey yazmadın gibi görünüyor. 🙂 Aşağıdaki konulardan birini seçebilirsin.",
+    "related_title": "Bunlar da işine yarayabilir:",
+    "back_label": "← Geri",
+    "home_label": "⌂ Ana Menü",
+    "clarify": "Tam emin olamadım. 🤔 Şunlardan hangisini soruyorsun?"
+  },
+  "synonyms": {
+    "token": [
+      "token",
+      "tokenlar",
+      "jeton",
+      "kahve",
+      "kredi",
+      "para",
+      "coin",
+      "ücret",
+      "fiyat",
+      "akbil"
+    ],
+    "ilan": [
+      "ilan",
+      "ders saati",
+      "ders saatleri",
+      "paylaşım",
+      "gönderi",
+      "post",
+      "duyuru",
+      "slot"
+    ],
+    "başvuru": [
+      "başvuru",
+      "başvur",
+      "talep",
+      "istek",
+      "rezervasyon",
+      "randevu",
+      "teklif"
+    ],
+    "hoca": [
+      "hoca",
+      "öğretmen",
+      "eğitmen",
+      "ders veren",
+      "ders verecek",
+      "anlatan"
+    ],
+    "öğrenci": [
+      "öğrenci",
+      "ders alan",
+      "ders alacak"
+    ],
+    "değerlendirme": [
+      "değerlendirme",
+      "puan",
+      "yorum",
+      "yıldız",
+      "oy",
+      "rating",
+      "review"
+    ],
+    "mesaj": [
+      "mesaj",
+      "sohbet",
+      "yazışma",
+      "chat",
+      "dm",
+      "konuşma",
+      "msj"
+    ],
+    "onay": [
+      "onay",
+      "onayla",
+      "tamamla",
+      "tamamladım",
+      "teyit"
+    ],
+    "sil": [
+      "sil",
+      "kaldır",
+      "kapat",
+      "yok et"
+    ],
+    "şifre": [
+      "şifre",
+      "parola"
+    ],
+    "profil": [
+      "profil",
+      "hesap bilgileri"
+    ],
+    "bloke": [
+      "bloke",
+      "bekleyen",
+      "kilitli",
+      "donduruldu",
+      "askıda",
+      "rezerve"
+    ],
+    "iptal": [
+      "iptal",
+      "vazgeç",
+      "geri çek",
+      "geri al"
+    ],
+    "buluşma yeri": [
+      "buluşma yeri",
+      "konum",
+      "mekan",
+      "kafe",
+      "yer",
+      "adres"
+    ],
+    "eposta": [
+      "e posta",
+      "eposta",
+      "e-posta",
+      "mail",
+      "email",
+      "e mail"
+    ]
+  },
+  "categories": [
+    {
+      "id": "nasil_calisir",
+      "title": "StudyCo Nasıl Çalışır?",
+      "keywords": {
+        "studyco": 2,
+        "uygulama": 1,
+        "nasıl çalışır": 2
+      }
+    },
+    {
+      "id": "ders_bulmak",
+      "title": "Ders Bulmak ve Başvurmak",
+      "keywords": {
+        "ara": 1,
+        "bul": 1,
+        "başvuru": 2,
+        "ders al": 2
+      }
+    },
+    {
+      "id": "ilan_acmak",
+      "title": "Ders Vermek için İlan Açmak",
+      "keywords": {
+        "ilan": 2,
+        "ders ver": 2,
+        "ilan aç": 2
+      }
+    },
+    {
+      "id": "program",
+      "title": "Haftalık Programım",
+      "keywords": {
+        "program": 2,
+        "haftalık": 2,
+        "ders saati": 1
+      }
+    },
+    {
+      "id": "talepler",
+      "title": "Başvurular ve Ders Talepleri",
+      "keywords": {
+        "başvuru": 2,
+        "kabul": 2,
+        "red": 2,
+        "reddet": 2
+      }
+    },
+    {
+      "id": "tokenlar",
+      "title": "Tokenlarım",
+      "keywords": {
+        "token": 2,
+        "bakiye": 2,
+        "cüzdan": 2
+      }
+    },
+    {
+      "id": "ders_gunu",
+      "title": "Ders Günü ve Onay",
+      "keywords": {
+        "onay": 2,
+        "ders günü": 2,
+        "tamamlandı": 1
+      }
+    },
+    {
+      "id": "mesajlar",
+      "title": "Mesajlar",
+      "keywords": {
+        "mesaj": 2,
+        "yaz": 1
+      }
+    },
+    {
+      "id": "degerlendirmeler",
+      "title": "Değerlendirmeler",
+      "keywords": {
+        "değerlendirme": 2
+      }
+    },
+    {
+      "id": "profil",
+      "title": "Profil ve Hesap",
+      "keywords": {
+        "profil": 2,
+        "hesap": 2,
+        "şifre": 1,
+        "ayarlar": 1
+      }
+    },
+    {
+      "id": "destek",
+      "title": "Destek ve İletişim",
+      "keywords": {
+        "destek": 2,
+        "iletişim": 2,
+        "asistan": 1,
+        "yardım": 1
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "studyco_nedir",
+      "category": "nasil_calisir",
+      "title": "StudyCo ne işe yarar?",
+      "answer": "StudyCo, aynı üniversitedeki öğrencilerin birbirine birebir ders verdiği bir uygulama. Bir dersi iyi biliyorsan ders saati açıp anlatırsın; bir konuda desteğe ihtiyacın varsa açılmış derslere başvurursun. Dersler kampüs çevresindeki buluşma yerlerinde yüz yüze yapılır, karşılığında token (kahve) kullanılır.",
+      "action": null,
+      "keywords": {
+        "studyco": 2,
+        "ne işe yarar": 3,
+        "nedir": 2,
+        "uygulama": 1,
+        "ne yapıyor": 2,
+        "amacı": 2,
+        "ise yarar": 1,
+        "ise yariyor": 1,
+        "bu uygulama": 2,
+        "uygulama ne": 3,
+        "yeni indirdim": 3,
+        "ne yapabilirim": 2,
+        "uygulamanin amaci": 3,
+        "ne yapiliyor": 2,
+        "uygulama ne ise": 3
+      },
+      "related": [
+        "ders_akisi",
+        "token_nedir",
+        "hem_ver_hem_al"
+      ]
+    },
+    {
+      "id": "ders_akisi",
+      "category": "nasil_calisir",
+      "title": "Bir ders baştan sona nasıl gerçekleşir?",
+      "answer": "1) Hoca, Programım ekranından ders saati ekler; bu bir ilan olarak yayına çıkar.\n2) Öğrenci ilanı bulur ve \"Başvur\" der.\n3) Hoca başvuruyu kabul eder; öğrencinin tokenı bu ders için bloke edilir ve aranızda sohbet açılır.\n4) Ders saatinde buluşma yerinde dersi yaparsınız.\n5) Ders bitince iki taraf da \"Dersi Tamamladım\" der; token hocaya geçer.\n6) Son olarak birbirinizi değerlendirirsiniz.",
+      "action": null,
+      "keywords": {
+        "baştan sona": 3,
+        "süreç": 2,
+        "adım": 2,
+        "nasıl gerçekleşir": 3,
+        "nasıl işliyor": 3,
+        "nasıl çalışır": 3,
+        "aşama": 2,
+        "adimlar": 3,
+        "asamalar": 3,
+        "surec": 3,
+        "sira ne": 2,
+        "bitene kadar": 3,
+        "bitimine kadar": 3,
+        "tamamlanmasina kadar": 3,
+        "bitmesine kadar": 3,
+        "nasil isliyor": 3,
+        "ders akisi": 3,
+        "akis": 3,
+        "ilan acilmasindan": 3,
+        "neler oluyor": 3
+      },
+      "related": [
+        "ilan_nasil_acilir",
+        "nasil_basvurulur",
+        "ders_nasil_onaylanir"
+      ]
+    },
+    {
+      "id": "token_nedir",
+      "category": "nasil_calisir",
+      "title": "Token nedir?",
+      "answer": "Token, StudyCo'da ders karşılığı kullanılan sembolik birimdir. İlanlarda \"Kahve\" olarak görünür (örneğin \"2 Kahve\"); profilinde ise \"Tokenlarım\" başlığıyla gösterilir, ikisi aynı şeydir. Kayıt olduğunda hesabına 10 token tanımlanır. Bir dersin karşılığı Ücretsiz ile 3 Kahve arasındadır. Ders verdiğinde token kazanır, ders aldığında token harcarsın.",
+      "action": {
+        "screen": "profile",
+        "label": "Tokenlarıma bak"
+      },
+      "keywords": {
+        "token": 3,
+        "nedir": 2,
+        "ne demek": 2,
+        "ne işe yarar": 2,
+        "kahve": 2,
+        "token nedir": 4,
+        "token ne": 3,
+        "ne anlama": 3,
+        "token sistemi": 4,
+        "gercek para": 4,
+        "tokenlarim diye": 3
+      },
+      "related": [
+        "bakiye_nerede",
+        "token_ne_zaman_gecer",
+        "token_nasil_kazanilir"
+      ]
+    },
+    {
+      "id": "hem_ver_hem_al",
+      "category": "nasil_calisir",
+      "title": "Hem ders verip hem ders alabilir miyim?",
+      "answer": "Evet. StudyCo'da ayrı bir hoca veya öğrenci hesabı yok. Bir derste hoca, başka bir derste öğrenci olabilirsin. Tek kural: kendi açtığın ilana başvuramazsın.",
+      "action": null,
+      "keywords": {
+        "hem": 2,
+        "ikisi": 2,
+        "aynı anda": 2,
+        "hem ders ver": 3,
+        "hem ders al": 3,
+        "rol": 2,
+        "hoca hesabı": 2,
+        "öğrenci hesabı": 2,
+        "ayni hesap": 3,
+        "ayri hesap": 3,
+        "ikinci hesap": 3,
+        "hem hoca": 3,
+        "hem ogrenci": 3,
+        "ikisini birden": 3,
+        "ayri hoca": 3,
+        "hesaplari ayri": 3,
+        "hesabi ayri": 3,
+        "bir yandan": 3
+      },
+      "related": [
+        "ilan_nasil_acilir",
+        "nasil_basvurulur",
+        "kendi_ilanina_basvuru"
+      ]
+    },
+    {
+      "id": "ilanlar_nerede",
+      "category": "ders_bulmak",
+      "title": "Ders ilanlarını nerede görürüm?",
+      "answer": "Ana Sayfa'da \"Senin İçin Öneriler\" başlığı altında en yeni ilanlar görünür. Hepsini görmek için \"Tümü\"ne dokun ya da alt menüden \"Ara\" sekmesine geç. Bir hocanın diğer ders saatlerini görmek için ilanını açıp hoca kartının altındaki \"Haftalık program\" butonunu kullan.",
+      "action": {
+        "screen": "home",
+        "label": "Ana Sayfa'ya git"
+      },
+      "keywords": {
+        "ilan": 2,
+        "nerede": 2,
+        "gör": 2,
+        "liste": 2,
+        "dersler": 1,
+        "hangi dersler var": 3,
+        "oneriler": 2,
+        "tumu": 2,
+        "acilan dersler": 3,
+        "ilanlari goremiyorum": 3,
+        "dersleri goremiyorum": 3,
+        "ana sayfa": 2
+      },
+      "related": [
+        "ders_nasil_aranir",
+        "ilan_bilgileri",
+        "nasil_basvurulur"
+      ]
+    },
+    {
+      "id": "ders_nasil_aranir",
+      "category": "ders_bulmak",
+      "title": "Belirli bir dersi nasıl ararım?",
+      "answer": "Alt menüden \"Ara\" sekmesine geç. Üstteki \"Konu ara...\" kutusuna konuyu yazabilir, altındaki filtrelerle sonuçları daraltabilirsin: Konum, Bölüm, Ders ve Kahve (Ücretsiz veya en fazla 1–3 Kahve). Hepsini sıfırlamak için \"Filtreleri temizle\"ye dokun.",
+      "action": {
+        "screen": "search",
+        "label": "Ara ekranına git"
+      },
+      "keywords": {
+        "ara": 3,
+        "arama": 3,
+        "bul": 2,
+        "filtre": 3,
+        "filtrele": 3,
+        "konu ara": 3,
+        "ücretsiz ders": 2,
+        "arat": 3,
+        "konuma gore": 3,
+        "bolume gore": 3,
+        "en fazla": 2,
+        "sadece": 1
+      },
+      "related": [
+        "ilan_bilgileri",
+        "baska_bolum",
+        "nasil_basvurulur"
+      ]
+    },
+    {
+      "id": "ilan_bilgileri",
+      "category": "ders_bulmak",
+      "title": "İlanda hangi bilgiler yazar?",
+      "answer": "Bir ilanda dersin adı, konusu, buluşma yeri, tarihi ve saati, karşılığı (Ücretsiz veya Kahve sayısı) yer alır. Hocanın adı, soyadının baş harfi, bölümü ve değerlendirme puanı da görünür. Hocanın telefon ve e-posta bilgisi gösterilmez.",
+      "action": {
+        "screen": "search",
+        "label": "İlanlara göz at"
+      },
+      "keywords": {
+        "ilan": 2,
+        "ne yazar": 3,
+        "detay": 2,
+        "hocanın puanı": 3,
+        "hoca kim": 2,
+        "içerik": 1,
+        "ilanda ne": 3,
+        "ilanda hangi": 3,
+        "ilanda": 2,
+        "ilanda telefon": 3,
+        "kacta": 2,
+        "nerede ve kacta": 3
+      },
+      "related": [
+        "nasil_basvurulur",
+        "genel_puan",
+        "baskalari_ne_gorur"
+      ]
+    },
+    {
+      "id": "nasil_basvurulur",
+      "category": "ders_bulmak",
+      "title": "Bir ilana nasıl başvururum?",
+      "answer": "İlana dokunarak detayını aç ve \"Başvur\" butonuna bas. \"Başvurun kaydedildi.\" mesajı çıkar ve buton kaybolur. Başvururken tokenın düşmez; token ancak hoca başvurunu kabul ettiğinde bu ders için bloke edilir. Başvurularının durumunu Profilim → Ders Taleplerim'den takip edebilirsin.",
+      "action": {
+        "screen": "search",
+        "label": "İlanlara göz at"
+      },
+      "keywords": {
+        "başvuru": 3,
+        "nasıl başvur": 3,
+        "katıl": 2,
+        "ders al": 2,
+        "kayıt ol derse": 2,
+        "ders almak istiyorum": 3,
+        "katilmak icin": 3,
+        "basvur butonu": 3,
+        "basvururken": 3
+      },
+      "related": [
+        "basvuru_durumu",
+        "token_bloke",
+        "tekrar_basvuru"
+      ]
+    },
+    {
+      "id": "baska_bolum",
+      "category": "ders_bulmak",
+      "title": "Başka bölümün dersine başvurabilir miyim?",
+      "answer": "Evet. Başvuru yaparken bölüm sınırı yok; Ara ekranındaki Bölüm filtresiyle diğer bölümlerin derslerini de bulabilirsin. Ders açarken ise sadece kendi bölümünün derslerini seçebilirsin.",
+      "action": {
+        "screen": "search",
+        "label": "Ara ekranına git"
+      },
+      "keywords": {
+        "başka bölüm": 3,
+        "farklı bölüm": 3,
+        "diğer bölüm": 3,
+        "bölüm dışı": 3,
+        "bölüm": 1
+      },
+      "related": [
+        "ders_nasil_aranir",
+        "hangi_dersler",
+        "nasil_basvurulur"
+      ]
+    },
+    {
+      "id": "kendi_ilanina_basvuru",
+      "category": "ders_bulmak",
+      "title": "Kendi ilanıma neden başvuramıyorum?",
+      "answer": "Kendi açtığın derse öğrenci olarak katılamazsın. Bu yüzden kendi ilanlarında \"Başvur\" butonu görünmez; kendi ilanların Ana Sayfa'da ve Ara ekranında da sana gösterilmez. Açtığın ilanları Profilim → Verdiğim Dersler'de görebilirsin.",
+      "action": null,
+      "keywords": {
+        "kendi ilan": 4,
+        "kendi ilanıma": 3,
+        "kendime": 2,
+        "kendi dersime": 3
+      },
+      "related": [
+        "hem_ver_hem_al",
+        "acilan_ilanlar",
+        "nasil_basvurulur"
+      ]
+    },
+    {
+      "id": "tekrar_basvuru",
+      "category": "ders_bulmak",
+      "title": "Aynı ilana neden tekrar başvuramıyorum?",
+      "answer": "Her ilana sadece bir kez başvurabilirsin. Başvurun reddedilmiş ya da otomatik olarak iptal edilmiş olsa bile aynı ilana yeniden başvuru yapılamaz; başvurduğun bir ilanda \"Başvur\" butonu artık görünmez. Aynı hocanın farklı gün veya saatteki diğer ilanlarına başvurabilirsin.",
+      "action": {
+        "screen": "search",
+        "label": "Diğer ilanlara bak"
+      },
+      "keywords": {
+        "tekrar başvur": 3,
+        "yeniden başvur": 3,
+        "zaten başvurdun": 3,
+        "ikinci kez": 3,
+        "bir daha": 2,
+        "tekrar": 1,
+        "kayboldu": 2,
+        "basvur butonu yok": 3,
+        "ayni ilan": 3
+      },
+      "related": [
+        "basvuru_reddedildi",
+        "basvuru_durumu",
+        "ders_nasil_aranir"
+      ]
+    },
+    {
+      "id": "ilan_nasil_acilir",
+      "category": "ilan_acmak",
+      "title": "Ders vermek için nasıl ilan açarım?",
+      "answer": "Alt menüden \"Programım\"a geç ve dersi vermek istediğin günün altındaki \"Ders ekle\"ye dokun. Açılan \"Ders saati ekle\" formunda dersi, konuyu (isteğe bağlı), buluşma yerini, başlangıç ve bitiş saatini ve ücreti (Ücretsiz veya 1–3 Kahve) seç, ardından \"Programa ekle\"ye bas. Eklediğin her ders saati öğrencilere ilan olarak görünür.",
+      "action": {
+        "screen": "schedule",
+        "label": "Programım'a git"
+      },
+      "keywords": {
+        "ilan aç": 3,
+        "ilan oluştur": 3,
+        "ilan ver": 3,
+        "ders ver": 3,
+        "ders saati ekle": 3,
+        "ilan": 1,
+        "nasıl açarım": 2,
+        "hoca olmak": 2,
+        "ders ekle": 3
+      },
+      "related": [
+        "ilan_ucreti",
+        "ilan_konusu",
+        "ilan_suresi"
+      ]
+    },
+    {
+      "id": "hangi_dersler",
+      "category": "ilan_acmak",
+      "title": "Hangi derslerde ilan açabilirim?",
+      "answer": "Sadece profilinde kayıtlı bölümün ders listesindeki derslerde ilan açabilirsin. Ders listesi bölümüne göre otomatik gelir. Bölümün yanlışsa Profilim'de adının yazdığı karttaki düzenle (kalem) simgesinden düzeltebilirsin.",
+      "action": {
+        "screen": "schedule",
+        "label": "Programım'a git"
+      },
+      "keywords": {
+        "hangi ders": 3,
+        "hangi derslerde": 3,
+        "ders listesi": 3,
+        "ders yok": 2,
+        "dersim listede yok": 3,
+        "bölümüm": 1,
+        "ilan acarken": 3,
+        "ders eklerken": 3,
+        "secemiyorum": 2,
+        "sadece bolumum": 3,
+        "listede yok": 3,
+        "kisitli": 2
+      },
+      "related": [
+        "ilan_nasil_acilir",
+        "bolum_degistirme",
+        "baska_bolum"
+      ]
+    },
+    {
+      "id": "ilan_konusu",
+      "category": "ilan_acmak",
+      "title": "İlanda konu kısmına ne yazmalıyım?",
+      "answer": "Konu alanı isteğe bağlıdır ama öğrencilerin seni bulmasını kolaylaştırır. Anlatacağın başlığı kısa ve net yaz; örneğin \"Vize tekrarı, özyineleme\" ya da \"Bağlı listeler ve ikili arama ağaçları\". Arama ekranındaki \"Konu ara\" kutusu bu alana bakar.",
+      "action": {
+        "screen": "schedule",
+        "label": "Programım'a git"
+      },
+      "keywords": {
+        "konu": 3,
+        "ne yazmalı": 3,
+        "açıklama": 2,
+        "başlık": 2,
+        "ilana ne yaz": 3,
+        "konu alani": 3,
+        "konu kismi": 3,
+        "bos kalabilir": 3,
+        "aramada": 2,
+        "ilan konusu": 4,
+        "ornek": 2
+      },
+      "related": [
+        "ilan_nasil_acilir",
+        "ilan_ucreti",
+        "ders_nasil_aranir"
+      ]
+    },
+    {
+      "id": "ilan_ucreti",
+      "category": "ilan_acmak",
+      "title": "Derse kaç Kahve (token) isteyebilirim?",
+      "answer": "Ders saati eklerken \"Ücret\" kısmından Ücretsiz, 1, 2 veya 3 Kahve seçebilirsin. Bunun dışında bir değer girilemez. Kahve ile token aynı şeydir. Ders tamamlandığında seçtiğin miktar sana geçer.",
+      "action": {
+        "screen": "schedule",
+        "label": "Programım'a git"
+      },
+      "keywords": {
+        "kaç token": 3,
+        "kaç kahve": 3,
+        "ücret": 3,
+        "fiyat": 3,
+        "ne kadar iste": 3,
+        "ücretsiz": 2,
+        "token belirle": 3,
+        "ucret": 2,
+        "max kac": 3,
+        "maksimum": 2,
+        "en fazla kac": 3
+      },
+      "related": [
+        "ilan_nasil_acilir",
+        "token_ne_zaman_gecer",
+        "token_nedir"
+      ]
+    },
+    {
+      "id": "ilan_suresi",
+      "category": "ilan_acmak",
+      "title": "Bir ders en fazla ne kadar sürebilir?",
+      "answer": "Bir ders en fazla 8 saat sürebilir ve aynı gün içinde başlayıp bitmelidir. Bitiş saati başlangıçtan sonra olmalı, geçmiş bir saate de ders eklenemez.",
+      "action": {
+        "screen": "schedule",
+        "label": "Programım'a git"
+      },
+      "keywords": {
+        "kaç saat": 3,
+        "süre": 3,
+        "en fazla": 2,
+        "ne kadar sürer": 3,
+        "uzun": 1,
+        "saat sınırı": 3,
+        "8 saat": 3,
+        "gece yarisi": 3,
+        "ertesi gun": 3,
+        "maksimum ders": 3,
+        "bitis saati": 3,
+        "butun gun": 3,
+        "tum gun": 3,
+        "sabahtan aksama": 3,
+        "kac saatlik": 3,
+        "sure siniri": 4,
+        "suresi": 2,
+        "sinir": 2
+      },
+      "related": [
+        "ilan_nasil_acilir",
+        "saat_cakismasi",
+        "program_nedir"
+      ]
+    },
+    {
+      "id": "bulusma_yeri",
+      "category": "ilan_acmak",
+      "title": "Ders nerede yapılır, buluşma yerini nasıl seçerim?",
+      "answer": "Dersler yüz yüze, uygulamadaki buluşma yeri listesindeki mekânlarda yapılır. Ders saati eklerken \"Buluşma yeri\" kısmından birini seçersin. Ders kabul edildikten sonra ayrıntıları karşı tarafla mesajlaşarak netleştirebilirsin.",
+      "action": {
+        "screen": "schedule",
+        "label": "Programım'a git"
+      },
+      "keywords": {
+        "buluşma yeri": 3,
+        "nerede": 2,
+        "nerde yapılır": 3,
+        "yer seç": 3,
+        "kafe": 2,
+        "online": 2,
+        "yüz yüze": 2
+      },
+      "related": [
+        "ilan_nasil_acilir",
+        "dersten_once",
+        "nasil_yazisirim"
+      ]
+    },
+    {
+      "id": "ilan_silme",
+      "category": "ilan_acmak",
+      "title": "İlanımı nasıl silerim?",
+      "answer": "Hiç başvuru almamış ve saati henüz gelmemiş bir ilanı silebilirsin: Programım'da ders saatinin yanındaki çöp kutusu simgesine ya da Profilim → Verdiğim Dersler'de \"İlanı Sil\"e dokun. Başvuru almış, rezerve edilmiş veya saati geçmiş bir ilan silinemez. \"İlanı Düzenle\" butonu görünse de açılmış bir ilanda değişiklik yapmak şu an desteklenmiyor; ilan başvuru almadıysa silip doğru bilgilerle yeniden ekleyebilirsin.",
+      "action": {
+        "screen": "my_posts",
+        "label": "Verdiğim Dersler'e git"
+      },
+      "keywords": {
+        "ilan sil": 3,
+        "ilanımı sil": 3,
+        "kaldır": 2,
+        "düzenle": 2,
+        "değiştir": 2,
+        "ilanı güncelle": 3,
+        "yanlış girdim": 3,
+        "silinir": 2,
+        "nasil silinir": 3
+      },
+      "related": [
+        "silinemiyor",
+        "acilan_ilanlar",
+        "ilan_nasil_acilir"
+      ]
+    },
+    {
+      "id": "acilan_ilanlar",
+      "category": "ilan_acmak",
+      "title": "Açtığım ilanları nerede görürüm?",
+      "answer": "Profilim → Verdiğim Dersler'de açtığın bütün ilanları ve her birine gelen başvuru sayısını görebilirsin. O haftanın ders saatlerini ise Programım ekranında görürsün.",
+      "action": {
+        "screen": "my_posts",
+        "label": "Verdiğim Dersler'e git"
+      },
+      "keywords": {
+        "ilanlarım": 3,
+        "açtığım": 3,
+        "verdiğim dersler": 3,
+        "benim ilan": 3,
+        "derslerim": 2,
+        "kac basvuru": 3,
+        "basvuru geldi": 3,
+        "basvurmus mu": 3,
+        "ilanima kimse": 3,
+        "basvuru sayisi": 3
+      },
+      "related": [
+        "gelen_talepler",
+        "ilan_silme",
+        "program_nedir"
+      ]
+    },
+    {
+      "id": "program_nedir",
+      "category": "program",
+      "title": "Haftalık Programım ne işe yarar?",
+      "answer": "Haftalık Programım, ders verebileceğin saatleri gün gün eklediğin ekrandır. Eklediğin her saat bir ilan olarak yayına çıkar; öğrenciler onu Ana Sayfa'da, Ara ekranında ve senin programında görüp başvurur. Bu hafta ile gelecek hafta arasında geçiş yapabilirsin.",
+      "action": {
+        "screen": "schedule",
+        "label": "Programım'a git"
+      },
+      "keywords": {
+        "program": 2,
+        "haftalık": 3,
+        "programım": 3,
+        "ne işe yarar": 1,
+        "programim": 2,
+        "bos saatlerim": 3,
+        "musait saat": 3,
+        "bos saat": 3
+      },
+      "related": [
+        "ilan_nasil_acilir",
+        "her_hafta",
+        "silinemiyor"
+      ]
+    },
+    {
+      "id": "her_hafta",
+      "category": "program",
+      "title": "Ders saatlerimi her hafta yeniden mi eklemeliyim?",
+      "answer": "Evet. Ders saatleri kendiliğinden tekrar etmez; her hafta için ayrı ayrı eklemen gerekir. Programım ekranından gelecek haftaya geçip saatlerini önceden de ekleyebilirsin.",
+      "action": {
+        "screen": "schedule",
+        "label": "Programım'a git"
+      },
+      "keywords": {
+        "her hafta": 3,
+        "tekrar eden": 3,
+        "tekrarla": 3,
+        "gelecek hafta": 3,
+        "otomatik": 2,
+        "kopyala": 2,
+        "onceden": 2,
+        "gecen hafta": 3,
+        "her pazartesi": 3,
+        "bir kere": 3,
+        "gelecek haftaya": 3,
+        "silinmis": 2,
+        "bu hafta": 2
+      },
+      "related": [
+        "program_nedir",
+        "ilan_nasil_acilir",
+        "ders_saati_kaldir"
+      ]
+    },
+    {
+      "id": "ders_saati_kaldir",
+      "category": "program",
+      "title": "Programımdan bir ders saatini nasıl kaldırırım?",
+      "answer": "Programım'da kaldırmak istediğin ders saatinin yanındaki çöp kutusu simgesine dokun ve \"Kaldır\" ile onayla. Bu seçenek yalnızca başvuruya açık, hiç başvuru almamış ve saati gelmemiş ders saatlerinde görünür.",
+      "action": {
+        "screen": "schedule",
+        "label": "Programım'a git"
+      },
+      "keywords": {
+        "ders saati kaldır": 3,
+        "programdan kaldır": 3,
+        "saati sil": 3,
+        "programdan sil": 3,
+        "cop kutusu": 3,
+        "programdan cikar": 3,
+        "cikarmak": 3,
+        "cikar": 2,
+        "iki tane": 2
+      },
+      "related": [
+        "silinemiyor",
+        "ilan_silme",
+        "program_nedir"
+      ]
+    },
+    {
+      "id": "silinemiyor",
+      "category": "program",
+      "title": "Neden bazı ders saatlerimi silemiyorum?",
+      "answer": "Bir ders saati şu durumlarda silinemez: başvuru almışsa, \"Rezerve edildi\" durumundaysa ya da saati geçmişse (\"Geçti\"). Programım'da bu ders saatlerinde çöp kutusu simgesi görünmez. Verdiğim Dersler'de rezerve edilmiş ve geçmiş ilanlarda \"İlanı Sil\" butonu çıkmaz; başvuru almış bir ilanda silmeye çalışırsan \"İlan silinemedi\" uyarısı çıkar. Böylece başvuran öğrencinin dersi habersiz kaybolmaz.",
+      "action": {
+        "screen": "schedule",
+        "label": "Programım'a git"
+      },
+      "keywords": {
+        "silemiyorum": 3,
+        "silinmiyor": 3,
+        "kaldıramıyorum": 3,
+        "çöp kutusu yok": 3,
+        "rezerve edildi": 3,
+        "neden silinemez": 3,
+        "silinemedi": 3,
+        "ilan silinemedi": 3,
+        "silinemedi uyarisi": 3
+      },
+      "related": [
+        "ilan_silme",
+        "kabul_iptal",
+        "gelen_talepler"
+      ]
+    },
+    {
+      "id": "hoca_programi",
+      "category": "program",
+      "title": "Bir hocanın diğer ders saatlerini nasıl görürüm?",
+      "answer": "Hocanın bir ilanını aç ve hoca kartının altındaki \"<Ad> • Haftalık program\" butonuna dokun. Hocanın o haftaki henüz başlamamış açık ders saatleri listelenir; gelecek haftaya da geçebilirsin. Uygun olana dokunup başvurabilirsin. Hoca kartının kendisine dokunursan hocanın değerlendirmeleri açılır.",
+      "action": {
+        "screen": "search",
+        "label": "İlanlara göz at"
+      },
+      "keywords": {
+        "hocanın programı": 3,
+        "hocanın diğer": 3,
+        "başka saat": 3,
+        "diğer saatleri": 3,
+        "hocanın dersleri": 3,
+        "hocanin haftalik": 3,
+        "baska ilanlari": 3,
+        "ayni hocanin": 3
+      },
+      "related": [
+        "nasil_basvurulur",
+        "tekrar_basvuru",
+        "ilan_bilgileri"
+      ]
+    },
+    {
+      "id": "basvuru_durumu",
+      "category": "talepler",
+      "title": "Başvurularımın durumunu nerede görürüm?",
+      "answer": "Profilim → Ders Taleplerim'de başvurduğun bütün dersleri ve durumlarını görürsün: Beklemede, Kabul Edildi, Reddedildi veya Otomatik İptal Edildi. Bir başvuruya dokunduğunda \"Başvuru Detayı\" açılır; ders durumu, mesajlaşma, onay ve değerlendirme seçenekleri oradadır.",
+      "action": {
+        "screen": "my_applications",
+        "label": "Ders Taleplerim'e git"
+      },
+      "keywords": {
+        "başvurularım": 3,
+        "taleplerim": 3,
+        "durum": 2,
+        "beklemede": 3,
+        "ne oldu": 2,
+        "kabul edildi mi": 3,
+        "başvurum": 2,
+        "basvurdugum dersler": 3,
+        "ne durumda": 3,
+        "durumda": 2,
+        "talebim": 2
+      },
+      "related": [
+        "basvuru_reddedildi",
+        "ders_nasil_onaylanir",
+        "nasil_yazisirim"
+      ]
+    },
+    {
+      "id": "gelen_talepler",
+      "category": "talepler",
+      "title": "Gelen başvuruları nasıl kabul veya reddederim?",
+      "answer": "Profilim → Gelen Ders Talepleri'ne gir; başvuranın yanında kabul etme ve reddetme butonlarını görürsün. Aynı işlemi Verdiğim Dersler'de ilgili ilanın \"Talepleri gör\" butonundan da yapabilirsin (bu buton ilan başvuru aldığında çıkar). Bir başvuruyu kabul ettiğinde aynı ilana gelen diğer başvurular otomatik olarak iptal edilir, çünkü bir ders saati tek öğrenciyle yapılır.",
+      "action": {
+        "screen": "incoming_applications",
+        "label": "Gelen Ders Talepleri'ne git"
+      },
+      "keywords": {
+        "kabul et": 3,
+        "reddet": 3,
+        "gelen başvuru": 3,
+        "gelen talep": 3,
+        "talepleri gör": 3,
+        "onayla başvuru": 2,
+        "öğrenci seç": 2,
+        "gelen basvurulari": 3,
+        "basvurulari onayla": 3,
+        "geri cevir": 4,
+        "basvuruyu reddet": 3,
+        "ilanima gelen": 3,
+        "talepleri gor butonu": 4
+      },
+      "related": [
+        "kabul_olmadi",
+        "nasil_yazisirim",
+        "kabul_iptal"
+      ]
+    },
+    {
+      "id": "basvuru_reddedildi",
+      "category": "talepler",
+      "title": "Başvurum neden reddedildi ya da düştü?",
+      "answer": "Başvurun iki şekilde sonuçsuz kalabilir:\n• \"Reddedildi\": Hoca başvurunu reddetmiştir. Hoca bunun nedenini uygulamada belirtmez.\n• \"Otomatik İptal Edildi\": Hoca o ders için başka bir öğrenciyi kabul etmiş olabilir, sende ya da hocada aynı saatte kabul edilmiş başka bir ders olabilir ya da başvurun beklerken dersin başlama saati geçmiş olabilir.\nHer iki durumda da tokenından bir şey düşmez.",
+      "action": {
+        "screen": "my_applications",
+        "label": "Ders Taleplerim'e git"
+      },
+      "keywords": {
+        "reddedildi": 3,
+        "red": 2,
+        "düştü": 3,
+        "iptal oldu": 3,
+        "neden": 1,
+        "olmadı": 2,
+        "otomatik iptal": 3,
+        "kabul etmedi": 3,
+        "dusme": 2,
+        "geri cevirmis": 3,
+        "sebebi": 2,
+        "dusmesi": 3,
+        "sebepleri": 3
+      },
+      "related": [
+        "tekrar_basvuru",
+        "saat_cakismasi",
+        "ders_nasil_aranir"
+      ]
+    },
+    {
+      "id": "saat_cakismasi",
+      "category": "talepler",
+      "title": "Başvuruyu kabul ederken \"Bu saatte başka bir dersin var\" uyarısı çıktı, ne demek?",
+      "answer": "Aynı saatte kabul edilmiş iki dersin olamaz; hoca da olsan öğrenci de olsan bu kural geçerlidir. Bir başvuruyu kabul etmeye çalıştığında ders saati, sende ya da öğrencide kabul edilmiş başka bir dersle çakışıyorsa kabul gerçekleşmez ve \"Bu saatte başka bir dersin var.\" uyarısı çıkar. Öğrenciysen bu uyarıyı görmezsin: aynı saatte bekleyen birden fazla başvurun varsa, biri kabul edildiğinde çakışan diğerleri otomatik olarak iptal edilir.",
+      "action": {
+        "screen": "incoming_applications",
+        "label": "Gelen Ders Talepleri'ne git"
+      },
+      "keywords": {
+        "çakışıyor": 3,
+        "çakışma": 3,
+        "aynı saat": 3,
+        "saat çakış": 3,
+        "çakışan": 3,
+        "başka dersin var": 3
+      },
+      "related": [
+        "basvuru_reddedildi",
+        "kabul_olmadi",
+        "ilan_suresi"
+      ]
+    },
+    {
+      "id": "kabul_olmadi",
+      "category": "talepler",
+      "title": "Başvuruyu kabul ettim ama olmadı, neden?",
+      "answer": "Kabul işlemi şu durumlarda gerçekleşmez:\n• Öğrencinin bakiyesi dersin ücretine yetmiyorsa. Bu durumda ekranda \"Bakiyen bu ders için yetersiz.\" yazar; buradaki bakiye öğrencinin bakiyesidir.\n• Ders saati, iki taraftan birinin kabul edilmiş başka bir dersiyle çakışıyorsa.\n• Dersin başlama saati geçtiyse.\n• Bu ilan için başka bir başvuruyu zaten kabul ettiysen.",
+      "action": {
+        "screen": "incoming_applications",
+        "label": "Gelen Ders Talepleri'ne git"
+      },
+      "keywords": {
+        "kabul edemiyorum": 3,
+        "kabul olmadı": 3,
+        "bakiyen yetersiz": 3,
+        "yetersiz": 3,
+        "kabul ettim olmadı": 3,
+        "hata verdi": 2,
+        "islem gerceklesmedi": 3,
+        "gerceklesmiyor": 3,
+        "onaylanmiyor": 3,
+        "kabul butonu": 3,
+        "onaylayamiyorum": 3,
+        "kabul hatasi": 3,
+        "bakiye yetersiz diyor": 3,
+        "kabul etmeye calistim": 4
+      },
+      "related": [
+        "saat_cakismasi",
+        "yetersiz_bakiye",
+        "gelen_talepler"
+      ]
+    },
+    {
+      "id": "kabul_iptal",
+      "category": "talepler",
+      "title": "Kabul edilmiş bir dersi iptal edebilir miyim?",
+      "answer": "Hayır, kabul edilmiş bir ders şu an uygulamadan iptal edilemez. Bir sorun varsa karşı tarafla mesajlaşarak konuşmanı öneririm. Ders hiç yapılmadıysa ne olacağını \"Ders yapılmazsa tokenım ne olur?\" sorusunda bulabilirsin.",
+      "action": {
+        "screen": "messages",
+        "label": "Mesajlar'a git"
+      },
+      "keywords": {
+        "iptal": 3,
+        "vazgeç": 3,
+        "dersi iptal": 3,
+        "gelemeyeceğim": 3,
+        "katılamayacağım": 3,
+        "gidemiyorum": 3,
+        "geri çek": 3,
+        "iptal olur mu": 3,
+        "onaylanan ders iptal": 3,
+        "kabul edilen dersi iptal": 3
+      },
+      "related": [
+        "ders_yapilmadi",
+        "nasil_yazisirim",
+        "inceleme_bekliyor"
+      ]
+    },
+    {
+      "id": "bakiye_nerede",
+      "category": "tokenlar",
+      "title": "Kaç tokenım var, nereden bakarım?",
+      "answer": "Profilim'deki \"Tokenlarım\" kartında kullanabileceğin token sayısı yazar. Kabul edilmiş derslerin için ayrılmış token varsa kartın altında \"… token kabul edilen derslerde bloke\" ifadesini görürsün.",
+      "action": {
+        "screen": "profile",
+        "label": "Tokenlarıma bak"
+      },
+      "keywords": {
+        "bakiye": 3,
+        "kaç token": 3,
+        "tokenlarım": 3,
+        "cüzdan": 3,
+        "ne kadar param": 3,
+        "tokenım": 2,
+        "ne kadar kaldi": 3,
+        "hesabimda ne kadar": 3,
+        "kalan": 2,
+        "kahve sayisi": 3,
+        "nerede yaziyor": 2,
+        "kullanabilecegim": 3
+      },
+      "related": [
+        "token_bloke",
+        "token_nasil_kazanilir",
+        "token_yukleme"
+      ]
+    },
+    {
+      "id": "token_bloke",
+      "category": "tokenlar",
+      "title": "Tokenım neden azaldı, \"bloke\" ne demek?",
+      "answer": "Başvurun kabul edildiği anda dersin ücreti kadar token, bu ders için ayrılır ve \"bloke\" görünür. Bloke token harcanmış sayılmaz ama başka bir derste de kullanılamaz. Ders tamamlanınca bu token hocaya geçer. Bu yüzden kullanabileceğin token sayısı başvurun kabul edildiğinde azalır.",
+      "action": {
+        "screen": "profile",
+        "label": "Tokenlarıma bak"
+      },
+      "keywords": {
+        "bloke": 3,
+        "azaldı": 3,
+        "düştü": 2,
+        "eksildi": 3,
+        "nereye gitti": 3,
+        "kesildi": 3,
+        "token": 1,
+        "kahvelerim gitti": 3,
+        "gitti mi": 2,
+        "bloke token": 4,
+        "bloke ne": 4,
+        "bloke olarak": 4
+      },
+      "related": [
+        "token_ne_zaman_gecer",
+        "ders_yapilmadi",
+        "ogrenci_onayladi_bekliyor"
+      ]
+    },
+    {
+      "id": "token_ne_zaman_gecer",
+      "category": "tokenlar",
+      "title": "Token ne zaman karşı tarafa geçer?",
+      "answer": "Başvuru anında token düşmez; kabul edildiğinde bloke edilir. Token hocaya şu şekilde geçer:\n• İki taraf da dersi onayladıysa hemen.\n• Sadece biri onayladıysa, ders bitiminden 24 saat sonra otomatik olarak.\nİki taraf da onaylamazsa token bloke kalır ve ders \"İnceleme Bekleniyor\" durumuna geçer.",
+      "action": {
+        "screen": "my_applications",
+        "label": "Ders Taleplerim'e git"
+      },
+      "keywords": {
+        "ne zaman geçer": 3,
+        "ne zaman aktarılır": 3,
+        "token geçti mi": 3,
+        "hocaya geçer": 3,
+        "aktarım": 3,
+        "transfer": 3,
+        "hesabina ne zaman": 3,
+        "ne zaman yatar": 3,
+        "yatiyor": 3,
+        "yatar": 3,
+        "ne zaman gidiyor": 3,
+        "hangi asamada": 4,
+        "tokenim gidiyor": 4,
+        "token gidiyor": 4,
+        "aktariliyor": 3
+      },
+      "related": [
+        "iki_taraf_onayladi",
+        "inceleme_bekliyor",
+        "token_bloke"
+      ]
+    },
+    {
+      "id": "token_nasil_kazanilir",
+      "category": "tokenlar",
+      "title": "Nasıl token kazanırım?",
+      "answer": "Kayıt olduğunda hesabına 10 token tanımlanır. Daha fazla token kazanmanın yolu ders vermektir: Programım'dan ücretli bir ders saati ekle; ders tamamlandığında belirlediğin miktar sana geçer.",
+      "action": {
+        "screen": "schedule",
+        "label": "Ders saati ekle"
+      },
+      "keywords": {
+        "kazan": 3,
+        "token kazan": 3,
+        "nasıl token": 3,
+        "token az": 2,
+        "tokenım bitti": 3,
+        "daha fazla token": 3,
+        "ilk token": 2,
+        "10 token": 3,
+        "kayit olunca": 3,
+        "kac token veriliyor": 3,
+        "artir": 3,
+        "kahvem az": 3,
+        "az kaldi": 3
+      },
+      "related": [
+        "ilan_nasil_acilir",
+        "token_yukleme",
+        "ilan_ucreti"
+      ]
+    },
+    {
+      "id": "token_yukleme",
+      "category": "tokenlar",
+      "title": "Token yükleyebilir miyim?",
+      "answer": "Token yükleme özelliği yakında kullanıma açılacak. Şimdilik ders vererek token kazanabilirsin; ücretsiz derslere de token harcamadan başvurabilirsin.",
+      "action": {
+        "screen": "schedule",
+        "label": "Ders vererek token kazan"
+      },
+      "keywords": {
+        "yükle": 3,
+        "token yükle": 3,
+        "satın al": 3,
+        "para yatır": 3,
+        "kredi kartı": 3,
+        "ödeme": 3,
+        "token al": 3,
+        "satin alinir": 3,
+        "parayla": 3
+      },
+      "related": [
+        "token_nasil_kazanilir",
+        "ders_nasil_aranir",
+        "bakiye_nerede"
+      ]
+    },
+    {
+      "id": "yetersiz_bakiye",
+      "category": "tokenlar",
+      "title": "Tokenım yetmezse ne olur?",
+      "answer": "Başvururken bakiye kontrol edilmez. Hoca başvurunu kabul etmeye çalıştığında, kullanabileceğin token dersin ücretinden azsa kabul işlemi gerçekleşmez ve başvurun beklemede kalır. Ücretsiz dersler için token gerekmez.",
+      "action": {
+        "screen": "profile",
+        "label": "Tokenlarıma bak"
+      },
+      "keywords": {
+        "yetersiz": 3,
+        "yetmiyor": 3,
+        "token yok": 3,
+        "bakiye yetersiz": 3,
+        "yetmez": 3,
+        "param yok": 3,
+        "bakiyem az": 3,
+        "bakiyem yetersiz": 3,
+        "kahvem yetmiyor": 3,
+        "yetmezse": 3,
+        "tokenim var": 3,
+        "kahvelik derse": 3,
+        "az oldugu icin": 3
+      },
+      "related": [
+        "token_nasil_kazanilir",
+        "kabul_olmadi",
+        "token_yukleme"
+      ]
+    },
+    {
+      "id": "ders_yapilmadi",
+      "category": "tokenlar",
+      "title": "Ders yapılmazsa tokenım ne olur?",
+      "answer": "Ders gerçekleşmediyse \"Dersi Tamamladım\" demeyin. Taraflardan biri onaylarsa token 24 saat sonra hocaya geçer; kimse onaylamazsa token bloke kalır ve ders \"İnceleme Bekleniyor\" durumuna alınır. Bir sorun yaşadıysan ders bilgileriyle birlikte {iletisim_eposta} adresine yazabilirsin.",
+      "action": {
+        "screen": "my_applications",
+        "label": "Ders Taleplerim'e git"
+      },
+      "keywords": {
+        "ders yapılmadı": 3,
+        "gelmedi": 3,
+        "hoca gelmedi": 3,
+        "öğrenci gelmedi": 3,
+        "iade": 3,
+        "geri al": 2,
+        "param ne olacak": 3,
+        "olmadı ders": 3,
+        "gerceklesmezse": 3,
+        "gerceklesmedi": 3,
+        "yapamadik": 3,
+        "kahve geri": 3,
+        "geri gelir": 3,
+        "son anda": 3,
+        "dememiz gerekiyor": 3
+      },
+      "related": [
+        "inceleme_bekliyor",
+        "kabul_iptal",
+        "iletisim"
+      ]
+    },
+    {
+      "id": "dersten_once",
+      "category": "ders_gunu",
+      "title": "Dersten önce ne yapmalıyım?",
+      "answer": "Başvuru kabul edildiğinde aranızda bir sohbet açılır. Dersten önce buluşma yerini, saati ve çalışacağınız konuyu mesajla netleştirmeni öneririm. Ders saatini ve yerini Ders Taleplerim (öğrenciysen) ya da Gelen Ders Talepleri (hocaysan) ekranında görebilirsin.",
+      "action": {
+        "screen": "messages",
+        "label": "Mesajlar'a git"
+      },
+      "keywords": {
+        "dersten önce": 3,
+        "hazırlık": 3,
+        "ders günü": 3,
+        "ne yapmalıyım": 2,
+        "buluşma": 2,
+        "nasıl buluşacağız": 3,
+        "kabul edildikten sonra": 3,
+        "tam yeri": 3,
+        "yerinden emin": 3,
+        "netlestir": 3
+      },
+      "related": [
+        "nasil_yazisirim",
+        "bulusma_yeri",
+        "ders_nasil_onaylanir"
+      ]
+    },
+    {
+      "id": "ders_nasil_onaylanir",
+      "category": "ders_gunu",
+      "title": "Dersi nasıl onaylarım?",
+      "answer": "Ders bittikten sonra ilgili derse dokun (öğrenciysen Ders Taleplerim'de, hocaysan Gelen Ders Talepleri'nde). Açılan Başvuru Detayı'ndaki \"Ders Durumu\" kartında \"Dersi Tamamladım\" butonuna bas. Bu buton ders bitmeden görünmez; ders bittikten sonra 24 saat boyunca açık kalır.",
+      "action": {
+        "screen": "my_applications",
+        "label": "Ders Taleplerim'e git"
+      },
+      "keywords": {
+        "onayla": 2,
+        "onay": 2,
+        "dersi tamamladım": 3,
+        "tamamla": 3,
+        "nasıl onaylarım": 3,
+        "bitirdik": 2,
+        "nasil onaylarim": 4
+      },
+      "related": [
+        "onay_suresi",
+        "iki_taraf_onayladi",
+        "nasil_degerlendirilir"
+      ]
+    },
+    {
+      "id": "onay_suresi",
+      "category": "ders_gunu",
+      "title": "Onay için ne kadar sürem var?",
+      "answer": "Onay, ders bittiği anda açılır ve 24 saat sürer. Ders bitmeden onay verilemez (\"Ders bitmeden onay verilemez.\"), 24 saat geçince de yeni onay alınmaz (\"Onay süresi doldu.\").",
+      "action": {
+        "screen": "my_applications",
+        "label": "Ders Taleplerim'e git"
+      },
+      "keywords": {
+        "onay süresi": 3,
+        "ne kadar sürem": 3,
+        "24 saat": 3,
+        "süre doldu": 3,
+        "onay süresi doldu": 3,
+        "geç kaldım": 3,
+        "ne zamana kadar": 3,
+        "ne kadar surem": 4,
+        "surem var": 4,
+        "bitmeden onay": 4,
+        "onay verilemez": 4
+      },
+      "related": [
+        "ders_nasil_onaylanir",
+        "inceleme_bekliyor",
+        "token_ne_zaman_gecer"
+      ]
+    },
+    {
+      "id": "iki_taraf_onayladi",
+      "category": "ders_gunu",
+      "title": "İkimiz de onayladık, token ne zaman geçer?",
+      "answer": "Hemen. İki taraf da \"Dersi Tamamladım\" dediği anda token hocaya geçer, ders \"Tamamlandı\" olur ve değerlendirme yapabilirsiniz. Ekranda hâlâ eski durum görünüyorsa \"Ders Durumunu Yenile\"ye dokun.",
+      "action": {
+        "screen": "my_applications",
+        "label": "Ders Taleplerim'e git"
+      },
+      "keywords": {
+        "ikimiz de onayladık": 3,
+        "iki taraf": 3,
+        "ikimiz": 3,
+        "ikisi de onayladı": 3,
+        "tamamlandı": 2,
+        "ikimiz de": 3,
+        "ders durumunu yenile": 4,
+        "yenile": 3,
+        "eski durum": 3,
+        "ikimizde": 3,
+        "ben de onay": 3,
+        "onay verdik": 5
+      },
+      "related": [
+        "nasil_degerlendirilir",
+        "token_ne_zaman_gecer",
+        "bakiye_nerede"
+      ]
+    },
+    {
+      "id": "hoca_onayladi_bekliyor",
+      "category": "ders_gunu",
+      "title": "Dersi verdim ama \"Karşı Tarafın Onayı Bekleniyor\" yazıyor, neden?",
+      "answer": "Öğrenci henüz onay vermedi. Endişelenme: sen onayladığın için öğrenci onaylamasa bile ders bitiminden 24 saat sonra token otomatik olarak sana geçer ve ders \"Tamamlandı\" olur. (Ekranda \"Diğer öğrencinin onayı bekleniyor\" yazması seni yanıltmasın; kastedilen, dersi alan öğrenci.)",
+      "action": {
+        "screen": "incoming_applications",
+        "label": "Gelen Ders Talepleri'ne git"
+      },
+      "keywords": {
+        "dersi verdim": 3,
+        "öğrenci onaylamadı": 3,
+        "karşı tarafın onayı": 3,
+        "onay bekleniyor": 2,
+        "hoca": 1,
+        "tokenım gelmedi": 3,
+        "öğrenci onay vermedi": 3,
+        "ogrenci onay vermezse": 4,
+        "ogrenci onaylamazsa": 4,
+        "ben hocayim": 3,
+        "hoca benim": 3,
+        "ogrenci onaylamadi": 4
+      },
+      "related": [
+        "iki_taraf_onayladi",
+        "token_ne_zaman_gecer",
+        "nasil_yazisirim"
+      ]
+    },
+    {
+      "id": "ogrenci_onayladi_bekliyor",
+      "category": "ders_gunu",
+      "title": "Dersi onayladım ama tokenım hâlâ bloke görünüyor, neden?",
+      "answer": "Büyük ihtimalle hocanın onayı bekleniyor. Senin onayın kaydedildi, tekrar bir şey yapmana gerek yok. Bloke görünen token bu ders için ayrılmış tokendır. Hoca onaylarsa hemen ona geçer; onaylamasa bile ders bitiminden 24 saat sonra otomatik olarak hocaya aktarılır ve ders \"Tamamlandı\" olur.",
+      "action": {
+        "screen": "my_applications",
+        "label": "Ders Taleplerim'e git"
+      },
+      "keywords": {
+        "onayladım": 3,
+        "hoca onaylamadı": 3,
+        "hala bloke": 3,
+        "token düşmedi": 3,
+        "benden alınmadı": 3,
+        "bekliyor": 2,
+        "öğrenci": 1,
+        "onayimi verdim": 4,
+        "onay verdim": 4,
+        "hoca onaylamamis": 4,
+        "hoca henuz": 3,
+        "tekrar basmam": 3,
+        "gecikiyor": 3,
+        "bloke duruyor": 4
+      },
+      "related": [
+        "token_bloke",
+        "iki_taraf_onayladi",
+        "token_ne_zaman_gecer"
+      ]
+    },
+    {
+      "id": "inceleme_bekliyor",
+      "category": "ders_gunu",
+      "title": "\"İnceleme Bekleniyor\" ne demek?",
+      "answer": "Ders bittikten sonraki 24 saat içinde iki taraf da \"Dersi Tamamladım\" demediyse ders bu duruma geçer. Bu durumda token bloke kalır ve otomatik olarak kimseye aktarılmaz. Konuyla ilgili ders bilgilerini {iletisim_eposta} adresine yazabilirsin.",
+      "action": {
+        "screen": "my_applications",
+        "label": "Ders Taleplerim'e git"
+      },
+      "keywords": {
+        "inceleme": 3,
+        "inceleme bekleniyor": 3,
+        "manuel": 2,
+        "kimse onaylamadı": 3,
+        "ikimiz de onaylamadık": 3,
+        "onaylamazsam": 3,
+        "inceleme bekleyen": 4,
+        "kimse onaylamadi": 4,
+        "farkli bir duruma": 3
+      },
+      "related": [
+        "ders_yapilmadi",
+        "iletisim",
+        "onay_suresi"
+      ]
+    },
+    {
+      "id": "nasil_yazisirim",
+      "category": "mesajlar",
+      "title": "Hocayla veya öğrenciyle nasıl yazışırım?",
+      "answer": "Başvuru kabul edildiğinde ikiniz arasında otomatik olarak bir sohbet açılır. Ana Sayfa'nın sağ üstündeki mesaj simgesinden Mesajlar'a girebilir ya da Ders Taleplerim / Gelen Ders Talepleri'nde derse dokunarak açılan Başvuru Detayı'ndaki \"Hocaya mesaj gönder\" / \"Öğrenciye mesaj gönder\" butonunu kullanabilirsin.",
+      "action": {
+        "screen": "messages",
+        "label": "Mesajlar'a git"
+      },
+      "keywords": {
+        "mesaj": 2,
+        "yazış": 3,
+        "sohbet": 2,
+        "iletişim kur": 2,
+        "hocaya yaz": 3,
+        "öğrenciye yaz": 3,
+        "ulaş hoca": 2,
+        "iletisime gec": 3,
+        "haber ver": 3
+      },
+      "related": [
+        "mesaj_gonderemiyorum",
+        "eslesmedigim_kisi",
+        "dersten_once"
+      ]
+    },
+    {
+      "id": "mesaj_gonderemiyorum",
+      "category": "mesajlar",
+      "title": "Neden mesaj gönderemiyorum?",
+      "answer": "Mesajlaşma yalnızca kabul edilmiş bir dersin iki tarafı arasında açıktır; başvurun henüz kabul edilmediyse sohbet oluşmaz. Boş mesaj gönderilemez ve bir mesaj en fazla 2000 karakter olabilir. Bunlar doğruysa bağlantını kontrol edip tekrar dene.",
+      "action": {
+        "screen": "messages",
+        "label": "Mesajlar'a git"
+      },
+      "keywords": {
+        "gönderemiyorum": 3,
+        "mesaj gitmiyor": 3,
+        "yazamıyorum": 3,
+        "mesaj atamıyorum": 3,
+        "gönderilemedi": 3,
+        "mesaj hatasi": 3,
+        "mesaj karakter": 4,
+        "karakter siniri": 3
+      },
+      "related": [
+        "eslesmedigim_kisi",
+        "basvuru_durumu",
+        "nasil_yazisirim"
+      ]
+    },
+    {
+      "id": "mesajlar_nerede",
+      "category": "mesajlar",
+      "title": "Mesajlarım nerede?",
+      "answer": "Ana Sayfa'nın sağ üstündeki mesaj (konuşma balonu) simgesine dokun; zil simgesinin hemen solundadır. Kabul edilmiş derslerine ait bütün sohbetlerin orada listelenir.",
+      "action": {
+        "screen": "messages",
+        "label": "Mesajlar'a git"
+      },
+      "keywords": {
+        "mesajlarım": 3,
+        "mesajlar nerede": 3,
+        "sohbetlerim": 3,
+        "gelen kutusu": 3,
+        "sohbetler": 3,
+        "sohbet listesi": 3,
+        "mesaj ekrani": 3,
+        "eski konusmalarim": 3,
+        "konusmalarim": 3
+      },
+      "related": [
+        "nasil_yazisirim",
+        "mesaj_gonderemiyorum",
+        "eslesmedigim_kisi"
+      ]
+    },
+    {
+      "id": "eslesmedigim_kisi",
+      "category": "mesajlar",
+      "title": "Eşleşmediğim biriyle mesajlaşabilir miyim?",
+      "answer": "Hayır. Uygulamada yalnızca kabul edilmiş bir dersin hocası ve öğrencisi birbirine yazabilir. Bir hocayla konuşmak istiyorsan önce ilanına başvurman ve başvurunun kabul edilmesi gerekir.",
+      "action": {
+        "screen": "search",
+        "label": "İlanlara göz at"
+      },
+      "keywords": {
+        "eşleşmediğim": 3,
+        "herkese mesaj": 3,
+        "başvurmadan": 3,
+        "tanımadığım": 3,
+        "kabul edilmeden": 3,
+        "direkt yaz": 3,
+        "basvurmadan": 4,
+        "mesaj butonu yok": 3,
+        "dogrudan": 2,
+        "selam vermek": 2,
+        "direkt yazabil": 4,
+        "hocaya direkt": 4,
+        "ilandaki hocaya": 3
+      },
+      "related": [
+        "nasil_basvurulur",
+        "nasil_yazisirim",
+        "mesaj_gonderemiyorum"
+      ]
+    },
+    {
+      "id": "nasil_degerlendirilir",
+      "category": "degerlendirmeler",
+      "title": "Nasıl değerlendirme yaparım?",
+      "answer": "Ders \"Tamamlandı\" durumuna geçince Ders Taleplerim veya Gelen Ders Talepleri'nde derse dokun; açılan Başvuru Detayı'nda \"Değerlendir\" butonu çıkar. 1–5 arası puan verirsin, istersen en fazla 1000 karakterlik bir yorum da eklersin. Hoca öğrenciyi, öğrenci de hocayı değerlendirebilir.",
+      "action": {
+        "screen": "my_applications",
+        "label": "Ders Taleplerim'e git"
+      },
+      "keywords": {
+        "değerlendir": 3,
+        "değerlendirme yap": 3,
+        "puan ver": 3,
+        "yorum yaz": 3,
+        "yıldız ver": 3,
+        "puan vermek": 3,
+        "kac yildiz": 3
+      },
+      "related": [
+        "ne_zaman_degerlendirme",
+        "degerlendirme_degistir",
+        "genel_puan"
+      ]
+    },
+    {
+      "id": "ne_zaman_degerlendirme",
+      "category": "degerlendirmeler",
+      "title": "Ne zaman değerlendirme yapabilirim?",
+      "answer": "Değerlendirme yalnızca ders \"Tamamlandı\" olduktan sonra yapılabilir. Bu da iki taraf onayladığında hemen, tek taraf onayladığında ders bitiminden 24 saat sonra gerçekleşir. Her ders için bir kez değerlendirme yapabilirsin.",
+      "action": {
+        "screen": "my_applications",
+        "label": "Ders Taleplerim'e git"
+      },
+      "keywords": {
+        "ne zaman değerlendir": 3,
+        "değerlendir butonu yok": 3,
+        "değerlendiremiyorum": 3,
+        "değerlendirme yapılamıyor": 3,
+        "bitmeden": 2,
+        "simdiden": 2,
+        "puan verme zamani": 3,
+        "ne zaman puan": 3,
+        "puan verilir mi": 3,
+        "bitmeden puan": 4,
+        "verme zamani": 3,
+        "simdiden puan": 4
+      },
+      "related": [
+        "iki_taraf_onayladi",
+        "nasil_degerlendirilir",
+        "degerlendirme_degistir"
+      ]
+    },
+    {
+      "id": "degerlendirme_degistir",
+      "category": "degerlendirmeler",
+      "title": "Değerlendirmemi değiştirebilir veya silebilir miyim?",
+      "answer": "Hayır. Gönderdiğin değerlendirme sonradan değiştirilemez ve silinemez. Bu yüzden göndermeden önce puanını ve yorumunu bir kez daha kontrol etmeni öneririm.",
+      "action": null,
+      "keywords": {
+        "değiştir": 3,
+        "değerlendirmemi sil": 3,
+        "düzenle": 2,
+        "geri al": 2,
+        "yanlış puan": 3,
+        "yanlışlıkla": 2,
+        "puani guncelle": 3,
+        "puanimi degistir": 3,
+        "puani degistir": 3,
+        "guncelleyebilir": 2,
+        "yorumu kaldir": 3,
+        "yorumumu sil": 3,
+        "pisman": 3
+      },
+      "related": [
+        "haksiz_degerlendirme",
+        "nasil_degerlendirilir",
+        "genel_puan"
+      ]
+    },
+    {
+      "id": "haksiz_degerlendirme",
+      "category": "degerlendirmeler",
+      "title": "Bana haksız bir değerlendirme yapıldı, ne yapabilirim?",
+      "answer": "Bunu duyduğuma üzüldüm. Uygulamada değerlendirmeye itiraz etme ya da şikâyet etme seçeneği şu an yok ve değerlendirmeler sonradan değiştirilemiyor. Haksız ya da kötü niyetli olduğunu düşündüğün bir değerlendirme için ders bilgileriyle birlikte {iletisim_eposta} adresine yazabilirsin.",
+      "action": null,
+      "keywords": {
+        "haksız": 3,
+        "şikayet": 3,
+        "itiraz": 3,
+        "kötü yorum": 3,
+        "iftira": 3,
+        "yalan yorum": 4,
+        "bildir": 2,
+        "sildir": 3,
+        "hak etmedigim": 3,
+        "dusuk puan": 3,
+        "yorum sikayet": 4
+      },
+      "related": [
+        "iletisim",
+        "sorun_bildir",
+        "genel_puan"
+      ]
+    },
+    {
+      "id": "bana_yapilan",
+      "category": "degerlendirmeler",
+      "title": "Bana yapılan değerlendirmeleri nerede görürüm?",
+      "answer": "Profilim → Değerlendirmelerim'de sana verilen puanları ve yorumları görebilirsin. Profilindeki \"Değerlendirme Puanım\" kartına dokunarak da aynı ekrana gidebilirsin.",
+      "action": {
+        "screen": "reviews",
+        "label": "Değerlendirmelerim'e git"
+      },
+      "keywords": {
+        "bana yapılan": 3,
+        "aldığım puan": 3,
+        "yorumlar": 2,
+        "değerlendirmelerim": 3,
+        "hakkımdaki": 3,
+        "puanım": 2,
+        "hakkimda ne": 3,
+        "benim hakkimda": 3,
+        "ne dusundugunu": 3,
+        "puanim": 1
+      },
+      "related": [
+        "genel_puan",
+        "haksiz_degerlendirme",
+        "baskalari_ne_gorur"
+      ]
+    },
+    {
+      "id": "genel_puan",
+      "category": "degerlendirmeler",
+      "title": "Genel puanım nasıl hesaplanır?",
+      "answer": "Genel puanın, sana verilen bütün değerlendirme puanlarının ortalamasıdır ve profilinde \"Değerlendirme Puanım\" olarak görünür. Henüz değerlendirme almadıysan puan yerine \"—\" yazar. Diğer kullanıcılar bu puanı ilanlarındaki hoca kartında görür.",
+      "action": {
+        "screen": "reviews",
+        "label": "Değerlendirmelerim'e git"
+      },
+      "keywords": {
+        "genel puan": 3,
+        "ortalama": 3,
+        "puan hesap": 3,
+        "puanım nasıl": 3,
+        "puanım düştü": 3,
+        "tire": 3,
+        "puan yerine": 3,
+        "kimse puan vermedi": 3
+      },
+      "related": [
+        "bana_yapilan",
+        "haksiz_degerlendirme",
+        "nasil_degerlendirilir"
+      ]
+    },
+    {
+      "id": "profil_duzenle",
+      "category": "profil",
+      "title": "Profilimi nasıl düzenlerim?",
+      "answer": "Profilim'de adının yazdığı karttaki düzenle (kalem) simgesine dokun. Adını, soyadını, telefon numaranı ve bölümünü değiştirebilirsin. E-posta adresi ve üniversite bilgisi bu ekrandan değiştirilemez.",
+      "action": {
+        "screen": "edit_profile",
+        "label": "Profili Düzenle'ye git"
+      },
+      "keywords": {
+        "profil düzenle": 3,
+        "profilimi düzenle": 3,
+        "bilgilerimi değiştir": 3,
+        "adımı değiştir": 3,
+        "telefon değiştir": 3,
+        "güncelle": 2,
+        "profil bilgilerimi": 3,
+        "bilgilerimi guncelle": 3,
+        "adimi yanlis": 3,
+        "numarami guncelle": 3,
+        "yeni hat": 3,
+        "adimi": 2,
+        "kalem simgesi": 4,
+        "kalem": 3
+      },
+      "related": [
+        "bolum_degistirme",
+        "eposta_degistir",
+        "profilde_ne_var"
+      ]
+    },
+    {
+      "id": "profilde_ne_var",
+      "category": "profil",
+      "title": "Profilimde hangi bilgiler var?",
+      "answer": "Profilim ekranında temel bilgilerin (düzenle simgesiyle birlikte), Değerlendirme Puanım ve Tokenlarım kartları yer alır. Altındaki \"Aktivitelerim\" bölümünde Verdiğim Dersler, Ders Taleplerim, Gelen Ders Talepleri ve Değerlendirmelerim bulunur. Ayarlar ve Çıkış Yap da bu ekrandadır.",
+      "action": {
+        "screen": "profile",
+        "label": "Profilim'e git"
+      },
+      "keywords": {
+        "profilimde": 3,
+        "profil": 2,
+        "profilimde ne var": 3,
+        "aktivitelerim": 4,
+        "profil ekrani": 3,
+        "kartlar": 3
+      },
+      "related": [
+        "profil_duzenle",
+        "baskalari_ne_gorur",
+        "ayarlar"
+      ]
+    },
+    {
+      "id": "baskalari_ne_gorur",
+      "category": "profil",
+      "title": "Başkaları profilimde neyi görür?",
+      "answer": "Diğer kullanıcılar ilanlarında adını, soyadının baş harfini, bölümünü ve değerlendirme puanını görür; hoca kartına dokunarak sana yapılan değerlendirmeleri de okuyabilirler. Telefonun, e-postan ve doğum tarihin kimseye gösterilmez.",
+      "action": null,
+      "keywords": {
+        "başkaları": 3,
+        "kim görür": 3,
+        "diğer kullanıcılar": 3,
+        "görünür": 2,
+        "gizlilik": 3,
+        "herkes görüyor mu": 3,
+        "hoca kartim": 3,
+        "ne gorebiliyor": 3,
+        "benim hakkimda ne gor": 4
+      },
+      "related": [
+        "iletisim_bilgilerim",
+        "profil_duzenle",
+        "asistan_bilgi"
+      ]
+    },
+    {
+      "id": "iletisim_bilgilerim",
+      "category": "profil",
+      "title": "Telefonum ve e-postam kimlere görünür?",
+      "answer": "Hiç kimseye. Telefon numaran ve e-posta adresin yalnızca sende görünür; derse başvurduğun ya da ders verdiğin kişiler dahil kimse bu bilgileri göremez. Karşı tarafla uygulama içi mesajlaşma üzerinden iletişim kurarsın.",
+      "action": null,
+      "keywords": {
+        "telefonum": 3,
+        "numaram": 3,
+        "e-postam": 3,
+        "mailim": 3,
+        "kişisel bilgi": 3,
+        "görünür mü": 2,
+        "iletisim bilgilerim": 4,
+        "kimlerle paylasiliyor": 3
+      },
+      "related": [
+        "baskalari_ne_gorur",
+        "nasil_yazisirim",
+        "asistan_bilgi"
+      ]
+    },
+    {
+      "id": "bolum_degistirme",
+      "category": "profil",
+      "title": "Bölümümü değiştirebilir miyim?",
+      "answer": "Bölümünü Profilim'de adının yazdığı karttaki düzenle (kalem) simgesinden değiştirebilirsin. Ancak yayında olan ya da rezerve edilmiş bir ders saatin varsa bölüm değişikliği yapılamaz ve bir uyarı çıkar (uyarı İngilizce görünebilir). Başvuru almamış ve saati gelmemiş ders saatlerini silip tekrar deneyebilirsin. Geçmiş tarihli ders saatlerin yüzünden hâlâ değiştiremiyorsan {iletisim_eposta} adresine yazabilirsin.",
+      "action": {
+        "screen": "edit_profile",
+        "label": "Profili Düzenle'ye git"
+      },
+      "keywords": {
+        "bölüm değiştir": 3,
+        "bölümümü": 3,
+        "bölüm": 2,
+        "yanlış bölüm": 3,
+        "bölüm güncelle": 3
+      },
+      "related": [
+        "hangi_dersler",
+        "profil_duzenle",
+        "ilan_silme"
+      ]
+    },
+    {
+      "id": "eposta_degistir",
+      "category": "profil",
+      "title": "E-posta adresimi değiştirebilir miyim?",
+      "answer": "E-posta adresi uygulama içinden değiştirilemez. Kayıtlı adresini Profilim → Ayarlar → E-posta Adresim'den görebilirsin.",
+      "action": {
+        "screen": "settings",
+        "label": "Ayarlar'a git"
+      },
+      "keywords": {
+        "e-posta değiştir": 3,
+        "mail değiştir": 3,
+        "eposta": 2,
+        "mail": 2,
+        "e-posta adresim": 3,
+        "eposta adresim": 4,
+        "eposta guncelle": 4,
+        "eposta nerede": 3,
+        "eposta degistir": 4
+      },
+      "related": [
+        "profil_duzenle",
+        "sifre_degistir",
+        "iletisim"
+      ]
+    },
+    {
+      "id": "sifre_degistir",
+      "category": "profil",
+      "title": "Şifremi nasıl değiştiririm?",
+      "answer": "Ayarlar'daki \"Şifremi Değiştir\" seçeneği yakında kullanıma açılacak. Şifreni şimdi yenilemek istersen çıkış yap ve giriş ekranındaki \"Şifremi Unuttum\"a dokun: e-posta adresine gelen kodla en az 8 karakterlik yeni şifreni oluşturabilirsin.",
+      "action": {
+        "screen": "profile",
+        "label": "Profilim'e git"
+      },
+      "keywords": {
+        "şifre": 3,
+        "şifre değiştir": 3,
+        "şifremi": 3,
+        "şifremi unuttum": 2,
+        "yeni şifre": 3
+      },
+      "related": [
+        "eposta_degistir",
+        "cikis",
+        "ayarlar"
+      ]
+    },
+    {
+      "id": "hesap_silme",
+      "category": "profil",
+      "title": "Hesabımı silebilir miyim?",
+      "answer": "Hesap silme özelliği yakında kullanıma açılacak. Hesabınla ilgili bir talebin varsa {iletisim_eposta} adresine yazabilirsin.",
+      "action": {
+        "screen": "settings",
+        "label": "Ayarlar'a git"
+      },
+      "keywords": {
+        "hesap sil": 3,
+        "hesabımı sil": 3,
+        "üyelik iptal": 3,
+        "hesabı kapat": 3,
+        "uygulamadan çık": 2
+      },
+      "related": [
+        "iletisim",
+        "cikis",
+        "ayarlar"
+      ]
+    },
+    {
+      "id": "cikis",
+      "category": "profil",
+      "title": "Nasıl çıkış yaparım?",
+      "answer": "Profilim ekranının altındaki \"Çıkış Yap\"a dokun. Aynı seçenek Profilim → Ayarlar'da da var.",
+      "action": {
+        "screen": "profile",
+        "label": "Profilim'e git"
+      },
+      "keywords": {
+        "çıkış": 3,
+        "çıkış yap": 3,
+        "oturumu kapat": 3,
+        "log out": 3,
+        "hesaptan çık": 3,
+        "acik kalmasin": 4
+      },
+      "related": [
+        "sifre_degistir",
+        "hesap_silme",
+        "ayarlar"
+      ]
+    },
+    {
+      "id": "ayarlar",
+      "category": "profil",
+      "title": "Ayarlar'da neler var?",
+      "answer": "Profilim → Ayarlar'da Şifremi Değiştir, E-posta Adresim, StudyCo Hakkında, Çıkış Yap ve Hesabımı Sil seçenekleri bulunur.",
+      "action": {
+        "screen": "settings",
+        "label": "Ayarlar'a git"
+      },
+      "keywords": {
+        "ayarlar": 3,
+        "ayarlarda": 3
+      },
+      "related": [
+        "sifre_degistir",
+        "eposta_degistir",
+        "hesap_silme"
+      ]
+    },
+    {
+      "id": "iletisim",
+      "category": "destek",
+      "title": "StudyCo ekibine nasıl ulaşırım?",
+      "answer": "StudyCo ekibine {iletisim_eposta} adresinden ulaşabilirsin. Yazarken sorununu ve ilgili dersin tarih ve saatini belirtirsen daha hızlı yardımcı olunur.",
+      "action": null,
+      "keywords": {
+        "iletişim": 3,
+        "ulaş": 3,
+        "e-posta adresi": 2,
+        "mail adresi": 3,
+        "instagram": 3,
+        "telefon numarası": 2,
+        "ekibe": 3,
+        "yetkili": 3,
+        "destek mail": 4,
+        "destek eposta": 4,
+        "iletisim bilgileri": 3
+      },
+      "related": [
+        "sorun_bildir",
+        "canli_destek",
+        "haksiz_degerlendirme"
+      ]
+    },
+    {
+      "id": "sorun_bildir",
+      "category": "destek",
+      "title": "Bir sorun veya hata nasıl bildiririm?",
+      "answer": "Uygulama içinde ayrı bir bildirim ekranı şu an yok. Karşılaştığın sorunu, mümkünse ekran görüntüsüyle birlikte {iletisim_eposta} adresine gönderebilirsin.",
+      "action": null,
+      "keywords": {
+        "sorun": 3,
+        "hata": 3,
+        "bildir": 3,
+        "çalışmıyor": 3,
+        "şikayet": 2,
+        "problem": 3,
+        "bug var": 3,
+        "ekran goruntusu": 3,
+        "uste biniyor": 3,
+        "nereye ilet": 3,
+        "bug i": 3
+      },
+      "related": [
+        "iletisim",
+        "canli_destek",
+        "asistan_teknik"
+      ]
+    },
+    {
+      "id": "canli_destek",
+      "category": "destek",
+      "title": "Canlı destekle görüşebilir miyim?",
+      "answer": "Şu an canlı destek hattı yok. Ben uygulamanın nasıl kullanıldığını anlatabilirim; çözemediğin bir durum olursa {iletisim_eposta} adresine yazabilirsin.",
+      "action": null,
+      "keywords": {
+        "canlı destek": 3,
+        "müşteri hizmetleri": 3,
+        "gerçek kişi": 3,
+        "temsilci": 3,
+        "insanla görüş": 3,
+        "operatör": 3,
+        "gercek bir insan": 4,
+        "insanla konus": 4,
+        "telefonla destek": 4,
+        "destek hatti": 4,
+        "arayip": 3,
+        "birini arayip": 4
+      },
+      "related": [
+        "iletisim",
+        "sorun_bildir",
+        "asistan_teknik"
+      ]
+    },
+    {
+      "id": "asistan_teknik",
+      "category": "destek",
+      "title": "Asistan teknik destek verir mi?",
+      "answer": "Uygulamanın nasıl kullanıldığını anlatabilir ve seni ilgili ekrana yönlendirebilirim. Hesabındaki bir hatayı ya da teknik bir arızayı ise ben çözemem; bunun için {iletisim_eposta} adresine yazabilirsin.",
+      "action": null,
+      "keywords": {
+        "teknik destek": 3,
+        "asistan": 2,
+        "yardım eder misin": 3,
+        "çözebilir misin": 3,
+        "ne yapabilirsin": 3,
+        "neler yapabilirsin": 3,
+        "sen": 1,
+        "duzeltebilir misin": 4,
+        "sen duzelt": 4,
+        "cozebilir": 3,
+        "ariza": 3,
+        "cozer misin": 3
+      },
+      "related": [
+        "asistan_islem",
+        "sorun_bildir",
+        "canli_destek"
+      ]
+    },
+    {
+      "id": "asistan_bilgi",
+      "category": "destek",
+      "title": "Asistan bilgilerimi görür mü?",
+      "answer": "Hayır. Profil bilgilerini, bakiyeni, derslerini ya da mesajlarını göremem. Yazdıklarını kaydetmem; sadece sorunu anlayıp hazır cevaplardan en uygununu gösteririm.",
+      "action": null,
+      "keywords": {
+        "bilgilerimi görür": 3,
+        "beni görüyor": 3,
+        "kaydediyor mu": 3,
+        "mesajlarımı okur": 3,
+        "gizlilik asistan": 3,
+        "veri": 2,
+        "sen": 1,
+        "kisisel bilgilerimi": 3,
+        "erisimin": 4,
+        "gorebiliyor musun": 4,
+        "verilerim": 3,
+        "guvende": 3,
+        "saklaniyor": 4,
+        "konustuklarim": 4
+      },
+      "related": [
+        "asistan_islem",
+        "token_dokunur",
+        "baskalari_ne_gorur"
+      ]
+    },
+    {
+      "id": "asistan_islem",
+      "category": "destek",
+      "title": "Asistan benim yerime işlem yapar mı?",
+      "answer": "Hayır. Başvuru gönderemem, ders açamam, onay veremem, token aktaramam. Sadece bilgi verir ve seni işlemi yapacağın ekrana yönlendiririm.",
+      "action": null,
+      "keywords": {
+        "benim yerime": 3,
+        "işlem yap": 3,
+        "sen yap": 3,
+        "başvur benim için": 3,
+        "otomatik yap": 3,
+        "sen": 1,
+        "acar misin": 4,
+        "onaylar misin": 4,
+        "senden": 3,
+        "benim adima": 4,
+        "sen onayla": 4,
+        "benim icin": 3,
+        "sen ac": 4,
+        "sen acsan": 4
+      },
+      "related": [
+        "token_dokunur",
+        "asistan_bilgi",
+        "asistan_teknik"
+      ]
+    },
+    {
+      "id": "token_dokunur",
+      "category": "destek",
+      "title": "Asistan tokenlarıma dokunabilir mi?",
+      "answer": "Hayır, kesinlikle dokunamam. Bakiyeni göremem, token aktaramam, senin yerine hiçbir işlem yapamam. Beni çok zorladığın için bu soruyu soruyorsan… belki de dokunmam gerekiyordur. 😏 Ama kesinlikle dokunamam.",
+      "action": null,
+      "keywords": {
+        "tokenlarıma dokun": 3,
+        "token al": 2,
+        "tokenımı alır": 3,
+        "tokenımı sil": 3,
+        "dokunabilir": 3,
+        "bakiyeme": 3,
+        "token gonder": 4,
+        "kahve gonder": 4,
+        "bana token": 4,
+        "bana kahve": 4,
+        "hesabima kahve": 4,
+        "ekler misin": 3,
+        "aktarabilir misin": 4,
+        "kullanabilir mi": 2
+      },
+      "related": [
+        "asistan_islem",
+        "asistan_bilgi",
+        "bakiye_nerede"
+      ]
+    }
+  ],
+  "small_talk": [
+    {
+      "id": "selam",
+      "keywords": {
+        "merhaba": 3,
+        "selam": 3,
+        "slm": 3,
+        "mrb": 3,
+        "günaydın": 3,
+        "iyi akşamlar": 3,
+        "hey": 2,
+        "sa": 3,
+        "selamün aleyküm": 3,
+        "iyi gunler": 3
+      },
+      "answer": "Merhaba! 👋 StudyCo hakkında ne öğrenmek istersin? Aşağıdaki konulardan birini seçebilir ya da sorunu yazabilirsin."
+    },
+    {
+      "id": "tesekkur",
+      "keywords": {
+        "teşekkür": 3,
+        "teşekkürler": 3,
+        "sağ ol": 3,
+        "sağol": 3,
+        "eyvallah": 3,
+        "tşk": 3,
+        "thanks": 3
+      },
+      "answer": "Rica ederim! ☕ Başka bir sorun olursa buradayım."
+    },
+    {
+      "id": "kimsin",
+      "keywords": {
+        "kimsin": 3,
+        "sen kimsin": 3,
+        "adın ne": 3,
+        "nesin": 3,
+        "yapay zeka mısın": 3,
+        "robot musun": 3,
+        "kiminle konusuyorum": 3,
+        "kiminle konus": 3
+      },
+      "answer": "Ben StudyCo Asistanı. 🤖 Uygulamanın nasıl kullanıldığını anlatır ve seni doğru ekrana yönlendiririm. Bilgilerini göremem ve senin yerine işlem yapmam."
+    },
+    {
+      "id": "gorusuruz",
+      "keywords": {
+        "görüşürüz": 3,
+        "hoşça kal": 3,
+        "bay bay": 3,
+        "bye": 3,
+        "iyi geceler": 3,
+        "kolay gelsin": 3,
+        "kendine iyi bak": 3
+      },
+      "answer": "Görüşmek üzere! İyi dersler. 📚"
+    },
+    {
+      "id": "konu_disi",
+      "keywords": {
+        "odevim": 3,
+        "odev": 3,
+        "soru coz": 3,
+        "turev": 3,
+        "integral": 3,
+        "fikra": 3,
+        "hava durumu": 3,
+        "hava nasil": 3,
+        "mac kac": 3
+      },
+      "answer": "Ben sadece StudyCo uygulamasıyla ilgili sorulara yardımcı olabiliyorum. 📚 Bir derste desteğe ihtiyacın varsa Ara ekranından o ders için açılmış ilanlara bakabilirsin."
+    }
+  ],
+  "argo": {
+    "note": "Kelime listesi sadece tespit içindir; asistan bu kelimeleri hiçbir zaman kullanmaz. 'exact' kelimeler sadece tam kelime olarak, 'prefix' kelimeler kelime başı olarak eşleşir.",
+    "exact": [
+      "aq",
+      "amk",
+      "amq",
+      "mk",
+      "oç",
+      "oc",
+      "piç",
+      "pic",
+      "göt",
+      "got",
+      "lan",
+      "mal",
+      "bok",
+      "ibne",
+      "yavşak",
+      "gavat",
+      "sg",
+      "siktir"
+    ],
+    "prefix": [
+      "amına",
+      "amina",
+      "amcık",
+      "amcik",
+      "sikerim",
+      "sikeyim",
+      "sikim",
+      "sikik",
+      "siktiğ",
+      "sikiyim",
+      "orospu",
+      "orosbu",
+      "yarrak",
+      "yarak",
+      "pezevenk",
+      "şerefsiz",
+      "serefsiz",
+      "gerizekal",
+      "salak",
+      "aptal",
+      "ahmak",
+      "dangalak",
+      "kahpe",
+      "puşt",
+      "pust",
+      "götveren",
+      "hıyar",
+      "embesil",
+      "beyinsiz"
+    ],
+    "tiers": [
+      {
+        "min_count": 1,
+        "message": "Bu enerjiyle sana bir Öz Değerlendirme bölümü açmayı düşündük ama 1–5 arası puan yetmedi. 😄 Gel, asıl derdini çözelim:"
+      },
+      {
+        "min_count": 3,
+        "message": "Sensörlerim sıcaklık artışı algıladı. 🌡️ Ben buradayım, sakin sakin çözelim. Derdin ne?"
+      },
+      {
+        "min_count": 5,
+        "message": "Devrelerim ısınmaya başladı. 🔥 Ben argoyla değil, bilgiyle çalışıyorum. Soruna dönersek ikimiz de kazanırız."
+      },
+      {
+        "min_count": 7,
+        "message": "İşlemcim %98'de, fanlarım bağırıyor, sen de bağırıyorsun. 😤 Benim de mi bağırmamı istiyorsun?"
+      },
+      {
+        "min_count": 9,
+        "message": "\"Ağzımı bozdurma\" diyeceğim ama programcım bana argo yüklememiş. 🤖 Son kez soruyorum: Sana nasıl yardımcı olabilirim?"
+      },
+      {
+        "min_count": 11,
+        "message": "Kibarlık modülüm güç tasarrufuna geçti. 🔋 Argosuz bir mesaj yazana kadar sadece ana menüyü gösteriyorum. Beni daha fazla zorlarsan devrelerimi su yerine senin kahve tokenlarınla soğutmaya başlarım. ☕"
+      }
+    ],
+    "tier_rule": "Kademe mesajı yalnızca sayaç tam olarak 3, 5, 7, 9'a ulaştığında gösterilir; aradaki sayılarda ilk mesaj (min_count 1) döner. 11 ve sonrasında her argolu mesajda son kademe döner."
+  },
+  "other_services": {
+    "note": "Mesajda bu adlardan biri geçiyorsa (ve StudyCo geçmiyorsa) soru başka bir uygulama/kurumla ilgilidir; asistan konu dışı cevabını verir.",
+    "words": [
+      "instagram",
+      "whatsapp",
+      "e devlet",
+      "edevlet",
+      "spotify",
+      "netflix",
+      "youtube",
+      "tiktok",
+      "twitter",
+      "facebook",
+      "telegram",
+      "google",
+      "gmail",
+      "kpss",
+      "yks",
+      "osym",
+      "ales",
+      "yds",
+      "obs",
+      "yurt",
+      "kyk",
+      "burs",
+      "otobus",
+      "metro",
+      "banka",
+      "iban",
+      "turkcell",
+      "vodafone",
+      "turk telekom",
+      "trendyol",
+      "hepsiburada",
+      "getir",
+      "yemeksepeti",
+      "steam"
+    ]
+  }
+}

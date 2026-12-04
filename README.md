@@ -7,13 +7,16 @@
 | [`database/`](database/README.md) | PostgreSQL şeması, migration'lar, katalog verisi ve SQL testleri |
 | [`backend/`](backend/README.md) | Node.js + TypeScript + Fastify REST API (`/api/v1`) |
 | [`mobile/studyco_mobile/`](mobile/studyco_mobile/README.md) | Flutter istemcisi |
+| [`ai-service/`](ai-service/README.md) | StudyCo Asistanı: kural tabanlı yardım servisi (Python + FastAPI) |
 
 Akış: **Flutter → REST API → PostgreSQL.** Mobil uygulama veritabanına doğrudan bağlanmaz.
+Uygulamadaki **AI Asistan** ekranı ayrıca `ai-service`'e (port 8000) bağlanır; bu servis veritabanına bağlanmaz.
 
 ## Gereksinimler
 
 - PostgreSQL 16 (`brew install postgresql@16 && brew services start postgresql@16`)
 - Node.js 22 veya üstü
+- Python 3.9 veya üstü (AI Asistan için)
 - Flutter 3.x (iOS için Xcode, Android için Android Studio)
 
 ## Yerelde çalıştırma
@@ -30,14 +33,24 @@ npm ci
 cp .env.example .env   # DATABASE_URL, JWT_SECRET ve OTP_HMAC_SECRET değerlerini doldur
 npm run dev            # http://127.0.0.1:3000
 
-# 3) Mobil uygulama
+# 3) AI Asistan (ayrı bir terminalde)
+cd ../ai-service
+python3 -m venv .venv                       # ilk seferde bir kez
+.venv/bin/python -m pip install -r requirements.txt   # ilk seferde bir kez
+.venv/bin/python -m uvicorn app.main:app --port 8000
+
+# 4) Mobil uygulama
 cd ../mobile/studyco_mobile
 flutter pub get
 flutter run            # iOS simülatörü 127.0.0.1'e, Android emülatörü 10.0.2.2'ye bağlanır
 ```
 
+- Windows'ta `python3` yerine `py`, `.venv/bin/python` yerine `.venv\Scripts\python` yaz.
+- Asistan servisi kapalıyken uygulama çalışır; yalnızca AI Asistan ekranı "Asistana ulaşılamadı" der.
+
 - Gerçek bir telefonda çalıştırırken backend'i `HOST=0.0.0.0` ile başlat ve uygulamaya bilgisayarın IP adresini ver:
-  `flutter run --dart-define=API_BASE_URL=http://192.168.1.20:3000`
+  `flutter run --dart-define=API_BASE_URL=http://192.168.1.20:3000 --dart-define=AI_BASE_URL=http://192.168.1.20:8000`
+  (asistanı da `--host 0.0.0.0` ile başlat)
 - Geliştirmede `SMTP_URL` boş bırakılırsa doğrulama ve şifre sıfırlama kodları backend log'una yazılır.
   Production ortamında `SMTP_URL` zorunludur.
 
@@ -47,13 +60,13 @@ flutter run            # iOS simülatörü 127.0.0.1'e, Android emülatörü 10.
 cd database && bash scripts/run_tests.sh                        # SQL + eşzamanlılık testleri
 cd backend && echo "TEST_PG_ADMIN_URL=postgresql://$USER@127.0.0.1:5432/postgres" > .env.test && npm test
 cd mobile/studyco_mobile && flutter analyze && flutter test
+cd ai-service && .venv/bin/python -m pytest -q
 ```
 
 ## Bilinen sınırlar
 
-- **Mesajlaşma:** Backend'de `/conversations` uçları var ama Flutter'da henüz mesaj ekranı yok.
 - **Bildirimler:** Backend'de bildirim ucu yok. Uygulama bildirimleri başvuru durumlarından türetiyor, okundu bilgisi yalnızca o oturumda tutuluyor.
-- **İlan düzenleme ve silme:** Backend yalnızca konu ve açıklama güncellemeyi destekliyor, silme ucu yok. Bu yüzden uygulamada düzenleme ve silme kapalı.
+- **İlan düzenleme:** Uygulamada ders saati düzenlenemiyor. Talep gelmemiş bir saat Programım'dan silinip yeniden eklenebilir.
 - **E-posta doğrulama ekranı:** `REQUIRE_VERIFIED_EMAIL=false` (varsayılan) iken gerekmiyor. Açılırsa uygulamaya doğrulama ekranı eklenmeli.
 - **iCloud Masaüstü:** Proje iCloud ile eşitlenen bir klasördeyse (ör. Masaüstü) iOS derlemesi
   `resource fork, Finder information, or similar detritus not allowed` hatası verebilir. Projeyi iCloud dışındaki bir klasöre taşıyın.

@@ -248,6 +248,11 @@ describe('requests and wallet lifecycle', () => {
     });
     expect(response.statusCode).toBe(200);
     expect(response.json().conversationId).toMatch(/^[0-9a-f-]{36}$/i);
+    // The request carries the lesson place even after the listing is booked.
+    expect(response.json().listing).toMatchObject({
+      locationName: expect.any(String),
+      description: null
+    });
     expect(await state(id)).toMatchObject({
       status: 'ACCEPTED',
       completion: 'AWAITING_CONFIRMATION'

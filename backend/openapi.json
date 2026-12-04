@@ -5094,6 +5094,13 @@
                         "topic": {
                           "type": "string"
                         },
+                        "description": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "locationName": {
+                          "type": "string"
+                        },
                         "startAt": {
                           "type": "string"
                         },
@@ -5109,6 +5116,8 @@
                       "required": [
                         "id",
                         "topic",
+                        "description",
+                        "locationName",
                         "startAt",
                         "endAt",
                         "tokenPrice"
@@ -5515,6 +5524,13 @@
                               "topic": {
                                 "type": "string"
                               },
+                              "description": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "locationName": {
+                                "type": "string"
+                              },
                               "startAt": {
                                 "type": "string"
                               },
@@ -5530,6 +5546,8 @@
                             "required": [
                               "id",
                               "topic",
+                              "description",
+                              "locationName",
                               "startAt",
                               "endAt",
                               "tokenPrice"
@@ -5797,6 +5815,13 @@
                         "topic": {
                           "type": "string"
                         },
+                        "description": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "locationName": {
+                          "type": "string"
+                        },
                         "startAt": {
                           "type": "string"
                         },
@@ -5812,6 +5837,8 @@
                       "required": [
                         "id",
                         "topic",
+                        "description",
+                        "locationName",
                         "startAt",
                         "endAt",
                         "tokenPrice"
@@ -6260,6 +6287,13 @@
                         "topic": {
                           "type": "string"
                         },
+                        "description": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "locationName": {
+                          "type": "string"
+                        },
                         "startAt": {
                           "type": "string"
                         },
@@ -6275,6 +6309,8 @@
                       "required": [
                         "id",
                         "topic",
+                        "description",
+                        "locationName",
                         "startAt",
                         "endAt",
                         "tokenPrice"
@@ -6723,6 +6759,13 @@
                         "topic": {
                           "type": "string"
                         },
+                        "description": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "locationName": {
+                          "type": "string"
+                        },
                         "startAt": {
                           "type": "string"
                         },
@@ -6738,6 +6781,8 @@
                       "required": [
                         "id",
                         "topic",
+                        "description",
+                        "locationName",
                         "startAt",
                         "endAt",
                         "tokenPrice"
@@ -7186,6 +7231,13 @@
                         "topic": {
                           "type": "string"
                         },
+                        "description": {
+                          "nullable": true,
+                          "type": "string"
+                        },
+                        "locationName": {
+                          "type": "string"
+                        },
                         "startAt": {
                           "type": "string"
                         },
@@ -7201,6 +7253,8 @@
                       "required": [
                         "id",
                         "topic",
+                        "description",
+                        "locationName",
                         "startAt",
                         "endAt",
                         "tokenPrice"

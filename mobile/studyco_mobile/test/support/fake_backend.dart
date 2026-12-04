@@ -206,6 +206,8 @@ class FakeBackend {
           'startAt': target['startAt'],
           'endAt': target['endAt'],
           'tokenPrice': target['tokenPrice'],
+          'locationName': target['locationName'],
+          'description': target['description'],
         },
         'counterpart': {
           'id': target['teacher']['id'],

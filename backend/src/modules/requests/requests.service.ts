@@ -46,6 +46,8 @@ function requestView(row: RequestRow, callerId: string) {
     listing: {
       id: row.listingId,
       topic: row.topic,
+      description: row.description,
+      locationName: row.locationName,
       startAt: new Date(row.startAt).toISOString(),
       endAt: new Date(row.endAt).toISOString(),
       tokenPrice: row.tokenPrice
