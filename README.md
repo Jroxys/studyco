@@ -13,7 +13,7 @@ Akış: **Flutter → REST API → PostgreSQL.** Mobil uygulama veritabanına do
 Uygulamadaki **Yardım** ekranı ayrıca `ai-service`'e (port 8000) bağlanır; bu servis veritabanına bağlanmaz.
 Yardım ekranında yazı alanı yoktur: kullanıcı konu ve soru kutularından seçer, cevaptaki butonla ilgili ekrana gider.
 
-## Gereksinimler
+## Uygulamanın çalışması için gerekli sistem gereksinimleri
 
 - PostgreSQL 16 (`brew install postgresql@16 && brew services start postgresql@16`)
 - Node.js 22 veya üstü
@@ -69,5 +69,3 @@ cd ai-service && .venv/bin/python -m pytest -q
 - **Bildirimler:** Backend'de bildirim ucu yok. Uygulama bildirimleri başvuru durumlarından türetiyor, okundu bilgisi yalnızca o oturumda tutuluyor.
 - **İlan düzenleme:** Uygulamada ders saati düzenlenemiyor. Talep gelmemiş bir saat Programım'dan silinip yeniden eklenebilir.
 - **E-posta doğrulama ekranı:** `REQUIRE_VERIFIED_EMAIL=false` (varsayılan) iken gerekmiyor. Açılırsa uygulamaya doğrulama ekranı eklenmeli.
-- **iCloud Masaüstü:** Proje iCloud ile eşitlenen bir klasördeyse (ör. Masaüstü) iOS derlemesi
-  `resource fork, Finder information, or similar detritus not allowed` hatası verebilir. Projeyi iCloud dışındaki bir klasöre taşıyın.
