@@ -14,6 +14,14 @@ import '../../messages/widgets/messages_repository_scope.dart';
 import '../../notifications/domain/notifications_repository.dart';
 import '../../notifications/screens/notifications_screen.dart';
 import '../../notifications/widgets/notifications_repository_scope.dart';
+import '../../assistant/data/assistant_client.dart';
+import '../../assistant/screens/assistant_screen.dart';
+import '../../applications/screens/applications_screen.dart';
+import '../../profile/screens/edit_profile_screen.dart';
+import '../../profile/screens/my_posts_screen.dart';
+import '../../reviews/screens/reviews_screen.dart';
+import '../../reviews/widgets/reviews_repository_scope.dart';
+import '../../settings/screens/settings_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
@@ -25,6 +33,7 @@ class HomeScreen extends StatefulWidget {
     this.onCreatePost,
     this.isPreview = false,
     this.previewActions,
+    this.assistantClient,
   });
   final PostsRepository repository;
   final UserProfile user;
@@ -33,6 +42,9 @@ class HomeScreen extends StatefulWidget {
   final Future<bool?> Function()? onCreatePost;
   final bool isPreview;
   final Widget? previewActions;
+
+  /// Help assistant service; a default client is created when omitted.
+  final AssistantClient? assistantClient;
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
@@ -135,7 +147,81 @@ class _HomeScreenState extends State<HomeScreen> {
     if (mounted) _load();
   }
 
+  void _push(Widget screen) => Navigator.of(
+    context,
+  ).push<void>(MaterialPageRoute(builder: (_) => screen));
+
+  /// Screens the assistant's "go to" buttons can open from here.
+  Map<String, VoidCallback> get _assistantScreens {
+    final user = _user;
+    final posts = widget.repository;
+    final applications = posts.applicationsRepository;
+    final profile = ProfileRepositoryScope.forUser(context, widget.user);
+    final reviews = ReviewsRepositoryScope.maybeOf(context);
+    void popToHome() =>
+        Navigator.of(context).popUntil((route) => route.isFirst);
+    return {
+      'home': popToHome,
+      if (widget.onCreatePost != null) 'schedule': _openCreatePost,
+      'search': () => _destination('Ara'),
+      'profile': () => _destination('Profilim'),
+      if (MessagesRepositoryScope.maybeOf(context) != null)
+        'messages': () => _destination('Mesajlar'),
+      'my_posts': () => _push(MyPostsScreen(repository: posts, user: user)),
+      if (applications != null) ...{
+        'my_applications':
+            () => _push(
+              ApplicationsScreen(
+                incoming: false,
+                postsRepository: posts,
+                repository: applications,
+                user: user,
+              ),
+            ),
+        'incoming_applications':
+            () => _push(
+              ApplicationsScreen(
+                incoming: true,
+                postsRepository: posts,
+                repository: applications,
+                user: user,
+              ),
+            ),
+      },
+      if (reviews != null)
+        'reviews':
+            () => _push(
+              ReviewsScreen(
+                userId: reviews.isLocal ? user.postsOwnerId : user.id,
+                repository: reviews,
+              ),
+            ),
+      if (profile != null && user.id != null)
+        'edit_profile':
+            () =>
+                _push(EditProfileScreen(userId: user.id, repository: profile)),
+      'settings': () => _push(SettingsScreen(user: user)),
+    };
+  }
+
+  void _openAssistant() {
+    final screens = _assistantScreens;
+    final client = widget.assistantClient;
+    _push(
+      AssistantScreen(
+        client: client ?? AssistantClient(),
+        closeClientOnDispose: client == null,
+        openableScreens: screens.keys.toSet(),
+        onOpenScreen: (screen) => screens[screen]?.call(),
+      ),
+    );
+  }
+
   void _destination(String name) {
+    if (name == 'AI Asistan') {
+      _openAssistant();
+      return;
+    }
     final messages = MessagesRepositoryScope.maybeOf(context);
     if (name == 'Mesajlar' && messages != null) {
       Navigator.of(context).push<void>(
