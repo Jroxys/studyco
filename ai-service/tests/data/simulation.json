@@ -1,0 +1,791 @@
+{
+ "note": "Örnek cümlelerden (data/examples.json) bağımsız, ayarlamada hiç kullanılmamış test seti.",
+ "questions": {
+  "studyco_nedir": [
+   "Merhaba, bu uygulama tam olarak ne için kullanılıyor acaba?",
+   "bu app ne ise yariyor kisaca",
+   "Arkadaşım indir dedi ama bu uygulamanın amacı ne hiç anlamadım!",
+   "Üniversiteye yeni başladım, bir arkadaşım StudyCo'dan bahsetti; öğrenciler birbirine ders mi anlatıyor burada, genel mantığı nedir?",
+   "uygulama ne",
+   "bu uyglama ne iş yapyor tam olrak",
+   "Ben öğrencilere ders anlatmayı düşünüyorum, StudyCo genel olarak nasıl bir platform?",
+   "Yeni indirdim, bu site ne için var, ne yapıyoruz burada?"
+  ],
+  "ders_akisi": [
+   "Bir derse başvurduktan sonra ders bitene kadar hangi aşamalar oluyor, sırasıyla anlatır mısınız?",
+   "ilandan baslayip derse kadar surec nasil isliyor adim adim",
+   "Kimse bana tüm süreci anlatmıyor, başvurudan sonra ne oluyor sonra ne oluyor?!",
+   "İlk defa ders alacağım; ilanı buldum diyelim, başvurdum, sonra kabul, buluşma, ödeme falan nasıl ilerliyor başından sonuna kadar öğrenmek istiyorum.",
+   "ders süreci adımlar",
+   "bir ders bastan sonna nasl ilerliyo",
+   "Ders saati ekledikten sonra öğrenci gelip ders bitene kadar süreç hangi adımlardan oluşuyor?",
+   "Başvur dedikten sonra ne olacak, ders nasıl yapılıyor, en sonunda ne oluyor hiç bilmiyorum"
+  ],
+  "token_nedir": [
+   "Uygulamada sürekli geçen token ne demek, açıklayabilir misiniz?",
+   "token ne kahve ne ayni sey mi",
+   "İlanda 2 Kahve yazıyor, profilde token yazıyor, bu ne karmaşa, token denen şey ne?",
+   "İlanlara bakarken fiyat kısmında kahve diye bir şey gördüm, profilimde de tokenlarım yazıyor; bunlar gerçek para mı yoksa uygulamaya özel bir birim mi?",
+   "kahve ne demek",
+   "tokn nedir tam olarak neye yarıyo",
+   "Ders karşılığı alınan jeton sistemi nasıl bir şey, gerçek para mı?",
+   "Kahve diye bir şey var, gerçekten kahve mi ısmarlıyoruz yoksa başka bir şey mi bu?"
+  ],
+  "hem_ver_hem_al": [
+   "Hem kendi bildiğim dersi anlatıp hem de başka bir dersten destek alabilir miyim?",
+   "ayni hesapla hem ogretmen hem ogrenci olunuyor mu",
+   "Hoca mı öğrenci mi diye seçmek zorunda mıyım, ikisini birden yapamıyor muyum?",
+   "Matematikte iyiyim, anlatabilirim ama fizikte çok zorlanıyorum; aynı hesapla hem matematik dersi verip hem fizik dersi alabilir miyim?",
+   "ikisi birden olur mu",
+   "hem drs verip hemde ders alabilirmiyim",
+   "Ders veren biri olarak ben de başka hocaların derslerine öğrenci olarak katılabilir miyim?",
+   "Kayıtta öğrenci mi hoca mı diye sormadı, ben hangisiyim, ikisi de olabilir miyim?"
+  ],
+  "ilanlar_nerede": [
+   "Açılmış ders ilanlarının hepsine nereden bakabilirim?",
+   "acik dersler listesi nerde",
+   "Uygulamayı açtım, hiçbir ders göremiyorum, ilanlar nerede bunun?",
+   "Bu dönem birkaç dersten destek almak istiyorum ama önce kimler ne dersi açmış göz atmak istiyorum, tüm ilanların listesi hangi ekranda?",
+   "ilanlar nerde",
+   "ders ilanlrını nerden görcem",
+   "Diğer öğrencilerin açtığı ders ilanlarına nereden göz atabilirim?",
+   "Ders almak için hangi ekrana gitmem lazım, dersler nerede listeleniyor?"
+  ],
+  "ders_nasil_aranir": [
+   "Sadece Diferansiyel Denklemler dersini bulmak istiyorum, nasıl arama yapabilirim?",
+   "belirli bir konuyu nasil ararim filtre var mi",
+   "Yüzlerce ilan arasında istediğim dersi bulamıyorum, arama nasıl yapılıyor?",
+   "Fizik 2'den sadece ücretsiz olan ve kütüphanede yapılan dersleri görmek istiyorum, liste çok uzun; bunu daraltmanın bir yolu var mı?",
+   "ders arama",
+   "istedğim dersi nasl aratırım",
+   "Öğrencilerin konuya göre ders bulması için arama kısmı nasıl çalışıyor?",
+   "Belli bir dersi bulmak için bir yere yazmam mı gerekiyor, nereye yazıyorum?"
+  ],
+  "ilan_bilgileri": [
+   "Bir ders ilanını açtığımda orada hangi bilgileri görebilirim?",
+   "ilanda neler yaziyor saat yer vs",
+   "İlana tıkladım, neyin ne olduğunu anlamadım, ilanda tam olarak ne bilgiler var?",
+   "Başvurmadan önce dersin nerede ve ne zaman olacağını, hocanın kim olduğunu bilmek istiyorum; ilan sayfasında bu bilgilerin hepsi yer alıyor mu?",
+   "ilan içeriği",
+   "ilanın içinde hangi bilgler oluyo",
+   "Açtığım bir ilan öğrencilere hangi bilgilerle görünüyor, ilan detayında neler var?",
+   "İlana bakınca hocanın numarasını göremedim, ilanda ne yazıyor ne yazmıyor?"
+  ],
+  "nasil_basvurulur": [
+   "Beğendiğim bir derse katılmak için nasıl başvuru yapmam gerekiyor?",
+   "ilana basvuru nasil yapiliyor",
+   "Derse katılmak istiyorum ama nereden talep göndereceğimi bulamadım!",
+   "Ana sayfada çok uygun bir Kimya dersi gördüm, yarın sınavım var ve bu derse katılmak istiyorum; ilanı açtıktan sonra ne yapmam gerekiyor?",
+   "nasıl başvurulur",
+   "drse başvrmak icin ne yapıom",
+   "Öğrenciler ilanlarıma nasıl başvuruyor, başvuru adımları neler?",
+   "Bir derse katılmak istiyorum, kayıt mı olunuyor, başvuru mu yapılıyor, nasıl oluyor?"
+  ],
+  "baska_bolum": [
+   "Ben Bilgisayar Mühendisliğindeyim, İktisat bölümünün açtığı bir derse başvurabilir miyim?",
+   "farkli bolumden ders alabilir miyim",
+   "Neden sadece kendi bölümümün dersleri çıkıyor, diğer bölümlerin dersine başvuramaz mıyım?",
+   "Bölümüm Elektrik ama seçmeli olarak İşletme'den bir ders alıyorum; o bölümdeki öğrencilerin açtığı ilanlara katılmam mümkün mü?",
+   "diğer bölüm dersi",
+   "baska bölmün dersine katılabilirmiym",
+   "Öğrencilerim sadece benim bölümümden mi olmak zorunda, başka bölümden biri ilanıma başvurabilir mi?",
+   "Sadece kendi bölümümdeki dersleri mi alabiliyorum, bunu anlamadım"
+  ],
+  "kendi_ilanina_basvuru": [
+   "Kendi açtığım ilanda Başvur butonunu göremiyorum, bu normal mi?",
+   "kendi ilanima neden basvuru yapamiyorum",
+   "Kendi ilanım ana sayfada bile çıkmıyor, başvuramıyorum da, bu ne saçmalık?",
+   "Ders saati ekledim, sonra öğrenci gözüyle nasıl göründüğüne bakmak ve kendime başvurup denemek istedim ama başvuru butonu yok; neden?",
+   "kendi ilanıma başvuru",
+   "kendi açtıgım ilna başvuramıyom",
+   "Kendi ilanımı ana sayfada ya da aramada neden göremiyorum?",
+   "Açtığım derse kendim de katılmak istedim ama buton yok, nasıl olacak?"
+  ],
+  "tekrar_basvuru": [
+   "Reddedilen bir ilana tekrar başvurmak istiyorum ama buton yok, neden?",
+   "ayni ilana ikinci kez basvurulmuyor mu",
+   "Başvurum otomatik iptal oldu, şimdi aynı derse tekrar başvuramıyorum, bu nasıl iş?",
+   "Geçen hafta bir derse başvurmuştum, hoca reddetti; sonra fikrini değiştirmiş olabilir diye aynı ilana yeniden başvurmak istedim ama başvur butonu ortadan kalkmış.",
+   "tekrar başvuru",
+   "aynı ilana yenden basvurmak istiyom olmuyo",
+   "Bir öğrenci aynı ilanıma ikinci kez başvurabilir mi?",
+   "Daha önce başvurduğum bir ilanda neden Başvur yazmıyor artık?"
+  ],
+  "ilan_nasil_acilir": [
+   "Ben de ders anlatmak istiyorum, nasıl ilan oluşturabilirim?",
+   "ders vermek icin ilan nasil acilir",
+   "Ders vermek istiyorum ama ilan açma yeri yok, nereden açılıyor bu?",
+   "Algoritma dersinde oldukça iyiyim ve arkadaşlarıma anlatmak istiyorum; perşembe öğleden sonra için bir ders saati eklemek istiyorum, adımları neler?",
+   "ilan açma",
+   "ders ilanı nasıl açılıyo bilmiyom",
+   "Öğrencilere ders vermek için yeni bir ders saati nasıl eklerim?",
+   "Ders vermek istersem ne yapmalıyım, bir form mu dolduruyorum?"
+  ],
+  "hangi_dersler": [
+   "Hangi dersler için ilan açmama izin veriliyor?",
+   "ilan acarken ders listesi neye gore geliyor",
+   "Anlatmak istediğim ders listede yok! Neden sadece bazı dersler çıkıyor?",
+   "Lisede kimyada çok iyiydim ama şu an Bilgisayar Mühendisliğindeyim; ilan açarken kimya dersini seçebilir miyim, ders listesi neye göre oluşuyor?",
+   "hangi derslerde ilan",
+   "ders seçerken listede istedğim ders yok nden",
+   "Ders verebileceğim derslerin listesi neye göre belirleniyor?",
+   "Ders ekle dedim ama listede çok az ders var, hangi dersleri seçebiliyorum?"
+  ],
+  "ilan_konusu": [
+   "İlan açarken konu alanına ne yazmam daha uygun olur?",
+   "konu kismina ne yazayim",
+   "Konu kutusu ne işe yarıyor, boş mu bırakayım ne yazayım?",
+   "Veri Yapıları dersi için ders saati ekliyorum, vize öncesi ağaçları anlatacağım; konu kısmına nasıl bir şey yazarsam öğrenciler beni daha kolay bulur?",
+   "konu alanı",
+   "konu kısmna ne yazılıyo zorunlu mu",
+   "Ders saati eklerken konu bilgisini nasıl yazmalıyım ki öğrenciler aramada bulsun?",
+   "Formda konu diye bir yer var, oraya dersin adını mı yazıyorum yoksa başka bir şey mi?"
+  ],
+  "ilan_ucreti": [
+   "Verdiğim ders için en fazla kaç kahve isteyebilirim?",
+   "derse kac token fiyat koyabilirim max",
+   "5 kahve yazmak istiyorum ama izin vermiyor, ücret neden bu kadar sınırlı?",
+   "İki saatlik yoğun bir ders anlatacağım ve emeğimin karşılığı olarak biraz daha fazla jeton istemek istiyorum; ücret kısmında hangi seçenekler var?",
+   "ilan fiyatı",
+   "derse kaç kahve isteyebilirm",
+   "Dersimin ücretini belirlerken hangi seçenekler var, ücretsiz verebilir miyim?",
+   "Ders verirken para mı istiyoruz, ne kadar yazmam gerekiyor?"
+  ],
+  "ilan_suresi": [
+   "Bir ders saati en uzun ne kadar olabilir?",
+   "ders max kac saat surebilir",
+   "10 saatlik ders eklemek istedim, kabul etmedi! Süre sınırı mı var?",
+   "Final haftasında sabahtan akşama kadar uzun bir tekrar dersi yapmak istiyorum, gece yarısını da geçebilir; bu kadar uzun bir ders saati eklenebilir mi?",
+   "ders süresi sınırı",
+   "bir drs en falza kaç saat olablir",
+   "Ders saati eklerken başlangıç ve bitiş saatiyle ilgili kurallar neler, gün aşımı olur mu?",
+   "Ders kaç saat sürüyor, bir süre sınırı var mı?"
+  ],
+  "bulusma_yeri": [
+   "Dersler nerede yapılıyor, buluşma yerini nasıl belirleyebilirim?",
+   "ders online mi yuz yuze mi yer nasil seciliyor",
+   "Dersi evimde yapmak istiyorum, listede yok, buluşma yerleri neden bu kadar kısıtlı?",
+   "Kampüse uzak oturuyorum ve dersi nerede yapacağımızı merak ediyorum; online mı oluyor, yoksa belirli bir yerde mi buluşuyoruz, mekânı kim seçiyor?",
+   "buluşma yeri",
+   "ders nrde yapılıyo yer seçme",
+   "Ders saati eklerken mekânı nasıl seçiyorum, istediğim bir yeri yazabilir miyim?",
+   "Dersler internetten mi oluyor yoksa bir yerde mi buluşuluyor?"
+  ],
+  "ilan_silme": [
+   "Açtığım bir ilanı kaldırmak istiyorum, nasıl silebilirim?",
+   "ilani silmek istiyorum nasil",
+   "İlanı Düzenle'ye basıyorum hiçbir şey değişmiyor, ilanımı nasıl silip yeniden açacağım?",
+   "Verdiğim Dersler'de açtığım bir ilanda saati yanlış girdiğimi fark ettim, henüz kimse başvurmadı; bu ilanı silip doğrusunu eklemek istiyorum, ne yapmalıyım?",
+   "ilan sil",
+   "ilanımı nasl silerim yanlış açtım",
+   "Verdiğim Dersler ekranından bir ilanı nasıl kaldırırım, düzenleme yapılabiliyor mu?",
+   "İlan açtım ama vazgeçtim, geri almak mümkün mü?"
+  ],
+  "acilan_ilanlar": [
+   "Daha önce açtığım ilanların hepsini nereden görebilirim?",
+   "actigim ilanlar nerde listeleniyor",
+   "İlan açtım ama sonra kayboldu, kendi ilanlarımı nerede bulacağım?",
+   "Birkaç hafta boyunca farklı derslerden ders saatleri ekledim; şimdi hangilerine kaç kişi başvurmuş topluca görmek istiyorum, nereye bakmalıyım?",
+   "ilanlarım nerede",
+   "açtıgım ilnları nerden görürüm",
+   "Verdiğim derslerin listesine ve başvuru sayılarına nereden ulaşırım?",
+   "Ders açtım ama nereye gitti bilmiyorum, nereden kontrol ederim?"
+  ],
+  "program_nedir": [
+   "Programım sekmesi ne işe yarıyor, anlatabilir misiniz?",
+   "programim ekrani ne icin var",
+   "Alt menüde Programım diye bir şey var, ne alaka anlamadım?",
+   "Bu dönem ders vermeyi planlıyorum ve boş saatlerimi bir yere girmem gerektiğini duydum; haftalık program ekranı tam olarak ne yapıyor, öğrenciler orayı görüyor mu?",
+   "programım ne",
+   "haftalık progrm ne işe yarıyo",
+   "Haftalık programa eklediğim saatler öğrencilere nasıl görünüyor, bu ekranın işlevi ne?",
+   "Programım ekranı ders programımı mı gösteriyor, okulun ders programı mı bu?"
+  ],
+  "her_hafta": [
+   "Ders saatlerim bir sonraki haftaya otomatik aktarılıyor mu?",
+   "her hafta ders saatlerini bastan mi ekleyecegim",
+   "Geçen hafta eklediğim saatler bu hafta yok olmuş, hepsini tekrar mı gireceğim?",
+   "Her salı ve perşembe aynı saatlerde ders vermek istiyorum; bunu bir kere ekleyince dönem boyunca tekrar ediyor mu yoksa haftadan haftaya yeniden mi eklemem gerekiyor?",
+   "tekrarlayan ders",
+   "ders saatlrim her hafta tekrar ediyomu",
+   "Sabit haftalık ders saatlerimi tek seferde tüm döneme yayabilir miyim?",
+   "Bu hafta ders ekledim, gelecek hafta da otomatik çıkacak mı?"
+  ],
+  "ders_saati_kaldir": [
+   "Programımdaki bir ders saatini kaldırmak istiyorum, nasıl yapabilirim?",
+   "programdan saat kaldirma nasil",
+   "Programıma yanlışlıkla bir saat ekledim, nasıl kaldıracağım bunu?",
+   "Cuma günü için saat 14:00'te bir ders saati eklemiştim ama o gün sınavım çıktı; henüz kimse başvurmadı, bu saati programımdan çıkarmak istiyorum.",
+   "saati kaldır",
+   "programdaki drs saatini nasl çıkarırm",
+   "Haftalık programımdaki boş bir ders saatini nasıl iptal ederim?",
+   "Programıma bir saat eklemiştim, onu geri nasıl alırım?"
+  ],
+  "silinemiyor": [
+   "Bazı ders saatlerimin yanında çöp kutusu yok, neden silemiyorum?",
+   "bazi saatlerde silme butonu cikmiyor neden",
+   "İlan silinemedi diye uyarı veriyor, kendi ilanımı neden silemiyorum?!",
+   "Programımda bazı saatlerde sil simgesi var bazılarında yok; rezerve edildi yazan ve geçti yazan saatleri temizlemek istiyorum ama hiçbir şekilde silinmiyor.",
+   "silinmiyor neden",
+   "bazı ders saatlerim silnmiyo niye",
+   "Başvuru gelmiş bir ilanımı neden kaldıramıyorum?",
+   "Bir ders saatini silmeye çalıştım ama izin vermedi, neden olabilir?"
+  ],
+  "hoca_programi": [
+   "Bir hocanın başka hangi saatlerde ders verdiğini nasıl görebilirim?",
+   "hocanin diger saatleri nerden gorulur",
+   "Bu hocanın saati bana uymuyor, başka saati var mı nereden bakacağım?",
+   "Bir hocanın ilanını beğendim ama saat derslerimle çakışıyor; aynı hocanın bu hafta veya gelecek hafta başka bir günde dersi var mı diye bakmak istiyorum.",
+   "hocanın programı",
+   "bir hocanın öbür drs saatlerini nasl görürüm",
+   "Öğrenciler benim diğer ders saatlerimi nereden görebiliyor?",
+   "Bir hocayı beğendim, onun başka derslerine nasıl bakarım?"
+  ],
+  "basvuru_durumu": [
+   "Yaptığım başvuruların ne durumda olduğunu nereden takip edebilirim?",
+   "basvurularim kabul edildi mi nerden bakarim",
+   "Başvuru yaptım günlerdir haber yok, sonucunu nereden göreceğim?",
+   "Üç farklı derse başvurdum, hangisi kabul edildi hangisi hâlâ bekliyor öğrenmek istiyorum; başvurduğum derslerin listesi nerede?",
+   "başvuru durumu",
+   "basvurularmın durmunu nerden görücem",
+   "Öğrenci olarak gönderdiğim taleplerin sonuçlarını hangi ekranda görürüm?",
+   "Başvurdum ama sonra ne oldu bilmiyorum, nereye bakmalıyım?"
+  ],
+  "gelen_talepler": [
+   "İlanıma gelen başvuruları nasıl onaylayabilirim?",
+   "gelen basvurulari nerden kabul ederim",
+   "Dersime başvuru gelmiş ama kabul butonunu bulamıyorum!",
+   "Açtığım Fizik dersine iki kişi başvurmuş, birini kabul etmek istiyorum ama diğerine ne olacağını ve bunu hangi ekrandan yapacağımı bilmiyorum.",
+   "talep kabul et",
+   "gelen talepleri nsıl onaylarım",
+   "Öğrencilerden gelen ders taleplerini nereden yönetiyorum, reddetme de var mı?",
+   "Birisi dersime başvurmuş, şimdi ben ne yapmalıyım?"
+  ],
+  "basvuru_reddedildi": [
+   "Başvurum reddedilmiş görünüyor, bunun sebebi ne olabilir?",
+   "basvurum otomatik iptal edildi yaziyor neden",
+   "Hoca başvurumu hiçbir açıklama yapmadan reddetti, neden böyle oluyor?",
+   "Dün bir derse başvurmuştum, bugün baktığımda Otomatik İptal Edildi yazıyor; hocaya hiçbir şey yazmadım, ben bir şey mi yanlış yaptım?",
+   "başvuru reddedildi",
+   "basvurm red yemiş nden olablir",
+   "Öğrencinin başvurusu hangi durumlarda kendiliğinden iptal olur?",
+   "Başvurumun yanında Reddedildi yazıyor, bu ne demek?"
+  ],
+  "saat_cakismasi": [
+   "Başvuruyu onaylarken Bu saatte başka bir dersin var uyarısı aldım, ne anlama geliyor?",
+   "kabul ederken bu saatte baska dersin var diyor",
+   "Öğrenciyi kabul etmek istiyorum ama sürekli başka dersin var diyor, benim o saatte dersim yok ki!",
+   "Bir öğrencinin başvurusunu kabul etmeye çalıştım ama ekrana aynı saatte başka bir dersim olduğu uyarısı çıktı; benim takvimim boş görünüyor, öğrencinin dersi olabilir mi?",
+   "saat çakışması",
+   "başka drsin var uyarsı çıkıyo",
+   "Aynı saate denk gelen iki dersi kabul edebilir miyim?",
+   "Onaylamaya çalışınca saatle ilgili bir uyarı verdi, ne yapmam lazım?"
+  ],
+  "kabul_olmadi": [
+   "Başvuruyu kabul ettim ama işlem gerçekleşmedi, sebebi ne olabilir?",
+   "kabul et e bastim olmadi neden",
+   "Kabul ediyorum, kabul ediyorum, kabul olmuyor! Neden?",
+   "Bir öğrencinin başvurusuna kabul dedim ama ekranda Bakiyen bu ders için yetersiz yazdı; benim bakiyemle ne alakası var, öğrencinin mi tokenı yetmiyor?",
+   "kabul olmuyor",
+   "başvruyu kabul edmedi uygulama",
+   "Ders verdiğim öğrencinin başvurusunu onaylayamıyorum, hangi durumlarda kabul başarısız olur?",
+   "Öğrenciyi onayladım sandım ama hâlâ bekliyor görünüyor, neden?"
+  ],
+  "kabul_iptal": [
+   "Kabul edilmiş bir dersi iptal etmem mümkün mü?",
+   "kabul edilen dersi iptal etme var mi",
+   "Hasta oldum gidemiyorum ve dersi iptal edecek bir buton yok, ne yapacağım?",
+   "Hocam başvurumu kabul etti ama aynı gün ailevi bir işim çıktı ve o saatte gidemeyeceğim; bu kabul edilmiş dersi uygulamadan iptal edebilir miyim?",
+   "dersi iptal et",
+   "onaylnan dersi iptal edebilirmyim",
+   "Öğrencisini kabul ettiğim dersi geri alabilir miyim?",
+   "Derse kabul edildim ama vazgeçtim, nasıl çıkarım?"
+  ],
+  "bakiye_nerede": [
+   "Hesabımda kaç token kaldığını nereden öğrenebilirim?",
+   "bakiyem ne kadar nerden bakilir",
+   "Kaç kahvem kaldı onu bile göremiyorum, bakiye nerede yazıyor?",
+   "Bir derse başvurmadan önce yeterli jetonum var mı diye kontrol etmek istiyorum; bakiyemi gösteren yer hangi ekranda?",
+   "bakiyem",
+   "kaç tokenım var nerdn bakıyom",
+   "Kazandığım kahveleri nereden görebilirim?",
+   "Bende ne kadar kredi var, bunu nerede görebilirim?"
+  ],
+  "token_bloke": [
+   "Tokenım azalmış görünüyor ve bloke yazıyor, bunun anlamı nedir?",
+   "bloke token ne demek",
+   "Hiçbir ders almadım ama tokenım düştü! Bloke ne demek?",
+   "Başvurum kabul edildi, ders daha yapılmadı ama profilimde kullanılabilir tokenım 10'dan 8'e inmiş ve altında bloke yazıyor; harcandı mı bu?",
+   "bloke ne",
+   "kahvem neden azaldı bloke yazıyo",
+   "Öğrencinin tokenı kabul ettiğimde bloke oluyor mu, bu ne demek?",
+   "Bakiyemin altında bloke yazıyor, kilitlendi mi hesabım?"
+  ],
+  "token_ne_zaman_gecer": [
+   "Ders ücreti hocaya tam olarak hangi aşamada aktarılıyor?",
+   "token hocaya ne zaman gecer",
+   "Kahvem ne zaman karşı tarafa gidiyor, başvurunca mı dersten sonra mı, net söyleyin!",
+   "Ödeme sistemini tam anlamak istiyorum: başvuru yapınca mı, kabul olunca mı, ders bitince mi jeton hocaya gidiyor, onay vermezsek ne oluyor?",
+   "token ne zaman gider",
+   "tokn hocaya ne zmn aktarılıyo",
+   "Ders verdikten sonra kahveler hesabıma ne zaman geçer?",
+   "Para ne zaman ödeniyor, hemen mi?"
+  ],
+  "token_nasil_kazanilir": [
+   "Daha fazla token kazanmak için ne yapmam gerekiyor?",
+   "token nasil kazanilir",
+   "Tokenım bitti, daha fazla nasıl kazanacağım?",
+   "Başlangıçta verilen tokenları kullanmaya başladım ve ilerde de ders almak istiyorum; hesabıma yeni jeton eklemenin bir yolu var mı, ders vermek mi gerekiyor?",
+   "token kazanmak",
+   "nasıl kahve kazanırm",
+   "Ders anlatarak nasıl kredi kazanabilirim?",
+   "Bende 10 token var dedi, daha fazlasını nereden alacağım?"
+  ],
+  "token_yukleme": [
+   "Hesabıma para ile token yükleyebilir miyim?",
+   "kartla token satin alinabiliyor mu",
+   "Para vereyim token alayım, neden satın alma seçeneği yok?",
+   "Ders verecek vaktim yok ama bu dönem çok ders almam lazım; kredi kartıyla ya da başka bir yolla hesabıma kahve eklemek mümkün mü?",
+   "token satın al",
+   "tokn yükleme varmı",
+   "Kahve satın alma özelliği var mı?",
+   "Para yatırıp kredi almak mümkün mü?"
+  ],
+  "yetersiz_bakiye": [
+   "Tokenım derse yetmiyorsa ne olur?",
+   "bakiye yetmezse basvuru olur mu",
+   "Sadece 1 kahvem var ama ders 3 kahve, şimdi başvurum çöp mü?",
+   "Birkaç derse başvurdum ama bakiyem şu an hepsine yetecek kadar değil; hoca kabul etmeye çalışırsa ne olacak, başvurum iptal mi olur?",
+   "yetersiz bakiye",
+   "jetonm yetmiyo ne olcak",
+   "Öğrencinin tokenı yetmezse başvurusunu kabul edebilir miyim?",
+   "Hiç kahvem kalmadı, artık ders alamaz mıyım?"
+  ],
+  "ders_yapilmadi": [
+   "Ders hiç gerçekleşmediyse tokenıma ne olur?",
+   "ders yapilmadi token geri gelir mi",
+   "Hoca derse gelmedi! Kahvem ne olacak şimdi?",
+   "Başvurum kabul edildi, tokenım bloke oldu ama buluşma yerine gittiğimde kimse yoktu, mesaja da cevap vermedi; bu durumda bloke edilen tokenım ne olacak?",
+   "ders olmadı token",
+   "drs yapılmadı paramı geri alablirmym",
+   "Öğrenci derse gelmezse ne yapmalıyım, dersi tamamladım demeli miyim?",
+   "Ders olmadı, ödediğim kahve boşa mı gitti?"
+  ],
+  "dersten_once": [
+   "Başvurum kabul edildi, dersten önce nelere dikkat etmeliyim?",
+   "kabul edildi simdi ders oncesi ne yapmam lazim",
+   "Kabul edildim ama sonra hiçbir yönlendirme yok, dersten önce ne yapacağım?",
+   "Yarın ilk dersimi alacağım, hoca başvurumu kabul etti; buluşmadan önce bir şey ayarlamam, konuşmam gereken bir şey var mı, saat ve yeri nereden göreceğim?",
+   "ders öncesi",
+   "dersten önce ne yapmalyım",
+   "Öğrencimi kabul ettim, ders gününden önce yapmam gerekenler neler?",
+   "Hoca kabul etti, şimdi ne olacak, direkt gidiyor muyum?"
+  ],
+  "ders_nasil_onaylanir": [
+   "Ders bittikten sonra tamamlandığını nasıl onaylıyorum?",
+   "dersi tamamladim butonu nerde",
+   "Ders bitti ama onay vereceğim yeri bulamıyorum!",
+   "Bugün derse gittim ve güzel geçti; uygulamada dersin yapıldığını bildirmem gerektiğini duydum, bunu hangi ekrandan, hangi butonla yapıyorum?",
+   "ders onayı",
+   "drsi nasıl onaylıcam",
+   "Verdiğim dersi bitirdikten sonra tamamlandı olarak nasıl işaretlerim?",
+   "Ders yapıldı, şimdi uygulamada bir şeye basmam mı lazım?"
+  ],
+  "onay_suresi": [
+   "Dersin tamamlandığını onaylamak için ne kadar zamanım var?",
+   "onay icin sure siniri var mi",
+   "Onay süresi doldu diyor! Ne kadar sürem vardı ki?",
+   "Ders dün akşam bitti, bugün yoğundum ve henüz onay vermedim; kaç saat içinde onaylamam gerekiyor, dersten önce de onay verebilir miyim?",
+   "onay süresi",
+   "onaylamak icn kaç saatim var",
+   "Ders bitmeden onay verilemez uyarısı aldım, onay ne zaman açılıyor ne zaman kapanıyor?",
+   "Onayı geç verirsem bir sorun olur mu?"
+  ],
+  "iki_taraf_onayladi": [
+   "Hem ben hem hoca dersi tamamladık dedik, token ne zaman aktarılır?",
+   "ikimiz de onayladik token gecti mi",
+   "İkimiz de onay verdik ama ekranda hâlâ eski durum var, ne oluyor?",
+   "Dersten sonra öğrencim de ben de Dersi Tamamladım butonuna bastık; kahvelerin ne zaman geçeceğini ve dersin tamamlandı olarak görünüp görünmeyeceğini merak ediyorum.",
+   "ikimiz onayladık",
+   "iki tarafda onayladı tokn ne zmn geçer",
+   "Öğrencim de ben de onay verdik, kahve hemen bana geçiyor mu?",
+   "İkimiz de butona bastık, şimdi ne olacak?"
+  ],
+  "hoca_onayladi_bekliyor": [
+   "Dersi verdim ve onayladım ama Karşı Tarafın Onayı Bekleniyor yazıyor, neden?",
+   "ben onayladim ogrenci onaylamadi token ne olur",
+   "Ben dersi verdim, öğrenci onaylamıyor, emeğim boşa mı gidecek?",
+   "Dün bir öğrenciye ders anlattım ve hemen onayladım; ekranda diğer öğrencinin onayı bekleniyor yazıyor, öğrenci hiç onaylamazsa kahvemi alamayacak mıyım?",
+   "öğrenci onaylamıyor",
+   "öğrnci onay vermedi bekleniyo yazıyo",
+   "Ders anlattım ama öğrencim tamamlandı demiyor, kazancım ne zaman gelir?",
+   "Diğer öğrencinin onayı bekleniyor yazıyor, hangi öğrenci, ben hocayım?"
+  ],
+  "ogrenci_onayladi_bekliyor": [
+   "Dersi onayladım ama tokenım hâlâ bloke görünüyor, neden?",
+   "ben onayladim hala bloke neden",
+   "Onay verdim, hâlâ bloke diyor, bir şey mi bozuk?",
+   "Ders aldım ve bittikten sonra Dersi Tamamladım dedim; ama profilimde hâlâ token kabul edilen derslerde bloke yazıyor, hoca onaylamadı mı acaba, tekrar mı basmalıyım?",
+   "onayladım hala bloke",
+   "onay vrdim ama kahve bloke duruyo",
+   "Öğrenci olarak onay verdikten sonra hoca onaylamazsa ne olur?",
+   "Ben onayladım, hoca onaylamadı, ne yapmam lazım?"
+  ],
+  "inceleme_bekliyor": [
+   "Dersimin durumunda İnceleme Bekleniyor yazıyor, bu ne anlama geliyor?",
+   "inceleme bekleniyor durumu ne",
+   "Ders İnceleme Bekleniyor'da kaldı, tokenım hâlâ kilitli, ne olacak?",
+   "Geçen hafta bir ders vardı ama ikimiz de onay vermeyi unuttuk; şimdi baktığımda ders farklı bir duruma geçmiş ve inceleme bekleniyor yazıyor, ne yapmalıyım?",
+   "inceleme bekleniyor",
+   "incelme bekleniyo ne demk",
+   "Kimse onay vermediyse ders hangi duruma geçiyor?",
+   "Ders durumunda inceleme diye bir şey yazıyor, biri mi bakacak?"
+  ],
+  "nasil_yazisirim": [
+   "Dersi alacağım hocayla nasıl mesajlaşabilirim?",
+   "hocaya nasil mesaj atilir",
+   "Hocama bir şey yazmam lazım ama mesaj gönder butonu nerede?!",
+   "Başvurum kabul edildi ve hocama hangi konulara çalışacağımızı sormak istiyorum; uygulama içinden ona nasıl yazabilirim, sohbet nereden açılıyor?",
+   "hocaya yazmak",
+   "öğrncimle nasıl yazışırım",
+   "Kabul ettiğim öğrenciye mesaj göndermek istiyorum, nasıl yapılır?",
+   "Karşı tarafla konuşmak için ne yapmalıyım, telefon mu açıyorum?"
+  ],
+  "mesaj_gonderemiyorum": [
+   "Mesaj göndermeye çalışıyorum ama gitmiyor, neden olabilir?",
+   "mesaj gitmiyor neden",
+   "Mesaj yazıyorum gönder diyorum gitmiyor, bu uygulama bozuk mu?",
+   "Uzun bir mesajla ders planımı hocaya anlatmak istedim ama gönderemedim; mesajlarda karakter sınırı mı var, yoksa başka bir sorun mu?",
+   "mesaj gitmiyor",
+   "msj gönderemiyom hata veriyo",
+   "Öğrencime yazdığım mesaj iletilmiyor, sebebi ne olabilir?",
+   "Mesaj kutusuna yazıyorum ama gönderilmiyor, ne yapmalıyım?"
+  ],
+  "mesajlar_nerede": [
+   "Mesajlarımı görebileceğim ekran nerede?",
+   "mesajlar ekrani nerde",
+   "Mesajlarım kayboldu, sohbetlerim nerede?",
+   "Hocamla önceki gün yazışmıştık ama şimdi o sohbete geri dönmek istiyorum; ana sayfada sohbetlerimi listeleyen bir yer var mı?",
+   "mesajlarım",
+   "mesajlrım nerde bulamıyom",
+   "Öğrencilerimle olan sohbetlerin listesine nereden ulaşırım?",
+   "Gelen mesajları nereden okuyorum?"
+  ],
+  "eslesmedigim_kisi": [
+   "Başvurmadan önce hocaya mesaj atıp soru sorabilir miyim?",
+   "ilan sahibine basvurmadan yazabilir miyim",
+   "Hocaya sadece bir şey sormak istiyorum, neden başvurmadan yazamıyorum?",
+   "Bir ilanı gördüm ama başvurmadan önce hocanın hangi konuları anlatacağını öğrenmek istiyorum; kabul edilmeden ona doğrudan mesaj gönderebilir miyim?",
+   "rastgele birine mesaj",
+   "tanımadım biriyle msajlaşabilirmyim",
+   "Henüz başvurusunu kabul etmediğim öğrenciye yazabilir miyim?",
+   "Uygulamada istediğim kişiye mesaj atabiliyor muyum?"
+  ],
+  "nasil_degerlendirilir": [
+   "Aldığım dersten sonra hocayı nasıl değerlendirebilirim?",
+   "puan nasil verilir",
+   "Değerlendir butonu nerede, hocaya yorum yazmak istiyorum!",
+   "Bugünkü ders çok verimli geçti ve hocam için güzel bir yorum bırakmak istiyorum; puan ve yorumu hangi ekrandan veriyorum, kaç üzerinden?",
+   "yorum yazma",
+   "hocaya nsıl puan verilir",
+   "Ders verdiğim öğrenciyi değerlendirebiliyor muyum, nasıl?",
+   "Yıldız vermek gibi bir şey var mı, nereden yapılıyor?"
+  ],
+  "ne_zaman_degerlendirme": [
+   "Değerlendirmeyi ne zaman yapabiliyorum?",
+   "yorum ne zaman acilir",
+   "Ders bitti ama değerlendirme yapamıyorum, ne zaman açılacak bu?",
+   "Ders dün bitti, sadece ben onayladım, hoca henüz onaylamadı; hocaya puan vermek istiyorum ama buton çıkmadı, ne zaman değerlendirebilirim?",
+   "değerlendirme zamanı",
+   "puan vermek için ne zmn açılıyo",
+   "Öğrencimi hangi aşamadan sonra değerlendirebilirim, kaç kez?",
+   "Hemen puan verebilir miyim yoksa beklemek mi gerekiyor?"
+  ],
+  "degerlendirme_degistir": [
+   "Yaptığım değerlendirmeyi sonradan düzenleyebilir miyim?",
+   "yorumumu silebilir miyim",
+   "Yanlışlıkla 1 yıldız verdim, düzeltemiyorum, bu ne!",
+   "Hocama aceleyle 3 puan verdim ama sonra düşündüm, aslında çok iyi anlatmıştı; verdiğim puanı 5'e çıkarmak ya da yorumumu silip yeniden yazmak mümkün mü?",
+   "puanı değiştir",
+   "yorumu düzeltblir miyim",
+   "Öğrencime verdiğim puanı geri alabilir miyim?",
+   "Yazdığım yorumu geri çekebilir miyim?"
+  ],
+  "haksiz_degerlendirme": [
+   "Bana haksız bir değerlendirme yapıldığını düşünüyorum, ne yapabilirim?",
+   "haksiz yorum aldim itiraz nasil",
+   "Öğrenci bana sırf kızdığı için 1 puan vermiş, bunu kaldırtmak istiyorum!",
+   "Dersi baştan sona eksiksiz anlattım ama öğrenci gerçek dışı şeyler yazarak düşük puan verdi; bu yorum profilimde görünüyor ve itibarımı etkiliyor, şikâyet edebilir miyim?",
+   "haksız puan",
+   "bana kötü yorum yapıldı şikayt edebilirmym",
+   "Bir öğrencinin bana yaptığı yanıltıcı değerlendirmeye nasıl itiraz ederim?",
+   "Birisi beni kötü değerlendirdi ama doğru değil, kime söyleyeyim?"
+  ],
+  "bana_yapilan": [
+   "Bana verilen puanları ve yorumları nereden görebilirim?",
+   "bana yapilan yorumlar nerde",
+   "Hakkımda ne yazmışlar göremiyorum, yorumlar nerede?",
+   "Birkaç kez ders verdim ve öğrencilerin benim hakkımda ne düşündüğünü merak ediyorum; bana yazılan yorumların tamamını gösteren bir ekran var mı?",
+   "yorumlarım",
+   "bana gelen puanlr nerde görünüyo",
+   "Öğrencilerin benim için yazdığı değerlendirmeleri nereden okurum?",
+   "Bana yıldız veren olmuş mu, nereden bakarım?"
+  ],
+  "genel_puan": [
+   "Profilimdeki değerlendirme puanı nasıl hesaplanıyor?",
+   "genel puan nasil hesaplaniyor ortalama mi",
+   "Puanımda neden çizgi var, rakam yok?",
+   "Profilimde değerlendirme puanım 4,3 görünüyor; bu sadece son derslerimin mi yoksa bütün derslerimin ortalaması mı, nasıl hesaplanıyor?",
+   "puan hesabı",
+   "değrlendirme puanım nsıl hesplanıyo",
+   "İlanlarımda görünen puanım hangi değerlendirmelerden oluşuyor?",
+   "Puanımın yanında — yazıyor, bu ne demek?"
+  ],
+  "profil_duzenle": [
+   "Profil bilgilerimi nasıl güncelleyebilirim?",
+   "profil bilgileri nasil degisir",
+   "Adımı yanlış yazmışım, düzeltecek bir yer bulamıyorum!",
+   "Telefon numaram değişti ve kayıt olurken soyadımı da hatalı girmişim; profilimdeki bu bilgileri nereden ve nasıl düzenleyebilirim?",
+   "profili düzenle",
+   "profilimdeki bilgilri nsıl güncellerim",
+   "Hoca kartımda görünen adımı nereden değiştirebilirim?",
+   "Bilgilerimi değiştirmek istiyorum, kalem gibi bir şey var mı?"
+  ],
+  "profilde_ne_var": [
+   "Profilim sayfasında hangi bölümler bulunuyor?",
+   "profil ekraninda neler var",
+   "Profil sayfası çok karışık, orada ne var ne yok kısaca söyler misin?",
+   "Uygulamayı yeni kullanmaya başladım ve profil sekmesine girdiğimde birçok kart ve liste gördüm; profil ekranında tam olarak hangi bilgiler ve bölümler yer alıyor?",
+   "profil içeriği",
+   "profilmde neler bulunuyo",
+   "Profil ekranında aktivitelerimle ilgili hangi bölümler var?",
+   "Profilime girdim, bu kartlar ne?"
+  ],
+  "baskalari_ne_gorur": [
+   "Diğer kullanıcılar profilimde hangi bilgileri görebiliyor?",
+   "baskalari benim neyimi gorur",
+   "Herkes benim bilgilerimi görüyor mu, ne kadarı açık?",
+   "İlan açmayı düşünüyorum ama gizliliğim konusunda biraz tedirginim; ilanıma bakan biri benim hakkımda ad, bölüm, puan gibi hangi bilgileri görebiliyor?",
+   "profilim kime açık",
+   "diğr kullanıcılar profilimde ne görüyo",
+   "Öğrenciler hoca kartıma tıklayınca benimle ilgili neler görüyor?",
+   "Başkaları benim hakkımda ne biliyor bu uygulamada?"
+  ],
+  "iletisim_bilgilerim": [
+   "Telefon numaram diğer kullanıcılara görünüyor mu?",
+   "telefonum ve mailim gorunuyor mu",
+   "Kayıt olurken telefonumu istediniz, şimdi herkes numaramı mı görecek?",
+   "Ders verdiğim öğrencilerin beni telefonla rahatsız etmesinden çekiniyorum; kabul ettiğim öğrenci benim numaramı ya da e-posta adresimi görebiliyor mu?",
+   "numaram görünür mü",
+   "e-postam baskalrına gözüküyo mu",
+   "Kabul ettiğim öğrenciler e-posta adresimi görebilir mi?",
+   "Hocanın numarasını alabilir miyim, benimki de ona görünüyor mu?"
+  ],
+  "bolum_degistirme": [
+   "Profilimdeki bölüm bilgisini değiştirebilir miyim?",
+   "bolumu degistirmek istiyorum uyari veriyor",
+   "Bölümümü değiştirmeye çalışıyorum, İngilizce bir hata çıkıyor, ne oluyor?",
+   "Bu dönem yatay geçişle Endüstri Mühendisliği'ne geçtim; profilimdeki bölümü güncellemek istiyorum ama açık ders saatlerim var, değişiklik yapabilir miyim?",
+   "bölüm değiştir",
+   "bölmümü değştiremiyorum",
+   "Bölüm değiştirdim, profilimi güncellersem açtığım ilanlar ne olur?",
+   "Yanlış bölüm seçmişim kayıtta, düzeltebilir miyim?"
+  ],
+  "eposta_degistir": [
+   "Kayıtlı e-posta adresimi değiştirmek mümkün mü?",
+   "mail adresi degisir mi",
+   "E-postamı değiştirmek istiyorum, profilde bu seçenek yok, neden?",
+   "Kayıt olurken okul e-postamı yanlış yazmışım ya da artık başka bir adres kullanmak istiyorum; uygulamada e-posta güncellenebiliyor mu, kayıtlı adresimi nereden görürüm?",
+   "e-posta değiştir",
+   "maili nsıl değiştrcem",
+   "Hesabıma bağlı mail adresini başka bir adresle değiştirebilir miyim?",
+   "Hangi maille kayıt oldum unuttum, nereden bakarım, değiştirebilir miyim?"
+  ],
+  "sifre_degistir": [
+   "Şifremi nasıl değiştirebilirim?",
+   "sifre degistirme nerde",
+   "Şifremi Değiştir'e basıyorum yakında diyor, şifremi nasıl yenileyeceğim?",
+   "Hesabımın güvenliği için şifremi daha güçlü bir şeyle değiştirmek istiyorum; ayarlarda seçenek var ama çalışmıyor, başka bir yolu var mı?",
+   "şifre değiştir",
+   "şfremi unuttm nasıl yenilerm",
+   "Hesap parolamı güncellemek istiyorum, nasıl yaparım?",
+   "Şifremi hatırlamıyorum, nasıl giriş yapacağım?"
+  ],
+  "hesap_silme": [
+   "Hesabımı tamamen silmek istiyorum, mümkün mü?",
+   "hesap nasil silinir",
+   "Bu uygulamayı artık kullanmak istemiyorum, hesabımı silin!",
+   "Mezun oluyorum ve artık StudyCo'yu kullanmayacağım; hesabımı ve bilgilerimi kalıcı olarak kaldırmak istiyorum, ayarlarda bir seçenek gördüm ama çalışmıyor.",
+   "hesabı sil",
+   "hesbımı nasl silebilirm",
+   "Üyeliğimi sonlandırmak istiyorum, ne yapmalıyım?",
+   "Hesabı kapatmak için ne yapmam lazım?"
+  ],
+  "cikis": [
+   "Hesabımdan nasıl çıkış yapabilirim?",
+   "logout nerde",
+   "Çıkış butonu nerede, bulamıyorum!",
+   "Arkadaşımın telefonundan giriş yaptım ve şimdi hesabımı kapatmadan sadece oturumu sonlandırmak istiyorum; çıkış seçeneği hangi ekranda?",
+   "çıkış yap",
+   "uygulmadan nasl çıkış yapıom",
+   "Oturumumu kapatmak istiyorum, nereden yaparım?",
+   "Başka bir hesapla girmek için önce nasıl çıkarım?"
+  ],
+  "ayarlar": [
+   "Ayarlar menüsünde hangi seçenekler bulunuyor?",
+   "ayarlarda ne var",
+   "Ayarlara girdim, işe yarar bir şey var mı orada?",
+   "Profilimdeki Ayarlar kısmına girmeden önce orada neleri değiştirebileceğimi ve hangi seçeneklerin bulunduğunu öğrenmek istiyorum.",
+   "ayarlar",
+   "ayrlar kısmında neler var",
+   "Ayarlar ekranında hangi menüler yer alıyor?",
+   "Ayarlar nerede ve içinde ne var?"
+  ],
+  "iletisim": [
+   "StudyCo ekibiyle iletişime geçmek istiyorum, nasıl ulaşabilirim?",
+   "destek mail adresi ne",
+   "Sizinle nasıl iletişime geçeceğim, bir adres bile yok mu?",
+   "Uygulama hakkında birkaç önerim ve sorum var, bunları doğrudan geliştirici ekibe iletmek istiyorum; size hangi adresten ulaşabilirim?",
+   "ekip iletişim",
+   "studyco ekibine nasl ulaşırm",
+   "Uygulamayı yönetenlerle iletişim kurmak için bir e-posta adresi var mı?",
+   "Uygulamanın sahiplerine nasıl ulaşırım?"
+  ],
+  "sorun_bildir": [
+   "Uygulamada bir hata buldum, bunu nasıl bildirebilirim?",
+   "bug bildirme nasil",
+   "Uygulama sürekli çöküyor, bu hatayı nereye bildireceğim?",
+   "Ders Taleplerim ekranını açtığımda sayfa boş geliyor ve birkaç kez denememe rağmen düzelmedi; bu hatayı ekran görüntüsüyle bildirmek istiyorum.",
+   "hata bildir",
+   "uygulmada hata var nereye bildiriym",
+   "Uygulamada karşılaştığım bir teknik sorunu raporlamak istiyorum, bir bildirim ekranı var mı?",
+   "Bir şey bozuk gibi, kime haber vereyim?"
+  ],
+  "canli_destek": [
+   "Canlı destek hattınız var mı, bir yetkiliyle konuşabilir miyim?",
+   "canli destek var mi",
+   "Bir robotla değil, gerçek bir insanla konuşmak istiyorum!",
+   "Sorunumu yazıyla anlatmak zor, birisiyle anlık olarak konuşarak çözmek istiyorum; canlı destek ya da müşteri temsilcisi seçeneği var mı?",
+   "canlı destek",
+   "müşteri temsilcisne bağlanablirmiym",
+   "Anlık yardım alabileceğim bir destek hattı var mı?",
+   "Gerçek bir kişi var mı burada konuşabileceğim?"
+  ],
+  "asistan_teknik": [
+   "Sen hesabımdaki teknik bir sorunu çözebilir misin?",
+   "sen teknik destek veriyor musun",
+   "Uygulama hata veriyor, sen bunu düzeltemiyor musun?",
+   "Hesabımla ilgili bir arıza var, bazı ekranlar açılmıyor; bu asistan teknik sorunları giderebiliyor mu yoksa sadece bilgi mi veriyor?",
+   "teknik yardım",
+   "hesbımdaki hatayı sn çözebilirmsin",
+   "Asistan olarak uygulamadaki arızalara müdahale edebiliyor musun?",
+   "Sen ne kadar yardım edebiliyorsun, sorunlarımı çözer misin?"
+  ],
+  "asistan_bilgi": [
+   "Benim profil bilgilerimi sen görebiliyor musun?",
+   "sen benim verilerimi goruyor musun",
+   "Yazdıklarımı kaydediyor musun? Mesajlarımı okuyor musun?",
+   "Sana derslerim ve hesabım hakkında soru sormadan önce gizlilik konusunu merak ediyorum; sen bakiyemi, derslerimi veya yazışmalarımı görebiliyor musun?",
+   "bilgilerimi görüyor musun",
+   "benm mesajlarımı okuyomusun",
+   "Asistan olarak kullanıcıların kişisel bilgilerine erişimin var mı?",
+   "Sen benim kim olduğumu biliyor musun?"
+  ],
+  "asistan_islem": [
+   "Benim yerime bir derse başvuru yapabilir misin?",
+   "benim icin ders acar misin",
+   "Uğraşamıyorum, sen benim yerime onayı ver!",
+   "Ders saati eklemekle uğraşacak vaktim yok; sana gün ve saati söylesem benim adıma programıma ekleyip ilan açabilir misin?",
+   "benim yerime yap",
+   "bnim yerime başvuru gönderirmisn",
+   "Öğrencinin başvurusunu benim adıma kabul edebilir misin?",
+   "Sen bu işlemleri benim için yapabiliyor musun?"
+  ],
+  "token_dokunur": [
+   "Asistan olarak tokenlarıma erişimin var mı?",
+   "sen tokenlarima dokunabilir misin",
+   "Tokenlarımı sen mi aldın? Bakiyeme dokunuyor musun?",
+   "Asistanla konuşurken yanlış bir şey yazarsam kahvelerimin eksilebileceğinden korkuyorum; sen benim jetonlarıma müdahale edebiliyor musun?",
+   "tokenıma dokunur musun",
+   "sen kahvelrime dokunablir misn",
+   "Bana birkaç token gönderebilir misin asistan?",
+   "Sen bakiyemi değiştirebilir misin?"
+  ]
+ },
+ "negatives": [
+  "integral nasıl alınır",
+  "Instagram şifremi unuttum ne yapmalıyım",
+  "bugün hava nasıl olacak",
+  "karnıyarık tarifi verir misin",
+  "Fenerbahçe dün kaç kaç bitti",
+  "asdfgh jklşi",
+  "Python'da liste nasıl sıralanır",
+  "dolar kuru ne kadar",
+  "türev kuralları nelerdir",
+  "en iyi telefon hangisi",
+  "Netflix'te ne izlesem",
+  "kpss başvurusu ne zaman",
+  "fotosentez nedir",
+  "ehliyet sınavı kaç soru",
+  "qwerty uiop",
+  "elma",
+  "Trendyol siparişim nerede",
+  "bana bir fıkra anlat",
+  "Osmanlı ne zaman kuruldu",
+  "WhatsApp mesajlarımı nasıl yedeklerim",
+  "e-devlet şifresi nasıl alınır",
+  "yemekhane menüsü ne",
+  "kahve nasıl demlenir",
+  "matris determinantı nasıl hesaplanır",
+  "son dakika deprem haberi var mı",
+  "İngilizce present perfect ne zaman kullanılır",
+  "otobüs saatleri kaçta",
+  "kitap önerir misin",
+  "mantı nasıl yapılır",
+  "xyz 123 ???",
+  "araba",
+  "Spotify premium ücreti ne kadar",
+  "Newton'un ikinci yasası nedir",
+  "burç yorumum ne diyor",
+  "Excel'de düşeyara nasıl yapılır",
+  "seçim sonuçları ne oldu",
+  "kilo vermek için ne yemeliyim",
+  "lol",
+  "Java'da interface ile abstract class farkı",
+  "yurt başvuruları ne zaman açılıyor"
+ ],
+ "smalltalk": {
+  "selam": [
+   "merhaba",
+   "selam",
+   "slm",
+   "selamlar nasılsın",
+   "iyi günler",
+   "hey selam"
+  ],
+  "tesekkur": [
+   "teşekkürler",
+   "tşk",
+   "sağ ol",
+   "çok teşekkür ederim",
+   "tesekkurler cok yardimci oldun",
+   "eyvallah"
+  ],
+  "kimsin": [
+   "sen kimsin",
+   "sen nesin bot musun",
+   "kiminle konuşuyorum",
+   "sen ne işe yarıyorsun",
+   "kimsin sen",
+   "bu asistan ne"
+  ],
+  "gorusuruz": [
+   "görüşürüz",
+   "hoşça kal",
+   "bay bay",
+   "gorusuruz",
+   "kendine iyi bak bye",
+   "iyi geceler"
+  ]
+ }
+}
