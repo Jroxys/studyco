@@ -16,6 +16,8 @@ const person = z.object({
 const listing = z.object({
   id: z.string().uuid(),
   topic: z.string(),
+  description: z.string().nullable(),
+  locationName: z.string(),
   startAt: z.string(),
   endAt: z.string(),
   tokenPrice: z.number().int()

@@ -74,9 +74,13 @@ class ApplicationListing {
     this.startAt,
     this.endAt,
     this.tokenPrice,
+    this.locationName,
+    this.description,
   });
   final String id;
   final String? topic;
+  final String? locationName;
+  final String? description;
   final DateTime? startAt;
   final DateTime? endAt;
   final int? tokenPrice;

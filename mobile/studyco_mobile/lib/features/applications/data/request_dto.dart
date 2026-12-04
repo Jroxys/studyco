@@ -48,6 +48,8 @@ class RequestDto {
         startAt: _date(listing, 'startAt'),
         endAt: _date(listing, 'endAt'),
         tokenPrice: _amount(listing, 'tokenPrice'),
+        locationName: _string(listing, 'locationName'),
+        description: _string(listing, 'description'),
       ),
       agreedTokenAmount: _amount(_json, 'agreedTokenAmount'),
       createdAt: _date(_json, 'createdAt'),

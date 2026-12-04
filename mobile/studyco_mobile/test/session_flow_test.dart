@@ -250,6 +250,11 @@ void main() {
 
         await applications.refresh(applicantId: userId);
         expect(applications.forApplicant(userId), hasLength(1));
+        // The place travels with the request, even once the slot is booked.
+        expect(
+          applications.forApplicant(userId).single.listing!.locationName,
+          'Espressolab',
+        );
       },
     );
   });

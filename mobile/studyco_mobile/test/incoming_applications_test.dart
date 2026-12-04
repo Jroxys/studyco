@@ -433,6 +433,8 @@ void main() {
           'startAt': null,
           'endAt': null,
           'tokenPrice': 3,
+          'locationName': 'Espressolab',
+          'description': 'Ödev çözümü',
         },
         'counterpart': {
           'id': counterpart,
@@ -450,6 +452,8 @@ void main() {
       expect(incoming.status, ApplicationStatus.autoCancelled);
       expect(incoming.listing!.startAt, isNull);
       expect(incoming.agreedTokenAmount, 2);
+      expect(incoming.listing!.locationName, 'Espressolab');
+      expect(incoming.listing!.description, 'Ödev çözümü');
       final copied = incoming.copyWith(status: ApplicationStatus.accepted);
       expect(copied.conversationId, incoming.conversationId);
       expect(copied.studentCompletedAt, incoming.studentCompletedAt);

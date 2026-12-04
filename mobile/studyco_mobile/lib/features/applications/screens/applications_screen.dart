@@ -627,13 +627,25 @@ class _PostInformation extends StatelessWidget {
         _row(
           context,
           Icons.location_on_outlined,
-          _text(post?.location, 'Konum bilgisi mevcut değil.'),
+          _text(
+            post?.location,
+            _text(
+              application.listing?.locationName,
+              'Konum bilgisi mevcut değil.',
+            ),
+          ),
         ),
         if (detailed)
           _row(
             context,
             Icons.notes_outlined,
-            _text(post?.description, 'Açıklama belirtilmemiş.'),
+            _text(
+              post?.description,
+              _text(
+                application.listing?.description,
+                'Açıklama belirtilmemiş.',
+              ),
+            ),
           ),
         if (detailed || incoming)
           _row(context, Icons.local_cafe_outlined, offer),

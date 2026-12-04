@@ -15,6 +15,8 @@ export type RequestRow = {
   createdAt: string;
   listingId: string;
   topic: string;
+  description: string | null;
+  locationName: string;
   startAt: string;
   endAt: string;
   tokenPrice: number;
@@ -37,11 +39,12 @@ const requestSelect = `SELECT lr.request_id AS id, lr.request_status AS status,
   lr.student_completed_at::text AS "studentCompletedAt", lr.teacher_completed_at::text AS "teacherCompletedAt",
   lr.confirmation_deadline_at::text AS "confirmationDeadlineAt", lr.settled_at::text AS "settledAt",
   lr.settlement_basis AS "settlementBasis", lr.created_at::text AS "createdAt", l.listing_id AS "listingId",
-  l.topic, l.start_at::text AS "startAt", l.end_at::text AS "endAt", l.token_price AS "tokenPrice",
+  l.topic, l.description, loc.name AS "locationName", l.start_at::text AS "startAt", l.end_at::text AS "endAt", l.token_price AS "tokenPrice",
   su.user_id AS "studentId", su.first_name AS "studentFirstName", left(su.last_name, 1) AS "studentLastNameInitial",
   su.department_id AS "studentDepartmentId", tu.user_id AS "teacherId", tu.first_name AS "teacherFirstName",
   left(tu.last_name, 1) AS "teacherLastNameInitial", tu.department_id AS "teacherDepartmentId",
   c.conversation_id AS "conversationId" FROM lesson_requests lr JOIN listings l ON l.listing_id = lr.listing_id
+  JOIN locations loc ON loc.location_id = l.location_id
   JOIN users su ON su.user_id = lr.student_id JOIN users tu ON tu.user_id = lr.teacher_id
   LEFT JOIN conversations c ON c.lesson_request_id = lr.request_id`;
 
