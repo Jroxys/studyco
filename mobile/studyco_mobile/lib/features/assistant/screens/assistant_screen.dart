@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../data/assistant_client.dart';
 
-/// Chat with the StudyCo help assistant: topic and question boxes, free-text
-/// questions and "go to that screen" buttons.
+/// Help screen: the user picks a topic, then a question, and gets the answer
+/// with a "go to that screen" button. There is no free-text input on purpose:
+/// only the prepared questions are offered.
 class AssistantScreen extends StatefulWidget {
   const AssistantScreen({
     super.key,
@@ -43,10 +44,8 @@ class _ErrorEntry extends _Entry {
 }
 
 class _AssistantScreenState extends State<AssistantScreen> {
-  final _input = TextEditingController();
   final _scroll = ScrollController();
   final _entries = <_Entry>[];
-  final _sessionId = AssistantClient.newSessionId();
   bool _busy = false;
 
   @override
@@ -57,7 +56,6 @@ class _AssistantScreenState extends State<AssistantScreen> {
 
   @override
   void dispose() {
-    _input.dispose();
     _scroll.dispose();
     if (widget.closeClientOnDispose) widget.client.close();
     super.dispose();
@@ -86,13 +84,6 @@ class _AssistantScreenState extends State<AssistantScreen> {
       if (mounted) setState(() => _busy = false);
       _scrollToEnd();
     }
-  }
-
-  void _send() {
-    final text = _input.text.trim();
-    if (text.isEmpty || _busy) return;
-    _input.clear();
-    _ask(text, () => widget.client.chat(text, sessionId: _sessionId));
   }
 
   void _choose(AssistantOption option) =>
@@ -216,7 +207,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).maybePop(),
         ),
-        title: const Text('StudyCo Asistanı'),
+        title: const Text('Yardım'),
         actions: [
           IconButton(
             key: const ValueKey('assistant-menu'),
@@ -276,35 +267,6 @@ class _AssistantScreenState extends State<AssistantScreen> {
                         ),
                       ),
                     ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 4, 8, 8),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      key: const ValueKey('assistant-input'),
-                      controller: _input,
-                      minLines: 1,
-                      maxLines: 3,
-                      maxLength: 500,
-                      textInputAction: TextInputAction.send,
-                      onSubmitted: (_) => _send(),
-                      decoration: const InputDecoration(
-                        hintText: 'Sorunu yaz',
-                        counterText: '',
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  IconButton.filled(
-                    key: const ValueKey('assistant-send'),
-                    tooltip: 'Gönder',
-                    onPressed: _busy ? null : _send,
-                    icon: const Icon(Icons.send),
-                  ),
                 ],
               ),
             ),

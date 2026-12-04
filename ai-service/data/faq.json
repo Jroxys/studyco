@@ -29,7 +29,7 @@
     "settings": "Ayarlar"
   },
   "messages": {
-    "welcome": "Merhaba! Ben StudyCo Asistanı. ☕ Aşağıdaki konulardan birini seçebilir ya da sorunu kendi cümlelerinle yazabilirsin.",
+    "welcome": "Merhaba! ☕ Aşağıdaki konulardan birini seç, sana adım adım yol göstereyim.",
     "category_intro": "{kategori} hakkında şunları sorabilirsin:",
     "category_guess": "Sanırım {kategori} hakkında soruyorsun. Şunlardan biri mi?",
     "unknown": "Bunu tam anlayamadım. 🤔 Sorunu farklı kelimelerle yazabilir ya da şu konulardan birine bakabilirsin:",
@@ -2062,7 +2062,7 @@
     {
       "id": "asistan_teknik",
       "category": "destek",
-      "title": "Asistan teknik destek verir mi?",
+      "title": "Yardım ekranı teknik destek verir mi?",
       "answer": "Uygulamanın nasıl kullanıldığını anlatabilir ve seni ilgili ekrana yönlendirebilirim. Hesabındaki bir hatayı ya da teknik bir arızayı ise ben çözemem; bunun için {iletisim_eposta} adresine yazabilirsin.",
       "action": null,
       "keywords": {
@@ -2088,8 +2088,8 @@
     {
       "id": "asistan_bilgi",
       "category": "destek",
-      "title": "Asistan bilgilerimi görür mü?",
-      "answer": "Hayır. Profil bilgilerini, bakiyeni, derslerini ya da mesajlarını göremem. Yazdıklarını kaydetmem; sadece sorunu anlayıp hazır cevaplardan en uygununu gösteririm.",
+      "title": "Yardım ekranı bilgilerimi görür mü?",
+      "answer": "Hayır. Profil bilgilerini, bakiyeni, derslerini ya da mesajlarını göremem. Sadece seçtiğin sorunun hazır cevabını gösteririm.",
       "action": null,
       "keywords": {
         "bilgilerimi görür": 3,
@@ -2116,7 +2116,7 @@
     {
       "id": "asistan_islem",
       "category": "destek",
-      "title": "Asistan benim yerime işlem yapar mı?",
+      "title": "Yardım ekranı benim yerime işlem yapar mı?",
       "answer": "Hayır. Başvuru gönderemem, ders açamam, onay veremem, token aktaramam. Sadece bilgi verir ve seni işlemi yapacağın ekrana yönlendiririm.",
       "action": null,
       "keywords": {
@@ -2144,7 +2144,7 @@
     {
       "id": "token_dokunur",
       "category": "destek",
-      "title": "Asistan tokenlarıma dokunabilir mi?",
+      "title": "Yardım ekranı tokenlarıma dokunabilir mi?",
       "answer": "Hayır, kesinlikle dokunamam. Bakiyeni göremem, token aktaramam, senin yerine hiçbir işlem yapamam. Beni çok zorladığın için bu soruyu soruyorsan… belki de dokunmam gerekiyordur. 😏 Ama kesinlikle dokunamam.",
       "action": null,
       "keywords": {

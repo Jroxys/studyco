@@ -218,7 +218,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _destination(String name) {
-    if (name == 'AI Asistan') {
+    if (name == 'Yardım') {
       _openAssistant();
       return;
     }
@@ -453,7 +453,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 alignment: Alignment.centerRight,
                 child: FilledButton.icon(
                   key: const ValueKey('home-ai'),
-                  onPressed: () => _destination('AI Asistan'),
+                  onPressed: () => _destination('Yardım'),
                   style: FilledButton.styleFrom(
                     backgroundColor: accent,
                     minimumSize: const Size(128, 40),
@@ -468,11 +468,11 @@ class _HomeScreenState extends State<HomeScreen> {
                     shape: const StadiumBorder(),
                   ),
                   icon: Icon(
-                    Icons.auto_awesome,
+                    Icons.help_outline,
                     size: 18,
                     color: colors.secondary,
                   ),
-                  label: const Text('AI Asistan'),
+                  label: const Text('Yardım'),
                 ),
               ),
             ),

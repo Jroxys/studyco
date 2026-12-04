@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
@@ -119,8 +118,8 @@ class AssistantReply {
       );
 }
 
-/// Talks to the rule-based help service. It needs no sign-in and keeps no
-/// personal data; `session_id` is a random string for this chat only.
+/// Reads the prepared help topics and answers from the help service (ai-service).
+/// It needs no sign-in and sends no personal data.
 class AssistantClient {
   AssistantClient({
     String? baseUrl,
@@ -133,73 +132,43 @@ class AssistantClient {
   final Duration timeout;
   final http.Client _http;
 
-  static String newSessionId() {
-    const chars =
-        'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-    final random = Random.secure();
-    return List.generate(24, (_) => chars[random.nextInt(chars.length)]).join();
-  }
-
   Future<AssistantReply> menu() async =>
-      AssistantReply.fromMenu(await _send('GET', '/faq'));
+      AssistantReply.fromMenu(await _get('/faq'));
 
   Future<AssistantReply> category(String id) async =>
       AssistantReply.fromCategory(
-        await _send('GET', '/faq/categories/${Uri.encodeComponent(id)}'),
+        await _get('/faq/categories/${Uri.encodeComponent(id)}'),
       );
 
   Future<AssistantReply> question(String id) async => AssistantReply.fromChat(
-    await _send('GET', '/faq/questions/${Uri.encodeComponent(id)}'),
+    await _get('/faq/questions/${Uri.encodeComponent(id)}'),
   );
-
-  Future<AssistantReply> chat(String message, {String? sessionId}) async =>
-      AssistantReply.fromChat(
-        await _send('POST', '/chat', {
-          'message': message,
-          if (sessionId != null) 'session_id': sessionId,
-        }),
-      );
 
   Future<AssistantReply> open(AssistantOption option) =>
       option.isCategory ? category(option.id) : question(option.id);
 
-  Future<Map<String, dynamic>> _send(
-    String method,
-    String path, [
-    Object? body,
-  ]) async {
-    final uri = Uri.parse('$baseUrl$path');
+  Future<Map<String, dynamic>> _get(String path) async {
     final http.Response response;
     try {
-      response = await (method == 'POST'
-              ? _http.post(
-                uri,
-                headers: {'content-type': 'application/json'},
-                body: jsonEncode(body),
-              )
-              : _http.get(uri))
-          .timeout(timeout);
+      response = await _http.get(Uri.parse('$baseUrl$path')).timeout(timeout);
     } on TimeoutException {
-      throw const AssistantFailure('Asistan zamanında yanıt vermedi.');
+      throw const AssistantFailure('Yardım içeriği zamanında yüklenemedi.');
     } catch (_) {
       throw const AssistantFailure(
-        'Asistana ulaşılamadı. Asistan servisi çalışıyor mu?',
+        'Yardım içeriği yüklenemedi. Bağlantını kontrol edip tekrar dene.',
       );
     }
     if (response.statusCode == 404) {
       throw const AssistantFailure('Bu konu artık mevcut değil.');
     }
-    if (response.statusCode == 422) {
-      throw const AssistantFailure('Mesaj çok uzun. Daha kısa yazmayı dene.');
-    }
     if (response.statusCode >= 400) {
-      throw const AssistantFailure('Asistan şu an cevap veremiyor.');
+      throw const AssistantFailure('Yardım içeriği şu an yüklenemiyor.');
     }
     try {
       return jsonDecode(utf8.decode(response.bodyBytes))
           as Map<String, dynamic>;
     } catch (_) {
-      throw const AssistantFailure('Asistanın cevabı okunamadı.');
+      throw const AssistantFailure('Yardım içeriği okunamadı.');
     }
   }
 

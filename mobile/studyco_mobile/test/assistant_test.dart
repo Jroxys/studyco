@@ -10,7 +10,6 @@ import 'package:studyco_mobile/features/assistant/screens/assistant_screen.dart'
 /// Minimal ai-service: one topic, one question with a screen action.
 class AssistantServer {
   final List<String> calls = [];
-  final List<Map<String, dynamic>> chats = [];
   bool online = true;
 
   http.Response _json(Object body, [int status = 200]) => http.Response.bytes(
@@ -48,7 +47,7 @@ class AssistantServer {
       switch (key) {
         case 'GET /faq':
           return _json({
-            'welcome': 'Merhaba! Ben StudyCo Asistanı.',
+            'welcome': 'Merhaba! Bir konu seç.',
             'categories': [
               {
                 'id': 'ilan_acmak',
@@ -71,9 +70,6 @@ class AssistantServer {
             ],
           });
         case 'GET /faq/questions/ilan_nasil_acilir':
-          return _json(answer);
-        case 'POST /chat':
-          chats.add(jsonDecode(request.body) as Map<String, dynamic>);
           return _json(answer);
       }
       return _json({'detail': 'yok'}, 404);
@@ -104,7 +100,7 @@ void main() {
   test('replies map menu, topic and answer payloads', () async {
     final client = AssistantServer().client;
     final menu = await client.menu();
-    expect(menu.text, contains('StudyCo Asistanı'));
+    expect(menu.text, contains('Bir konu seç'));
     expect(menu.options.single.isCategory, isTrue);
     final topic = await client.open(menu.options.single);
     expect(topic.options.single.id, 'ilan_nasil_acilir');
@@ -120,7 +116,7 @@ void main() {
   testWidgets('topics, questions and the screen button work', (tester) async {
     final opened = <String>[];
     final server = await open(tester, opened: opened);
-    expect(find.text('Merhaba! Ben StudyCo Asistanı.'), findsOneWidget);
+    expect(find.text('Merhaba! Bir konu seç.'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('assistant-option-ilan_acmak')));
     await tester.pumpAndSettle();
@@ -141,21 +137,10 @@ void main() {
     expect(server.calls, contains('GET /faq/questions/ilan_nasil_acilir'));
   });
 
-  testWidgets('typed questions go to /chat with a session id', (tester) async {
-    final server = await open(tester);
-    await tester.enterText(
-      find.byKey(const ValueKey('assistant-input')),
-      '  ilan nasıl açarım  ',
-    );
-    await tester.tap(find.byKey(const ValueKey('assistant-send')));
-    await tester.pumpAndSettle();
-    expect(server.chats.single['message'], 'ilan nasıl açarım');
-    expect(server.chats.single['session_id'], matches(r'^[A-Za-z0-9]{24}$'));
-    expect(find.text('ilan nasıl açarım'), findsOneWidget);
-    expect(
-      find.text('Programım ekranında "Ders ekle"ye dokun.'),
-      findsOneWidget,
-    );
+  testWidgets('only prepared questions, no typing box', (tester) async {
+    await open(tester);
+    expect(find.byType(TextField), findsNothing);
+    expect(find.widgetWithText(AppBar, 'Yardım'), findsOneWidget);
   });
 
   testWidgets('unknown screens hide the button', (tester) async {
@@ -166,11 +151,11 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.enterText(
-      find.byKey(const ValueKey('assistant-input')),
-      'ilan',
+    await tester.tap(find.byKey(const ValueKey('assistant-option-ilan_acmak')));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.byKey(const ValueKey('assistant-option-ilan_nasil_acilir')),
     );
-    await tester.tap(find.byKey(const ValueKey('assistant-send')));
     await tester.pumpAndSettle();
     expect(
       find.byKey(const ValueKey('assistant-action-schedule')),
@@ -181,12 +166,12 @@ void main() {
   testWidgets('offline service shows an error with retry', (tester) async {
     final server = await open(tester, online: false);
     expect(find.byKey(const ValueKey('assistant-error')), findsOneWidget);
-    expect(find.textContaining('Asistana ulaşılamadı'), findsOneWidget);
+    expect(find.textContaining('Yardım içeriği yüklenemedi'), findsOneWidget);
 
     server.online = true;
     await tester.tap(find.text('Tekrar dene'));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('assistant-error')), findsNothing);
-    expect(find.text('Merhaba! Ben StudyCo Asistanı.'), findsOneWidget);
+    expect(find.text('Merhaba! Bir konu seç.'), findsOneWidget);
   });
 }
