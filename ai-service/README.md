@@ -7,25 +7,7 @@ Uygulamadaki **AI Asistan** butonunun arkasındaki yardım servisi. Python + Fas
 - **Veri tutmaz:** Veritabanına bağlanmaz, backend'i çağırmaz, mesaj metinlerini kaydetmez.
 - **Bağımsızdır:** `backend/`, `database/` ve `mobile/` klasörlerindeki hiçbir dosyayı değiştirmez.
 
-Kullanıcı ya 11 ana konudan birini seçip soru kutularına dokunarak ilerler ya da sorusunu kendi cümleleriyle yazar. Yazılan mesaj üç puan kaynağıyla 71 sorudan en uygununa eşleştirilir:
-
-1. **Ağırlıklı anahtar kelimeler** ve eş anlamlılar (token = kahve = jeton…), yazım hatası toleransıyla.
-2. **Cevap metnine benzerlik** (TF-IDF, harf üçlüleri).
-3. **Örnek cümlelere benzerlik:** Her soru için 16 gerçekçi kullanıcı cümlesi (`data/examples.json`).
-
-Asistan emin değilse cevap uydurmaz: İki aday yakınsa "Şunlardan hangisini soruyorsun?" diye sorar, hiçbir şey tutmazsa ana menüyü gösterir. Başka bir uygulamadan söz edilirse ("Instagram şifremi unuttum") konunun dışında olduğunu söyler.
-
-**Ölçülen başarı:** Örnek cümlelerden bağımsız, ayarlamada hiç kullanılmamış 568 cümlelik test setinde (8 farklı kullanıcı tipi):
-
-| Sonuç | Oran |
-|---|---|
-| Doğrudan doğru cevap | %66 |
-| Doğru cevap ya da tek dokunuşla doğru soruya ulaşma | %82 |
-| Yanlış cevap | %8 |
-| Alakasız mesaja cevap verme (40 mesaj) | 1/40 |
-
-En zayıf kaldığı yer: durumunu uzun uzun anlatan ya da uygulamayı hiç tanımayan kullanıcılar (~%45 doğrudan doğru cevap).
-
+Kullanıcı ya 11 ana konudan birini seçip soru kutularına dokunarak ilerler.
 ---
 
 ## 1. Kurulum ve çalıştırma (Windows)
