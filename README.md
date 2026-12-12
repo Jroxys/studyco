@@ -52,19 +52,12 @@ Android emülatörü için API adresi `10.0.2.2`, iOS simülatörü için `127.0
 
 ## Dal özeti
 
-Bu tablo checkout'taki yerel ve `origin` dallarını, dal adları ve son commit başlıklarına göre özetler. `main` hedef daldır; diğer dallar ayrı çalışma kollarıdır. Push, birleştirme veya dal silme bu özette yapılmaz.
+Bu tablo GitHub'daki mevcut dalları ve amaçlarını özetler. `main` hedef daldır; diğer dallar ayrı çalışma kollarıdır.
 
 | Dal | Özet |
 | --- | --- |
 | `main` | Güncel ana proje ve yayımlanan entegrasyonlar |
 | `fix/lesson-confirmation-and-readmes` | Ders onayı düzeltmeleri ve dokümantasyon özeti (bu dal) |
-| `chore/remove-web-demo` | Ders taleplerini görme akışı |
-| `feature/ai-assistant` | AI Asistan ekranı entegrasyonu |
-| `feature/help-menu` | AI Asistan yerine Yardım ekranı |
-| `feature/web-demo` | Tarayıcıdan çalışan sunum demosu |
-| `feature/weekly-schedule` | Haftalık program, token bakiyesi ve uygulama simgesi |
-| `fix/request-location` | Ders taleplerinde konum ve açıklama gösterimi |
-| `integration/backend-flutter` | Backend ve Flutter entegrasyonu, kök/veritabanı dokümantasyonu |
 | `feature/backend` | Node.js/TypeScript backend API |
 | `feature/chatbot` | Kural tabanlı yardım servisi |
 | `feature/database` | PostgreSQL şeması, migration, katalog ve testler |
