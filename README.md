@@ -57,7 +57,7 @@ Bu tablo checkout'taki yerel ve `origin` dallarını, dal adları ve son commit 
 | Dal | Özet |
 | --- | --- |
 | `main` | Güncel ana proje ve yayımlanan entegrasyonlar |
-| `codex/fix-lesson-confirmation-readmes` | Ders onayı düzeltmeleri ve dokümantasyon özeti (bu çalışma) |
+| `fix/lesson-confirmation-and-readmes` | Ders onayı düzeltmeleri ve dokümantasyon özeti (bu dal) |
 | `chore/remove-web-demo` | Ders taleplerini görme akışı |
 | `feature/ai-assistant` | AI Asistan ekranı entegrasyonu |
 | `feature/help-menu` | AI Asistan yerine Yardım ekranı |
