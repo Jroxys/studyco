@@ -348,19 +348,18 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: Builder(
-          builder:
-              (context) => Scaffold(
-                body: TextButton(
-                  onPressed: () async {
-                    picked = await TimeWheelSheet.show(
-                      context,
-                      title: 'Başlangıç saati',
-                      initial: const TimeOfDay(hour: 14, minute: 7),
-                    );
-                  },
-                  child: const Text('aç'),
-                ),
-              ),
+          builder: (context) => Scaffold(
+            body: TextButton(
+              onPressed: () async {
+                picked = await TimeWheelSheet.show(
+                  context,
+                  title: 'Başlangıç saati',
+                  initial: const TimeOfDay(hour: 14, minute: 7),
+                );
+              },
+              child: const Text('aç'),
+            ),
+          ),
         ),
       ),
     );
@@ -529,5 +528,58 @@ void main() {
     // Both students stay on the list after the decision.
     expect(find.text('Öğrenci x'), findsOneWidget);
     expect(find.text('Öğrenci y'), findsOneWidget);
+  });
+
+  testWidgets('teacher can confirm a completed lesson from Talep Edenler', (
+    tester,
+  ) async {
+    final now = DateTime.now();
+    final ended = now.subtract(const Duration(hours: 1));
+    final ownPost = slot(
+      'confirmed-slot',
+      start: ended.subtract(const Duration(hours: 1)),
+      applications: 1,
+    );
+    final accepted = Application(
+      id: 'teacher-list-confirmation',
+      postId: ownPost.id,
+      applicantId: 'confirmation-student',
+      teacherId: sampleHomeUser.postsOwnerId,
+      status: ApplicationStatus.accepted,
+      completionStatus: 'AWAITING_CONFIRMATION',
+      confirmationDeadlineAt: now.add(const Duration(hours: 23)),
+      listing: ApplicationListing(
+        id: ownPost.id,
+        startAt: ended.subtract(const Duration(hours: 1)),
+        endAt: ended,
+      ),
+    );
+    final repo = InMemoryPostsRepository(
+      initialPosts: [ownPost],
+      initialApplications: [accepted],
+    );
+    addTearDown(repo.dispose);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: LessonRequestsScreen(
+          post: ownPost,
+          repository: repo.applicationsRepository,
+          user: sampleHomeUser,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final button = find.byKey(const ValueKey('confirm-lesson'));
+    expect(button, findsOneWidget);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Onayla'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Ders Durumu: Karşı Tarafın Onayı Bekleniyor'),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('confirm-lesson')), findsNothing);
   });
 }

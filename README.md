@@ -1,71 +1,80 @@
 # StudyCo
 
-Üniversite içi, token (kahve) ekonomili birebir ders eşleştirme uygulaması.
+Üniversite öğrencilerini birebir dersler için eşleştiren, token ekonomili uygulama.
 
-| Klasör | İçerik |
+## Proje bileşenleri
+
+| Yol | İçerik |
 | --- | --- |
-| [`database/`](database/README.md) | PostgreSQL şeması, migration'lar, katalog verisi ve SQL testleri |
-| [`backend/`](backend/README.md) | Node.js + TypeScript + Fastify REST API (`/api/v1`) |
-| [`mobile/studyco_mobile/`](mobile/studyco_mobile/README.md) | Flutter istemcisi |
-| [`ai-service/`](ai-service/README.md) | Yardım servisi: hazır konu ve soru-cevaplar (Python + FastAPI) |
+| `mobile/studyco_mobile/` | Flutter mobil uygulaması |
+| `backend/` | Node.js, TypeScript ve Fastify REST API |
+| `database/` | PostgreSQL şeması, migration ve katalog verisi |
+| `ai-service/` | Python/FastAPI ile kural tabanlı yardım servisi |
 
-Akış: **Flutter → REST API → PostgreSQL.** Mobil uygulama veritabanına doğrudan bağlanmaz.
-Uygulamadaki **Yardım** ekranı ayrıca `ai-service`'e (port 8000) bağlanır; bu servis veritabanına bağlanmaz.
-Yardım ekranında yazı alanı yoktur: kullanıcı konu ve soru kutularından seçer, cevaptaki butonla ilgili ekrana gider.
+Akış: Flutter → REST API → PostgreSQL. Yardım servisi ayrı çalışır ve veritabanına bağlanmaz.
 
-## Uygulamanın çalışması için gerekli sistem gereksinimleri
+## Gereksinimler ve yerel çalıştırma
 
-- PostgreSQL 16 (`brew install postgresql@16 && brew services start postgresql@16`)
-- Node.js 22 veya üstü
-- Python 3.9 veya üstü (Yardım servisi için)
-- Flutter 3.x (iOS için Xcode, Android için Android Studio)
+PostgreSQL 16+, Node.js 22+ ve Flutter 3+ gerekir; yardım servisi için Python 3.10+ gerekir. Aşağıdaki komutları depo kökünden çalıştırın. Veritabanını bir kez hazırlayın; ardından her servisi kendi terminalinde başlatın.
 
-## Yerelde çalıştırma
+Veritabanını hazırlayın:
 
 ```bash
-# 1) Veritabanı: oluştur, migration'ları uygula, ders ve kafe listesini yükle
-cd database
-bash scripts/setup_db.sh
-psql -d studyco -f seeds/load_catalog.sql
+cd database && bash scripts/setup_db.sh && psql -d studyco -f seeds/load_catalog.sql
+```
 
-# 2) Backend
-cd ../backend
-npm ci
-cp .env.example .env   # DATABASE_URL, JWT_SECRET ve OTP_HMAC_SECRET değerlerini doldur
-npm run dev            # http://127.0.0.1:3000
+Backend terminalinde ilk kurulum:
 
-# 3) Yardım servisi (ayrı bir terminalde)
-cd ../ai-service
-python3 -m venv .venv                       # ilk seferde bir kez
-.venv/bin/python -m pip install -r requirements.txt   # ilk seferde bir kez
+```bash
+cd backend && npm ci && (test -f .env || cp .env.example .env)
+```
+
+`backend/.env` içinde `DATABASE_URL`, `JWT_SECRET` ve `OTP_HMAC_SECRET` değerlerini ayarladıktan sonra aynı terminalde başlatın:
+
+```bash
+npm run dev
+```
+
+Yardım servisi terminali:
+
+```bash
+cd ai-service && python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m uvicorn app.main:app --port 8000
-
-# 4) Mobil uygulama
-cd ../mobile/studyco_mobile
-flutter pub get
-flutter run            # iOS simülatörü 127.0.0.1'e, Android emülatörü 10.0.2.2'ye bağlanır
 ```
 
-- Windows'ta `python3` yerine `py`, `.venv/bin/python` yerine `.venv\Scripts\python` yaz.
-- Yardım servisi kapalıyken uygulama çalışır; yalnızca Yardım ekranı "Yardım içeriği yüklenemedi" der.
-
-- Gerçek bir telefonda çalıştırırken backend'i `HOST=0.0.0.0` ile başlat ve uygulamaya bilgisayarın IP adresini ver:
-  `flutter run --dart-define=API_BASE_URL=http://192.168.1.20:3000 --dart-define=AI_BASE_URL=http://192.168.1.20:8000`
-  (yardım servisini de `--host 0.0.0.0` ile başlat)
-- Geliştirmede `SMTP_URL` boş bırakılırsa doğrulama ve şifre sıfırlama kodları backend log'una yazılır.
-  Production ortamında `SMTP_URL` zorunludur.
-
-## Testler
+Mobil uygulama terminali:
 
 ```bash
-cd database && bash scripts/run_tests.sh                        # SQL + eşzamanlılık testleri
-cd backend && echo "TEST_PG_ADMIN_URL=postgresql://$USER@127.0.0.1:5432/postgres" > .env.test && npm test
-cd mobile/studyco_mobile && flutter analyze && flutter test
-cd ai-service && .venv/bin/python -m pytest -q
+cd mobile/studyco_mobile && flutter pub get && flutter run
 ```
 
-## Bilinen sınırlar
+Android emülatörü için API adresi `10.0.2.2`, iOS simülatörü için `127.0.0.1` kullanılır. Ayrıntılar için bileşen README'lerine bakın.
 
-- **Bildirimler:** Backend'de bildirim ucu yok. Uygulama bildirimleri başvuru durumlarından türetiyor, okundu bilgisi yalnızca o oturumda tutuluyor.
-- **İlan düzenleme:** Uygulamada ders saati düzenlenemiyor. Talep gelmemiş bir saat Programım'dan silinip yeniden eklenebilir.
-- **E-posta doğrulama ekranı:** `REQUIRE_VERIFIED_EMAIL=false` (varsayılan) iken gerekmiyor. Açılırsa uygulamaya doğrulama ekranı eklenmeli.
+## Dal özeti
+
+Bu tablo checkout'taki yerel ve `origin` dallarını, dal adları ve son commit başlıklarına göre özetler. `main` hedef daldır; diğer dallar ayrı çalışma kollarıdır. Push, birleştirme veya dal silme bu özette yapılmaz.
+
+| Dal | Özet |
+| --- | --- |
+| `main` | Güncel ana proje ve yayımlanan entegrasyonlar |
+| `codex/fix-lesson-confirmation-readmes` | Ders onayı düzeltmeleri ve dokümantasyon özeti (bu çalışma) |
+| `chore/remove-web-demo` | Ders taleplerini görme akışı |
+| `feature/ai-assistant` | AI Asistan ekranı entegrasyonu |
+| `feature/help-menu` | AI Asistan yerine Yardım ekranı |
+| `feature/web-demo` | Tarayıcıdan çalışan sunum demosu |
+| `feature/weekly-schedule` | Haftalık program, token bakiyesi ve uygulama simgesi |
+| `fix/request-location` | Ders taleplerinde konum ve açıklama gösterimi |
+| `integration/backend-flutter` | Backend ve Flutter entegrasyonu, kök/veritabanı dokümantasyonu |
+| `feature/backend` | Node.js/TypeScript backend API |
+| `feature/chatbot` | Kural tabanlı yardım servisi |
+| `feature/database` | PostgreSQL şeması, migration, katalog ve testler |
+| `feature/flutter-ui` | Flutter arayüzü, mesajlaşma ve asistan ekranları |
+
+Yerel test komutları:
+
+```bash
+(cd backend && npm run check && npm test)
+(cd mobile/studyco_mobile && flutter analyze && flutter test)
+(cd database && bash scripts/run_tests.sh)
+(cd ai-service && .venv/bin/python -m pytest -q)
+```
