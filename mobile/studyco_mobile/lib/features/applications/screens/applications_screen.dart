@@ -7,8 +7,8 @@ import '../../posts/domain/posts_repository.dart';
 import '../../posts/models/post.dart';
 import '../../profile/models/user_profile.dart';
 import '../domain/applications_repository.dart';
-import '../domain/lesson_confirmation.dart';
 import '../models/application.dart';
+import '../widgets/lesson_completion_card.dart';
 
 class ApplicationsScreen extends StatefulWidget {
   const ApplicationsScreen({
@@ -161,6 +161,76 @@ class _ApplicationsScreenState extends State<ApplicationsScreen> {
     } finally {
       if (mounted) setState(() => _responding.remove(application.id));
     }
+  }
+
+  String? get _completionUserId =>
+      widget.repository?.isLocal == true
+          ? widget.user.postsOwnerId
+          : widget.user.id;
+
+  Future<void> _confirmLesson(Application application) async {
+    final source = widget.repository;
+    final userId = _completionUserId;
+    if (source == null || userId == null || userId.trim().isEmpty ||
+        !_confirming.add(application.id)) {
+      return;
+    }
+    setState(() {});
+    try {
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Dersi Tamamla'),
+          content: const Text(
+            'Bu dersin gerçekleştiğini ve tamamlandığını onaylıyor musun?',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Vazgeç'),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Onayla'),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true || !mounted) return;
+      await source.confirmLesson(application.id, userId: userId);
+    } on ApplicationFailure catch (failure) {
+      if (mounted) _lessonMessage(failure.message);
+    } catch (_) {
+      if (mounted) {
+        _lessonMessage('Ders onayı kaydedilemedi. Lütfen tekrar dene.');
+      }
+    } finally {
+      _confirming.remove(application.id);
+      if (mounted) setState(() {});
+    }
+  }
+
+  Future<void> _refreshLesson() async {
+    final source = widget.repository;
+    final userId = _completionUserId;
+    if (source == null || userId == null || userId.trim().isEmpty) return;
+    try {
+      if (widget.incoming) {
+        await source.refreshIncoming(ownerId: userId);
+      } else {
+        await source.refresh(applicantId: userId);
+      }
+    } catch (_) {
+      if (mounted) {
+        _lessonMessage('Ders durumu yenilenemedi. Lütfen tekrar dene.');
+      }
+    }
+  }
+
+  void _lessonMessage(String message) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(message)));
   }
 
   Widget _empty(String message, {bool retry = false}) {
@@ -403,6 +473,17 @@ class _ApplicationsScreenState extends State<ApplicationsScreen> {
                         application: application,
                         incoming: widget.incoming,
                       ),
+                      if (application.status == ApplicationStatus.accepted &&
+                          !application.isLocallyCancelled) ...[
+                        const SizedBox(height: 12),
+                        LessonCompletionCard(
+                          application: application,
+                          userId: _completionUserId,
+                          busy: _confirming.contains(application.id),
+                          onConfirm: () => _confirmLesson(application),
+                          onRefresh: source.isLocal ? null : _refreshLesson,
+                        ),
+                      ],
                       if (widget.incoming)
                         _ApplicationDecisionButtons(
                           application: application,
@@ -1133,7 +1214,7 @@ class _ApplicationDetailsSheetState extends State<_ApplicationDetailsSheet> {
                               ),
                               const SizedBox(height: 12),
                             ],
-                            _LessonCompletionCard(
+                            LessonCompletionCard(
                               key: _completionAnchor,
                               application: application,
                               userId: _completionUserId,
@@ -1195,170 +1276,4 @@ class _ApplicationDetailsSheetState extends State<_ApplicationDetailsSheet> {
       ),
     ),
   );
-}
-
-class _LessonCompletionCard extends StatefulWidget {
-  const _LessonCompletionCard({
-    super.key,
-    required this.application,
-    required this.userId,
-    required this.busy,
-    required this.onConfirm,
-    required this.onRefresh,
-  });
-
-  final Application application;
-  final String? userId;
-  final bool busy;
-  final VoidCallback onConfirm;
-  final VoidCallback? onRefresh;
-
-  @override
-  State<_LessonCompletionCard> createState() => _LessonCompletionCardState();
-}
-
-class _LessonCompletionCardState extends State<_LessonCompletionCard> {
-  Timer? _timer;
-
-  @override
-  void initState() {
-    super.initState();
-    _scheduleUpdate();
-  }
-
-  @override
-  void didUpdateWidget(covariant _LessonCompletionCard oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.application != widget.application ||
-        oldWidget.userId != widget.userId) {
-      _scheduleUpdate();
-    }
-  }
-
-  LessonConfirmationPhase _phase(DateTime now) =>
-      LessonConfirmationPhase.forUser(
-        widget.application,
-        userId: widget.userId ?? '',
-        now: now,
-      );
-
-  void _scheduleUpdate() {
-    _timer?.cancel();
-    final now = DateTime.now();
-    final phase = _phase(now);
-    final next = switch (phase) {
-      LessonConfirmationPhase.lessonPending =>
-        widget.application.listing?.endAt,
-      LessonConfirmationPhase.open || LessonConfirmationPhase.waitingForOther =>
-        LessonConfirmationPhase.closesAt(widget.application),
-      _ => null,
-    };
-    if (next != null) {
-      // This only updates the visible window. It does not settle the lesson.
-      _timer = Timer(next.difference(now), () {
-        if (!mounted) return;
-        setState(() {});
-        _scheduleUpdate();
-      });
-    }
-  }
-
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    final phase = _phase(DateTime.now());
-    final application = widget.application;
-    final participant = application.participantFor(widget.userId ?? '');
-    final otherConfirmed = switch (participant) {
-      LessonParticipant.student => application.teacherCompletedAt != null,
-      LessonParticipant.teacher => application.studentCompletedAt != null,
-      null => false,
-    };
-    final (label, description) = switch (phase) {
-      LessonConfirmationPhase.lessonPending => (
-        'Ders Bekleniyor',
-        'Ders tamamlandıktan sonra onay verebilirsin.',
-      ),
-      LessonConfirmationPhase.open => (
-        'Onay Bekleniyor',
-        otherConfirmed ? 'Karşı taraf dersi tamamladığını onayladı.' : null,
-      ),
-      LessonConfirmationPhase.waitingForOther => (
-        'Karşı Tarafın Onayı Bekleniyor',
-        'Dersi tamamladığını onayladın. Diğer öğrencinin onayı bekleniyor.',
-      ),
-      LessonConfirmationPhase.expired => (
-        'Onay Süresi Doldu',
-        'Yeni onay verilemez. Dersin güncel durumu bekleniyor.',
-      ),
-      LessonConfirmationPhase.completed => (
-        'Tamamlandı',
-        'Ders tamamlandı. Artık değerlendirme yapabilirsin.',
-      ),
-      LessonConfirmationPhase.manualReview => ('İnceleme Bekleniyor', null),
-      LessonConfirmationPhase.unavailable => (
-        'Ders Bilgisi Eksik',
-        'Dersin onay bilgileri şu anda doğrulanamıyor.',
-      ),
-    };
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: colors.onPrimary,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: colors.outlineVariant),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(Icons.task_alt, color: colors.secondary),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  'Ders Durumu: $label',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: colors.primary,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          if (description != null) ...[
-            const SizedBox(height: 8),
-            Text(description),
-          ],
-          if (phase == LessonConfirmationPhase.open) ...[
-            const SizedBox(height: 12),
-            FilledButton(
-              key: const ValueKey('confirm-lesson'),
-              onPressed: widget.busy ? null : widget.onConfirm,
-              child: Text(
-                widget.busy ? 'İşlem sürüyor…' : 'Dersi Tamamladım',
-                textAlign: TextAlign.center,
-              ),
-            ),
-          ],
-          if (widget.onRefresh != null &&
-              phase != LessonConfirmationPhase.completed)
-            TextButton(
-              onPressed: widget.busy ? null : widget.onRefresh,
-              child: const Text(
-                'Ders Durumunu Yenile',
-                textAlign: TextAlign.center,
-              ),
-            ),
-        ],
-      ),
-    );
-  }
 }

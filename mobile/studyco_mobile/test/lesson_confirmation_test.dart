@@ -10,6 +10,7 @@ import 'package:studyco_mobile/features/applications/domain/applications_reposit
 import 'package:studyco_mobile/features/applications/models/application.dart';
 import 'package:studyco_mobile/features/applications/screens/applications_screen.dart';
 import 'package:studyco_mobile/features/posts/data/in_memory_posts_repository.dart';
+import 'package:studyco_mobile/features/profile/models/user_profile.dart';
 
 final end = DateTime.utc(2035);
 final fixture = previewConfirmableApplication(
@@ -17,6 +18,7 @@ final fixture = previewConfirmableApplication(
 );
 final student = sampleHomeUser.postsOwnerId;
 final teacher = previewCompletionTeacher.postsOwnerId;
+const userIdForStudent = 'student-list-user';
 
 class DelayedConfirmations extends InMemoryApplicationsRepository {
   DelayedConfirmations({
@@ -167,8 +169,9 @@ void main() {
       'status': 'ACCEPTED',
       'completionStatus': 'MANUAL_REVIEW',
       'studentCompletedAt': end.toIso8601String(),
-      'confirmationDeadlineAt':
-          end.add(const Duration(hours: 24)).toIso8601String(),
+      'confirmationDeadlineAt': end
+          .add(const Duration(hours: 24))
+          .toIso8601String(),
       'settledAt': null,
       'listing': {'id': fixture.postId, 'endAt': end.toIso8601String()},
       'counterpart': {'id': student},
@@ -195,13 +198,11 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         theme: AppTheme.light,
-        builder:
-            (context, child) => MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(textScaler: TextScaler.linear(1.6)),
-              child: child!,
-            ),
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(1.6)),
+          child: child!,
+        ),
         home: ApplicationsScreen(
           postsRepository: posts,
           repository: source,
@@ -228,7 +229,7 @@ void main() {
       );
       addTearDown(source.dispose);
       await open(tester, source);
-      final button = find.byKey(const ValueKey('confirm-lesson'));
+      final button = find.byKey(const ValueKey('confirm-lesson')).last;
       await tester.ensureVisible(button);
       await tester.tap(button);
       await tester.pumpAndSettle();
@@ -254,6 +255,54 @@ void main() {
     },
   );
 
+  testWidgets('student can confirm from the application list card', (
+    tester,
+  ) async {
+    now = DateTime.now();
+    final application = Application(
+      id: 'student-list-confirmation',
+      postId: 'student-list-post',
+      applicantId: userIdForStudent,
+      teacherId: 'teacher-list-user',
+      status: ApplicationStatus.accepted,
+      completionStatus: 'AWAITING_CONFIRMATION',
+      confirmationDeadlineAt: now.add(const Duration(hours: 23)),
+      listing: ApplicationListing(
+        id: 'student-list-post',
+        startAt: now.subtract(const Duration(hours: 2)),
+        endAt: now.subtract(const Duration(hours: 1)),
+      ),
+    );
+    final source = repository(application);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        home: ApplicationsScreen(
+          postsRepository: posts,
+          repository: source,
+          user: UserProfile(
+            id: userIdForStudent,
+            firstName: 'Öğrenci',
+            department: 'Test',
+            campus: 'Test',
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final button = find.byKey(const ValueKey('confirm-lesson'));
+    expect(button, findsOneWidget);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Onayla'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text('Ders Durumu: Karşı Tarafın Onayı Bekleniyor'),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('confirm-lesson')), findsNothing);
+  });
+
   testWidgets('manual review shows status without confirmation or review', (
     tester,
   ) async {
@@ -263,7 +312,7 @@ void main() {
       ),
     );
     await open(tester, source);
-    expect(find.text('Ders Durumu: İnceleme Bekleniyor'), findsOneWidget);
+    expect(find.text('Ders Durumu: İnceleme Bekleniyor'), findsNWidgets(2));
     expect(find.byKey(const ValueKey('confirm-lesson')), findsNothing);
     expect(find.text('Değerlendir'), findsNothing);
   });
